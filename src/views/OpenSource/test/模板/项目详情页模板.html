@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>项目详情 · 模板</title>
+    <style>
+      :root {
+        --blue: #2563eb;
+        --blue-deep: #1d4ed8;
+        --ink: #0f172a;
+        --text: #334155;
+        --muted: #64748b;
+        --line: #e5e9f0;
+        --line-soft: #eef2f7;
+      }
+      :root[data-theme="dark"] {
+        --blue: #5a86ff;
+        --blue-deep: #4a73e8;
+        --ink: #e9eef8;
+        --text: #c3ccdc;
+        --muted: #8b97ad;
+        --line: #26303f;
+        --line-soft: #1c2431;
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: #fff;
+        color: var(--ink);
+        font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+        font-size: 14px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      :root[data-theme="dark"] body { background: #0c1017; }
+      h1, h2, h3, p, ul { margin: 0; }
+      a { color: inherit; text-decoration: none; }
+      button { font: inherit; color: inherit; }
+
+      /* ===== 极简顶栏（模板占位，可按站点实际导航替换） ===== */
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        height: 64px;
+        padding: 0 32px;
+        border-bottom: 1px solid var(--line);
+        background: #fff;
+      }
+      :root[data-theme="dark"] .nav { background: #10161f; }
+      .nav-logo { display: flex; align-items: center; font-size: 24px; font-weight: 800; letter-spacing: 0.5px; }
+      .logo-wiki { color: #1f8a66; }
+      :root[data-theme="dark"] .logo-wiki { color: #4cc39a; }
+      .nav-spacer { flex: 1; }
+      .theme-btn {
+        padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px;
+        background: #fff; color: var(--text); cursor: pointer;
+      }
+      :root[data-theme="dark"] .theme-btn { background: #131a25; }
+
+      /* ===== 详情主体 ===== */
+      .detail-main { max-width: 920px; margin: 0 auto; padding: 28px 32px 96px; }
+
+      .back-btn {
+        display: inline-flex;
+        flex: none;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 16px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+        color: var(--text);
+        font-size: 14px;
+        cursor: pointer;
+        transition: color 0.2s, border-color 0.2s, box-shadow 0.2s;
+      }
+      .back-btn:hover { border-color: #cfe0f8; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08); color: var(--blue); }
+      .back-btn svg { width: 16px; height: 16px; }
+      :root[data-theme="dark"] .back-btn { background: #131a25; }
+
+      .detail-head { margin-top: 20px; }
+      .detail-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+      .detail-title-row h1 { font-size: 26px; font-weight: 700; }
+
+      .detail-stats {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-top: 10px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .detail-stats .stat { display: inline-flex; align-items: center; gap: 5px; }
+      .detail-stats .stat svg { width: 14px; height: 14px; }
+
+      .detail-author { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 24px; }
+      .author-head { display: flex; align-items: center; gap: 12px; }
+      .avatar {
+        flex: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 1px;
+      }
+      .author-name { font-size: 18px; font-weight: 600; line-height: 40px; }
+      .author-brief { color: var(--muted); font-size: 13px; }
+
+      .detail-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+      .link-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 18px;
+        border-radius: 10px;
+        background: var(--blue);
+        color: #fff;
+        font-size: 14px;
+        transition: background 0.2s;
+      }
+      .link-btn:hover { background: var(--blue-deep); }
+      .link-btn.ghost { background: #fff; border: 1px solid var(--line); color: var(--text); }
+      .link-btn.ghost:hover { border-color: #cfe0f8; color: var(--blue); background: #fff; }
+      :root[data-theme="dark"] .link-btn.ghost { background: #131a25; border-color: var(--line); }
+      .link-btn svg { width: 17px; height: 17px; }
+
+      .detail-section { margin-top: 30px; }
+      .detail-section h3 { margin-bottom: 14px; font-size: 16px; font-weight: 600; }
+      .detail-desc { color: var(--text); font-size: 14px; line-height: 1.9; white-space: pre-line; }
+
+      .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+      .gallery-shot {
+        position: relative;
+        display: grid;
+        place-items: center;
+        aspect-ratio: 16 / 10;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .gallery-shot .glyph {
+        color: rgba(255, 255, 255, 0.92);
+        font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+        font-size: 32px;
+        font-weight: 700;
+      }
+      .gallery-label {
+        position: absolute;
+        left: 10px;
+        bottom: 10px;
+        padding: 2px 10px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.42);
+        color: #fff;
+        font-size: 12px;
+        backdrop-filter: blur(3px);
+      }
+
+      .detail-meta { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 30px; color: var(--muted); font-size: 13px; }
+      .detail-meta b { color: var(--text); font-weight: 600; }
+
+      .detail-discuss { margin-top: 40px; }
+      .discuss-divider { height: 1px; background: var(--line); margin-bottom: 28px; }
+      .discuss-title { margin-bottom: 16px; font-size: 22px; font-weight: 700; }
+
+      .empty {
+        margin-top: 28px;
+        padding: 72px 24px;
+        border: 1px dashed #dbe2ec;
+        border-radius: 14px;
+        color: var(--muted);
+        text-align: center;
+      }
+      :root[data-theme="dark"] .empty { border-color: #2a3548; }
+      .empty strong { display: block; margin-bottom: 6px; color: var(--text); font-size: 15px; font-weight: 600; }
+
+      /* 封面配色（头像 / 演示图复用） */
+      .g-blue   { background: linear-gradient(140deg, #2b6cb0, #1e3a8a); }
+      .g-mint   { background: linear-gradient(140deg, #0f9d76, #065f46); }
+      .g-violet { background: linear-gradient(140deg, #7c5cd6, #4c1d95); }
+      .g-amber  { background: linear-gradient(140deg, #d97706, #92400e); }
+      .g-rose   { background: linear-gradient(140deg, #db2777, #9d174d); }
+      .g-slate  { background: linear-gradient(140deg, #475569, #1e293b); }
+
+      @media (max-width: 640px) {
+        .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .detail-main { padding: 20px 16px 72px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <a class="nav-logo" href="#"><span>SCUT<span class="logo-wiki">Wiki</span></span></a>
+      <span class="nav-spacer"></span>
+      <button class="theme-btn" type="button" id="themeToggle">切换深色</button>
+    </header>
+
+    <main class="detail-main">
+      <button class="back-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5"></path>
+          <path d="m11 18-6-6 6-6"></path>
+        </svg>
+        返回
+      </button>
+
+      <!-- 标题 + 统计 -->
+      <section class="detail-head">
+        <div class="detail-title-row">
+          <h1>SCUT 课程表导出</h1>
+        </div>
+        <div class="detail-stats">
+          <span class="stat">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.8l5.9-.9z"/></svg>
+            12.5k
+          </span>
+          <span class="stat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M2.2 12S5.7 6.2 12 6.2 21.8 12 21.8 12 18.3 17.8 12 17.8 2.2 12 2.2 12z"/><circle cx="12" cy="12" r="2.8" fill="currentColor" stroke="none"/></svg>
+            8.4k
+          </span>
+          <span>发布于 2026-01-10</span>
+        </div>
+      </section>
+
+      <!-- 作者：头像 + 名字，下方一行简介 -->
+      <section class="detail-author">
+        <div class="author-head">
+          <div class="avatar g-blue">L</div>
+          <div class="author-name">lin</div>
+        </div>
+        <p class="author-brief">把教务系统课表一键导出为 ICS 日历文件，可导入手机 / 电脑日历，不再手动抄课表。</p>
+      </section>
+
+      <!-- 仓库 / 演示地址 -->
+      <section class="detail-links">
+        <a class="link-btn" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"></path>
+          </svg>
+          仓库地址
+        </a>
+        <a class="link-btn ghost" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <path d="M15 3h6v6"></path>
+            <path d="M10 14 21 3"></path>
+          </svg>
+          在线演示
+        </a>
+      </section>
+
+      <!-- 演示图（选填，有才显示） -->
+      <section class="detail-section">
+        <h3>演示图</h3>
+        <div class="gallery-grid">
+          <div class="gallery-shot g-blue">
+            <span class="glyph">{ }</span>
+            <span class="gallery-label">课表导出界面</span>
+          </div>
+          <div class="gallery-shot g-mint">
+            <span class="glyph">▤</span>
+            <span class="gallery-label">日历导入效果</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 项目介绍 -->
+      <section class="detail-section">
+        <h3>项目介绍</h3>
+        <p class="detail-desc">本项目面向华南理工大学学生，解决每学期手动录入课表到日历的麻烦。装上浏览器扩展后，在教务系统课表页点一下即可导出 ICS 文件，支持按周次、节次解析课程，并识别单双周课程。
+
+主要功能：一键抓取当前学期课表；导出标准 ICS 日历文件；课程地点、教师信息一并带入；后续计划支持课表分享链接与考试安排同步。</p>
+      </section>
+
+      <!-- 元信息 -->
+      <section class="detail-meta">
+        <span>开源许可证：<b>MIT</b></span>
+        <span>最近更新：<b>2026-01-10</b></span>
+      </section>
+
+      <!-- 讨论区 -->
+      <section class="detail-discuss">
+        <div class="discuss-divider"></div>
+        <h2 class="discuss-title">讨论区</h2>
+        <div class="empty">
+          <strong>登录账号后可发表评论</strong>
+          登录后即可在此讨论项目问题、使用反馈与改进建议
+        </div>
+      </section>
+    </main>
+
+    <script>
+      try {
+        var t = new URLSearchParams(location.search).get("theme");
+        if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+      var btn = document.getElementById("themeToggle");
+      if (document.documentElement.dataset.theme === "dark") btn.textContent = "切换浅色";
+      btn.addEventListener("click", function () {
+        var next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        document.documentElement.dataset.theme = next;
+        btn.textContent = next === "dark" ? "切换浅色" : "切换深色";
+      });
+    </script>
+  </body>
+</html>

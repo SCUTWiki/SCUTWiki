@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>开源项目卡片 · 模板</title>
+    <style>
+      :root {
+        --blue: #2563eb;
+        --blue-deep: #1d4ed8;
+        --ink: #0f172a;
+        --text: #334155;
+        --muted: #64748b;
+        --line: #e5e9f0;
+        --line-soft: #eef2f7;
+        --shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.14);
+      }
+      :root[data-theme="dark"] {
+        --blue: #5a86ff;
+        --blue-deep: #4a73e8;
+        --ink: #e9eef8;
+        --text: #c3ccdc;
+        --muted: #8b97ad;
+        --line: #26303f;
+        --line-soft: #1c2431;
+        --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.6);
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: #fff;
+        color: var(--ink);
+        font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+        font-size: 14px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      :root[data-theme="dark"] body { background: #0c1017; }
+      h1, h2, h3, p, ul { margin: 0; }
+      a { color: inherit; text-decoration: none; }
+      button { font: inherit; color: inherit; }
+
+      .page { max-width: 1080px; margin: 0 auto; padding: 32px 32px 96px; }
+      .page-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+      .page-head h2 { font-size: 20px; font-weight: 700; }
+      .theme-btn {
+        padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px;
+        background: #fff; color: var(--text); cursor: pointer;
+      }
+      :root[data-theme="dark"] .theme-btn { background: #131a25; }
+
+      /* ===== 项目卡片组（模板主体） ===== */
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 28px;
+      }
+
+      .card { display: block; min-width: 0; }
+
+      .card-cover {
+        position: relative;
+        display: grid;
+        place-items: center;
+        aspect-ratio: 16 / 10;
+        border-radius: 12px;
+        overflow: hidden;
+        transition: box-shadow 0.25s ease, transform 0.25s ease;
+      }
+      .card:hover .card-cover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+
+      .card-cover .glyph {
+        color: rgba(255, 255, 255, 0.9);
+        font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+        font-size: 46px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+      }
+
+      .card-stars {
+        position: absolute;
+        left: 10px;
+        bottom: 10px;
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 2px 10px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.42);
+        color: #fff;
+        font-size: 12px;
+        backdrop-filter: blur(3px);
+      }
+      .card-stars .stat { display: inline-flex; align-items: center; gap: 4px; }
+      .card-stars .sep { width: 1px; height: 9px; background: rgba(255, 255, 255, 0.4); }
+      .card-stars svg { width: 12px; height: 12px; }
+
+      .card h3 {
+        margin-top: 12px;
+        font-size: 16px;
+        font-weight: 600;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .card-author {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .up-badge {
+        padding: 0 4px;
+        border: 1px solid #cbd5e1;
+        border-radius: 4px;
+        color: #94a3b8;
+        font-size: 10px;
+        line-height: 14px;
+      }
+      :root[data-theme="dark"] .up-badge { border-color: #39465c; color: #8b97ad; }
+      .card-date { margin-left: auto; color: var(--muted); font-size: 12px; }
+
+      /* 封面配色 */
+      .g-blue   { background: linear-gradient(140deg, #2b6cb0, #1e3a8a); }
+      .g-mint   { background: linear-gradient(140deg, #0f9d76, #065f46); }
+      .g-violet { background: linear-gradient(140deg, #7c5cd6, #4c1d95); }
+      .g-amber  { background: linear-gradient(140deg, #d97706, #92400e); }
+      .g-rose   { background: linear-gradient(140deg, #db2777, #9d174d); }
+      .g-slate  { background: linear-gradient(140deg, #475569, #1e293b); }
+
+      @media (max-width: 860px) {
+        .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 560px) {
+        .cards { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="page-head">
+        <h2>开源项目卡片组</h2>
+        <button class="theme-btn" type="button" id="themeToggle">切换深色</button>
+      </div>
+
+      <!-- 卡片组：复制 .cards 节点即可复用；每张 .card 对应一个项目 -->
+      <div class="cards">
+        <a class="card" href="项目详情页模板.html">
+          <div class="card-cover g-blue">
+            <span class="glyph">{ }</span>
+            <span class="card-stars">
+              <span class="stat">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.8l5.9-.9z"/></svg>
+                12.5k
+              </span>
+              <span class="sep"></span>
+              <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M2.2 12S5.7 6.2 12 6.2 21.8 12 21.8 12 18.3 17.8 12 17.8 2.2 12 2.2 12z"/><circle cx="12" cy="12" r="2.8" fill="currentColor" stroke="none"/></svg>
+                8.4k
+              </span>
+            </span>
+          </div>
+          <h3>SCUT 课程表导出</h3>
+          <div class="card-author"><span class="up-badge">UP</span>lin<span class="card-date">2026-01-10</span></div>
+        </a>
+
+        <a class="card" href="项目详情页模板.html">
+          <div class="card-cover g-violet">
+            <span class="glyph">◎</span>
+            <span class="card-stars">
+              <span class="stat">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.8l5.9-.9z"/></svg>
+                9.8k
+              </span>
+              <span class="sep"></span>
+              <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M2.2 12S5.7 6.2 12 6.2 21.8 12 21.8 12 18.3 17.8 12 17.8 2.2 12 2.2 12z"/><circle cx="12" cy="12" r="2.8" fill="currentColor" stroke="none"/></svg>
+                6.2k
+              </span>
+            </span>
+          </div>
+          <h3>校园地图 API</h3>
+          <div class="card-author"><span class="up-badge">UP</span>maple<span class="card-date">2026-01-08</span></div>
+        </a>
+
+        <a class="card" href="项目详情页模板.html">
+          <div class="card-cover g-mint">
+            <span class="glyph">$</span>
+            <span class="card-stars">
+              <span class="stat">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.8l5.9-.9z"/></svg>
+                8.6k
+              </span>
+              <span class="sep"></span>
+              <span class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M2.2 12S5.7 6.2 12 6.2 21.8 12 21.8 12 18.3 17.8 12 17.8 2.2 12 2.2 12z"/><circle cx="12" cy="12" r="2.8" fill="currentColor" stroke="none"/></svg>
+                5.1k
+              </span>
+            </span>
+          </div>
+          <h3>宿舍网络一键配置</h3>
+          <div class="card-author"><span class="up-badge">UP</span>wifi_5g<span class="card-date">2025-12-28</span></div>
+        </a>
+      </div>
+    </div>
+
+    <script>
+      try {
+        var t = new URLSearchParams(location.search).get("theme");
+        if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+      var btn = document.getElementById("themeToggle");
+      if (document.documentElement.dataset.theme === "dark") btn.textContent = "切换浅色";
+      btn.addEventListener("click", function () {
+        var next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        document.documentElement.dataset.theme = next;
+        btn.textContent = next === "dark" ? "切换浅色" : "切换深色";
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>提交项目 · SCUTwiki</title>
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      (function () {
+        try {
+          var t = new URLSearchParams(location.search).get("theme") || localStorage.getItem("os-theme");
+          if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="nav">
+      <a class="nav-logo" href="index.html"><img class="logo-mark" src="assets/logo-mark.png" alt="SCUTWiki" /><span class="logo-text">SCUT<span class="logo-wiki">Wiki</span></span></a>
+      <nav class="nav-menu">
+        <a class="nav-item" href="#">首页</a>
+        <a class="nav-item" href="#">通用</a>
+        <a class="nav-item" href="#">学院</a>
+        <a class="nav-item" href="#">组织</a>
+        <a class="nav-item is-current" href="index.html">开源</a>
+        <a class="nav-item" href="#">联系</a>
+        <a class="nav-item" href="#">其他</a>
+      </nav>
+
+      <button class="cord" type="button" id="themeToggle" aria-label="切换到深色模式" title="切换浅色 / 深色模式">
+        <span class="cord-body">
+          <span class="cord-line"></span>
+          <span class="cord-knob"></span>
+        </span>
+      </button>
+    </header>
+
+    <div class="layout">
+      <aside class="rail">
+        <div class="rail-inner">
+          <a class="rail-home" href="index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5"></path>
+              <path d="m11 18-6-6 6-6"></path>
+            </svg>
+            返回
+          </a>
+          <div class="rail-actions rail-nav">
+            <a class="rail-btn" href="guide.html">投稿流程</a>
+            <a class="rail-btn is-active" href="submit.html">提交项目</a>
+            <a class="rail-btn" href="myposts.html">我的投稿</a>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <div class="records-head">
+          <div>
+            <h2>提交项目</h2>
+            <p class="crumbs">带 <span style="color:#dc2626">*</span> 为必填项；信息准备方式可先看「投稿流程」</p>
+          </div>
+        </div>
+
+        <!-- 表单（提交成功前显示） -->
+        <form class="post-form" id="postForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="fName">项目名称 <span class="req">*</span></label>
+              <input id="fName" type="text" placeholder="例如：基于 STM32 的环境监测站" />
+            </div>
+
+            <div class="field">
+              <label for="fLicense">开源许可证 <span class="req">*</span></label>
+              <select id="fLicense">
+                <option>MIT</option>
+                <option>Apache-2.0</option>
+                <option>GPL-3.0</option>
+                <option>BSD-3-Clause</option>
+                <option>CC BY-SA 4.0</option>
+                <option>其他 / 仓库内说明</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="fRepo">仓库地址 <span class="req">*</span></label>
+              <input id="fRepo" type="url" placeholder="https://github.com/xxx/xxx" />
+              <p class="field-hint">代码仓库主页链接，需公开可访问</p>
+            </div>
+
+            <div class="field">
+              <label for="fDemo">演示 / 文档地址</label>
+              <input id="fDemo" type="url" placeholder="https://…（选填）" />
+            </div>
+
+            <div class="field">
+              <label for="fCat">项目分类 <span class="req">*</span></label>
+              <select id="fCat">
+                <option>硬件 / 固件</option>
+                <option>嵌入式工具</option>
+                <option>Web 应用</option>
+                <option>移动端应用</option>
+                <option>开发工具 / 脚本</option>
+                <option>教程 / 学习资料</option>
+                <option>其他</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="fTags">标签</label>
+              <input id="fTags" type="text" placeholder="多个标签用逗号分隔，如：STM32, 传感器, IoT" />
+            </div>
+
+            <div class="field field-wide">
+              <label for="fBrief">一句话简介 <span class="req">*</span></label>
+              <input id="fBrief" type="text" placeholder="用一句话说明项目做什么、适合谁（50 字以内）" />
+            </div>
+
+            <div class="field field-wide">
+              <label for="fDesc">详细介绍 <span class="req">*</span></label>
+              <textarea id="fDesc" placeholder="建议包含：项目背景、核心功能、技术栈 / 硬件平台、运行方式、适用人群与后续计划。"></textarea>
+            </div>
+
+            <!-- 封面图：上传 / 预设 -->
+            <div class="field field-wide">
+              <label>封面图</label>
+              <div class="cover-picker">
+                <div class="cover-tabs">
+                  <button type="button" class="cover-tab is-active" data-cover="upload">上传图片</button>
+                  <button type="button" class="cover-tab" data-cover="preset">预设封面</button>
+                </div>
+
+                <div class="cover-pane" id="paneUpload">
+                  <div class="upload-drop">
+                    <strong>点击选择</strong> 或拖拽截图到此处上传<br />
+                    建议尺寸 16:9，清晰展示界面或实物效果
+                  </div>
+                </div>
+
+                <div class="cover-pane" id="panePreset" hidden>
+                  <div class="filter-row">
+                    <span class="filter-label">底色：</span>
+                    <div class="tags" id="toneFilters"></div>
+                  </div>
+                  <div class="filter-row">
+                    <span class="filter-label">图案：</span>
+                    <div class="tags" id="glyphFilters"></div>
+                  </div>
+                  <div class="cover-grid" id="coverGrid"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="fAuthor">作者 / 团队名称 <span class="req">*</span></label>
+              <input id="fAuthor" type="text" placeholder="个人昵称或团队名" />
+            </div>
+
+            <div class="field">
+              <label for="fContact">联系方式 <span class="req">*</span></label>
+              <input id="fContact" type="email" placeholder="邮箱（用于审核反馈与后续联系）" />
+            </div>
+          </div>
+
+          <label class="consent">
+            <input type="checkbox" id="fConsent" />
+            <span>我确认：项目内容为原创或已获授权，仓库公开可访问，不存在侵权或违规内容；同意平台在收录后以表单信息展示项目，并保留作者署名。</span>
+          </label>
+
+          <div class="form-actions">
+            <button class="btn-primary" type="submit" id="submitBtn">提交投稿</button>
+            <button class="btn-ghost" type="button">保存草稿</button>
+          </div>
+        </form>
+
+        <!-- 提交成功态 -->
+        <section class="post-success" id="submitSuccess" hidden>
+          <div class="building-card">
+            <span class="badge">提交成功</span>
+            <h1>投稿已进入审核队列</h1>
+            <p>编辑部将在 3–5 个工作日内完成审核，结果会发送到你填写的联系邮箱，也可以在「我的投稿」中查看进度。</p>
+            <a href="myposts.html">查看我的投稿</a>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
