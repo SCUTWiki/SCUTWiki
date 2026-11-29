@@ -1,15 +1,36 @@
 {
-  "generatedAt": "2026-11-29T13:14:48.036Z",
+  "generatedAt": "2026-11-29T13:36:04.975Z",
   "counts": {
-    "doc": 7,
-    "file": 2,
-    "link": 38
+    "doc": 8,
+    "file": 4,
+    "link": 41
   },
   "fileTypes": {
     "png": 1,
+    "jpg": 2,
     "pdf": 1
   },
   "entries": [
+    {
+      "type": "doc",
+      "slug": "hecksong_note3rd",
+      "title": "第三届知乎黑客松宣讲会记录",
+      "section": "其他模块",
+      "module": "待放",
+      "submodule": null,
+      "summary": "参赛介绍、奖励机制、AI Works 下的域名代理与构建、作品建议。",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "links": [
+        "https://mp.weixin.qq.com/s/_O1AACXcD3WysuYMLeMrOw"
+      ],
+      "files": [
+        "public/files/黑客松提供资源.jpg",
+        "public/files/黑客松职业选择.jpg"
+      ],
+      "path": "src/content/待放/hecksong_note3rd.md",
+      "href": "/wiki/hecksong_note3rd",
+      "html": "<p>官方活动介绍：<a href=\"https://mp.weixin.qq.com/s/_O1AACXcD3WysuYMLeMrOw\">知乎黑客松竞赛介绍</a></p>\n<p>主讲人侯老师：知乎论坛测试负责人、黑客松技术负责人</p>\n<p>第三届黑客松（大湾区，决赛深圳），s2 开始对应大学生（北京）</p>\n<p>提到知乎底下 AI Works：代理域名（对应外网找域名）+ AI 数据开放平台，且只要报名就有价值 800 美元的算力资源补贴</p>\n<p>AI Works 步骤：项目填入，给出给 AI 看的文字 zip，生成。\n可以直接部署在 AI Works，也可以用其他各种方式提交，详情可加小助手询问</p>\n<p><img src=\"/files/%E9%BB%91%E5%AE%A2%E6%9D%BE%E6%8F%90%E4%BE%9B%E8%B5%84%E6%BA%90.jpg\" alt=\"黑客松提供资源\"></p>\n<p>侯老师：互联网红利还在，思考：我是什么人，我擅长什么（我（侯老师）喜欢找问题，所以做测试）</p>\n<p>选择企业，放在能做核心业务的岗位，能力提升更快，提升后再考虑公司规模</p>\n<p>面试 30 分钟争取均分三份：10 分自我介绍（逻辑流畅通顺，团队问题），10 分面试官问题（打磨不会的，拿出专业能力，给到结果），10 分与面试官沟通（提问，提出顾虑，磨合，双向选择，体现思考的价值，思考是否有提升是否适合）</p>\n<p><img src=\"/files/%E9%BB%91%E5%AE%A2%E6%9D%BE%E8%81%8C%E4%B8%9A%E9%80%89%E6%8B%A9.jpg\" alt=\"黑客松职业选择\"></p>\n<p>学生问：青年科创和学生不一样，建议学生做什么方向？</p>\n<p>答：辅助获取知识或出海方向。</p>\n<p>介绍了一个往届很简单但有小巧思的小应用：看论文难免枯燥走神，所以参赛者灰化其他行，放大加深中心行，更能集中注意力。</p>\n<p>作品按四个维度评分，具体问官方微信小助手</p>\n<p>重复的作品种类：侯老师讲了内部也进行过黑客松，他刘看山养宠，差点获奖，但自此后面看到很多成长型宠物，内容和定位都比较重复。</p>\n<p>提供的 API 开放知乎内部的数据，与其他模型的区别在于针对文本 AI 味进行打击，人味更重</p>\n<p>使用方法：用知乎账号，登录看山工作台，是自己的大模型，作为一个基础不足的同学不太会用 AI 或计算机的人的辅助 skill 集合</p>\n<p>问：如果做的是硬件怎么提交，体验链接、git 仓库源码、展示视频等等。</p>\n"
+    },
     {
       "type": "doc",
       "slug": "Web_make_Now",
@@ -17,15 +38,17 @@
       "section": "大学主模块",
       "module": "待放",
       "submodule": null,
-      "summary": "了解到现在有很多 AI + X 的活动或竞赛，根据笔者搭建本站的经验整理的入门指导。",
+      "summary": "了解到现在有很多 AI + X 的活动或竞赛，根据笔者搭建本站的经验整理新手指导，供大家用AI搭建公用的应用。",
       "updatedAt": "2026-11-28T00:00:00.000Z",
       "links": [
-        "https://blog.csdn.net/2603_97351629/article/details/169646287"
+        "https://blog.csdn.net/2603_97351629/article/details/169646287",
+        "https://www.runoob.com/",
+        "https://cn.vuejs.org/"
       ],
       "files": [],
       "path": "src/content/待放/Web_make_Now.md",
       "href": "/wiki/Web_make_Now",
-      "html": "<h2>静态前端网页快速建成</h2>\n<p>可以先从<strong>菜鸟教程</strong>了解网站的基本概念，弄清楚 HTML、CSS、JavaScript 三者各自负责什么。HTML 学到「属性」那一章即可，想深入再继续。</p>\n<p>接下来找到 <strong>Vue.js 的官方网址</strong>，跟着教程学如何部署。滑到最底部，找到「边学边做」，学完就能掌握个大概，然后跳到「示例」部分。</p>\n<ul>\n<li>额外学习 <code>RouterLink</code> 的组件写法</li>\n<li><code>script</code> 和 <code>template</code> 可以自己研究怎么写</li>\n<li><code>Style Scope</code>（样式作用域）可以交给 AI 完善</li>\n</ul>\n<h2>部署与域名</h2>\n<p>如果只想做静态前端网站，<strong>买国外域名即可</strong>，国内域名需要备案。</p>\n<p>常见做法是用 GitHub Pages 或其他托管平台展示前端，然后在购买域名的网站里，把 DNS 指向托管平台给出的地址。这里以 Netlify 为例。</p>\n<h2>去掉 Netlify 水印</h2>\n<p>Netlify 免费版右下角会有 “Powered by Netlify” 徽章，可以用 CSS 注入法隐藏：</p>\n<p>参考：<a href=\"https://blog.csdn.net/2603_97351629/article/details/169646287\">Netlify 免费版如何隐藏右下角 “Powered by Netlify” 徽章（CSDN）</a></p>\n"
+      "html": "<h2>静态前端网页快速建成</h2>\n<p>可以先从<strong>菜鸟教程（<a href=\"https://www.runoob.com/\">www.runoob.com</a>）</strong> 找到<strong>网站搭建</strong>了解网站的基本概念，弄清楚 HTML、CSS、JavaScript 三者各自负责什么。</p>\n<p>HTML 学到「属性」那一章即可，想深入再继续。</p>\n<p>接下来找到 <strong>Vue.js 的官方网址（<a href=\"https://cn.vuejs.org/\">cn.vuejs.org</a>）</strong>，跟着教程学如何部署。然后点击<strong>快速上手</strong>滑到最底部，找到「边学边做」，学完就能掌握个大概，然后跳到「示例」部分。</p>\n<ul>\n<li>额外学习 <code>RouterLink</code>的组件写法</li>\n<li><code>script</code> 和 <code>template</code> 可以先自己研究怎么写</li>\n<li><code>Style Scope</code>（样式作用域）可以交给 AI 完善</li>\n</ul>\n<h2>部署与域名（放到公网）</h2>\n<p>首先明确自己是否需要git相关网站做仓库云储存（推荐做），个人完成的项目也可选择不做。初学者可以在网上找较新的教学视频进行学习</p>\n<p>如果只想做静态前端网站，<strong>买国外域名即可（找一些国内方便支付的知名网站即可，如Namesilo、GoDaddy）</strong>，国内域名需要备案。补充：最近听了知乎黑客松的宣讲会，了解到知乎下的ai works提供了底下域名部署服务，实在搞不明白域名购买的可以了解一下，我会另写一篇有关黑客松宣讲会的记录。</p>\n<p>常见做法是用 GitHub Pages 或其他托管平台展示前端，然后在购买域名的网站里，把 DNS 指向托管平台给出的地址。这里以 Netlify 为例：</p>\n<p>Netlify可以连接GitHub的账号并检测其中仓库进行代理构建网站页面，可自动构建（每月免费300积分，检测仓库变动自动构建一次15积分，建议设置路径到稳定版本的分支），也可以用GitHub page action自动构建然后加到Netlify代理（推荐），如果没有做git仓库的也可以直接拖拽文件到相应位置。</p>\n<p>连接仓库后，填入购买的域名进行DNS构建，把给出的代理码放到购买域名的网站代理服务中（具体看是什么网站,，比如Namesilo，找到Domain Manager页面中找到Change Nameservers以填入）</p>\n<h2>去掉 Netlify 水印</h2>\n<p>Netlify 免费版右下角会有 “Powered by Netlify” 徽章，可以用 CSS 注入法隐藏：</p>\n<p>参考：<a href=\"https://blog.csdn.net/2603_97351629/article/details/169646287\">Netlify 免费版如何隐藏右下角 “Powered by Netlify” 徽章（CSDN）</a></p>\n"
     },
     {
       "type": "doc",
@@ -167,6 +190,26 @@
   "files": [
     {
       "type": "file",
+      "title": "黑客松职业选择.jpg",
+      "path": "public/files/黑客松职业选择.jpg",
+      "ext": "jpg",
+      "size": 2272994,
+      "from": "hecksong_note3rd",
+      "url": "/files/黑客松职业选择.jpg",
+      "updatedAt": "2026-11-29T13:33:02.699Z"
+    },
+    {
+      "type": "file",
+      "title": "黑客松提供资源.jpg",
+      "path": "public/files/黑客松提供资源.jpg",
+      "ext": "jpg",
+      "size": 1451144,
+      "from": "hecksong_note3rd",
+      "url": "/files/黑客松提供资源.jpg",
+      "updatedAt": "2026-11-29T13:33:02.684Z"
+    },
+    {
+      "type": "file",
       "title": "一些科普性的方向建议.pdf",
       "path": "public/files/一些科普性的方向建议.pdf",
       "ext": "pdf",
@@ -189,9 +232,36 @@
   "links": [
     {
       "type": "link",
+      "title": "知乎黑客松竞赛介绍",
+      "url": "https://mp.weixin.qq.com/s/_O1AACXcD3WysuYMLeMrOw",
+      "host": "mp.weixin.qq.com",
+      "path": "content:hecksong_note3rd",
+      "from": "hecksong_note3rd",
+      "updatedAt": "2026-11-29T00:00:00.000Z"
+    },
+    {
+      "type": "link",
       "title": "Netlify 免费版如何隐藏右下角 “Powered by Netlify” 徽章（CSDN）",
       "url": "https://blog.csdn.net/2603_97351629/article/details/169646287",
       "host": "blog.csdn.net",
+      "path": "content:Web_make_Now",
+      "from": "Web_make_Now",
+      "updatedAt": "2026-11-28T00:00:00.000Z"
+    },
+    {
+      "type": "link",
+      "title": "www.runoob.com",
+      "url": "https://www.runoob.com/",
+      "host": "runoob.com",
+      "path": "content:Web_make_Now",
+      "from": "Web_make_Now",
+      "updatedAt": "2026-11-28T00:00:00.000Z"
+    },
+    {
+      "type": "link",
+      "title": "cn.vuejs.org",
+      "url": "https://cn.vuejs.org/",
+      "host": "cn.vuejs.org",
       "path": "content:Web_make_Now",
       "from": "Web_make_Now",
       "updatedAt": "2026-11-28T00:00:00.000Z"
@@ -533,6 +603,55 @@
   "recent": [
     {
       "type": "file",
+      "title": "黑客松职业选择.jpg",
+      "path": "public/files/黑客松职业选择.jpg",
+      "ext": "jpg",
+      "size": 2272994,
+      "from": "hecksong_note3rd",
+      "url": "/files/黑客松职业选择.jpg",
+      "updatedAt": "2026-11-29T13:33:02.699Z"
+    },
+    {
+      "type": "file",
+      "title": "黑客松提供资源.jpg",
+      "path": "public/files/黑客松提供资源.jpg",
+      "ext": "jpg",
+      "size": 1451144,
+      "from": "hecksong_note3rd",
+      "url": "/files/黑客松提供资源.jpg",
+      "updatedAt": "2026-11-29T13:33:02.684Z"
+    },
+    {
+      "type": "doc",
+      "slug": "hecksong_note3rd",
+      "title": "第三届知乎黑客松宣讲会记录",
+      "section": "其他模块",
+      "module": "待放",
+      "submodule": null,
+      "summary": "参赛介绍、奖励机制、AI Works 下的域名代理与构建、作品建议。",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "links": [
+        "https://mp.weixin.qq.com/s/_O1AACXcD3WysuYMLeMrOw"
+      ],
+      "files": [
+        "public/files/黑客松提供资源.jpg",
+        "public/files/黑客松职业选择.jpg"
+      ],
+      "path": "src/content/待放/hecksong_note3rd.md",
+      "href": "/wiki/hecksong_note3rd",
+      "html": "<p>官方活动介绍：<a href=\"https://mp.weixin.qq.com/s/_O1AACXcD3WysuYMLeMrOw\">知乎黑客松竞赛介绍</a></p>\n<p>主讲人侯老师：知乎论坛测试负责人、黑客松技术负责人</p>\n<p>第三届黑客松（大湾区，决赛深圳），s2 开始对应大学生（北京）</p>\n<p>提到知乎底下 AI Works：代理域名（对应外网找域名）+ AI 数据开放平台，且只要报名就有价值 800 美元的算力资源补贴</p>\n<p>AI Works 步骤：项目填入，给出给 AI 看的文字 zip，生成。\n可以直接部署在 AI Works，也可以用其他各种方式提交，详情可加小助手询问</p>\n<p><img src=\"/files/%E9%BB%91%E5%AE%A2%E6%9D%BE%E6%8F%90%E4%BE%9B%E8%B5%84%E6%BA%90.jpg\" alt=\"黑客松提供资源\"></p>\n<p>侯老师：互联网红利还在，思考：我是什么人，我擅长什么（我（侯老师）喜欢找问题，所以做测试）</p>\n<p>选择企业，放在能做核心业务的岗位，能力提升更快，提升后再考虑公司规模</p>\n<p>面试 30 分钟争取均分三份：10 分自我介绍（逻辑流畅通顺，团队问题），10 分面试官问题（打磨不会的，拿出专业能力，给到结果），10 分与面试官沟通（提问，提出顾虑，磨合，双向选择，体现思考的价值，思考是否有提升是否适合）</p>\n<p><img src=\"/files/%E9%BB%91%E5%AE%A2%E6%9D%BE%E8%81%8C%E4%B8%9A%E9%80%89%E6%8B%A9.jpg\" alt=\"黑客松职业选择\"></p>\n<p>学生问：青年科创和学生不一样，建议学生做什么方向？</p>\n<p>答：辅助获取知识或出海方向。</p>\n<p>介绍了一个往届很简单但有小巧思的小应用：看论文难免枯燥走神，所以参赛者灰化其他行，放大加深中心行，更能集中注意力。</p>\n<p>作品按四个维度评分，具体问官方微信小助手</p>\n<p>重复的作品种类：侯老师讲了内部也进行过黑客松，他刘看山养宠，差点获奖，但自此后面看到很多成长型宠物，内容和定位都比较重复。</p>\n<p>提供的 API 开放知乎内部的数据，与其他模型的区别在于针对文本 AI 味进行打击，人味更重</p>\n<p>使用方法：用知乎账号，登录看山工作台，是自己的大模型，作为一个基础不足的同学不太会用 AI 或计算机的人的辅助 skill 集合</p>\n<p>问：如果做的是硬件怎么提交，体验链接、git 仓库源码、展示视频等等。</p>\n"
+    },
+    {
+      "type": "link",
+      "title": "知乎黑客松竞赛介绍",
+      "url": "https://mp.weixin.qq.com/s/_O1AACXcD3WysuYMLeMrOw",
+      "host": "mp.weixin.qq.com",
+      "path": "content:hecksong_note3rd",
+      "from": "hecksong_note3rd",
+      "updatedAt": "2026-11-29T00:00:00.000Z"
+    },
+    {
+      "type": "file",
       "title": "一些科普性的方向建议.pdf",
       "path": "public/files/一些科普性的方向建议.pdf",
       "ext": "pdf",
@@ -548,21 +667,41 @@
       "section": "大学主模块",
       "module": "待放",
       "submodule": null,
-      "summary": "了解到现在有很多 AI + X 的活动或竞赛，根据笔者搭建本站的经验整理的入门指导。",
+      "summary": "了解到现在有很多 AI + X 的活动或竞赛，根据笔者搭建本站的经验整理新手指导，供大家用AI搭建公用的应用。",
       "updatedAt": "2026-11-28T00:00:00.000Z",
       "links": [
-        "https://blog.csdn.net/2603_97351629/article/details/169646287"
+        "https://blog.csdn.net/2603_97351629/article/details/169646287",
+        "https://www.runoob.com/",
+        "https://cn.vuejs.org/"
       ],
       "files": [],
       "path": "src/content/待放/Web_make_Now.md",
       "href": "/wiki/Web_make_Now",
-      "html": "<h2>静态前端网页快速建成</h2>\n<p>可以先从<strong>菜鸟教程</strong>了解网站的基本概念，弄清楚 HTML、CSS、JavaScript 三者各自负责什么。HTML 学到「属性」那一章即可，想深入再继续。</p>\n<p>接下来找到 <strong>Vue.js 的官方网址</strong>，跟着教程学如何部署。滑到最底部，找到「边学边做」，学完就能掌握个大概，然后跳到「示例」部分。</p>\n<ul>\n<li>额外学习 <code>RouterLink</code> 的组件写法</li>\n<li><code>script</code> 和 <code>template</code> 可以自己研究怎么写</li>\n<li><code>Style Scope</code>（样式作用域）可以交给 AI 完善</li>\n</ul>\n<h2>部署与域名</h2>\n<p>如果只想做静态前端网站，<strong>买国外域名即可</strong>，国内域名需要备案。</p>\n<p>常见做法是用 GitHub Pages 或其他托管平台展示前端，然后在购买域名的网站里，把 DNS 指向托管平台给出的地址。这里以 Netlify 为例。</p>\n<h2>去掉 Netlify 水印</h2>\n<p>Netlify 免费版右下角会有 “Powered by Netlify” 徽章，可以用 CSS 注入法隐藏：</p>\n<p>参考：<a href=\"https://blog.csdn.net/2603_97351629/article/details/169646287\">Netlify 免费版如何隐藏右下角 “Powered by Netlify” 徽章（CSDN）</a></p>\n"
+      "html": "<h2>静态前端网页快速建成</h2>\n<p>可以先从<strong>菜鸟教程（<a href=\"https://www.runoob.com/\">www.runoob.com</a>）</strong> 找到<strong>网站搭建</strong>了解网站的基本概念，弄清楚 HTML、CSS、JavaScript 三者各自负责什么。</p>\n<p>HTML 学到「属性」那一章即可，想深入再继续。</p>\n<p>接下来找到 <strong>Vue.js 的官方网址（<a href=\"https://cn.vuejs.org/\">cn.vuejs.org</a>）</strong>，跟着教程学如何部署。然后点击<strong>快速上手</strong>滑到最底部，找到「边学边做」，学完就能掌握个大概，然后跳到「示例」部分。</p>\n<ul>\n<li>额外学习 <code>RouterLink</code>的组件写法</li>\n<li><code>script</code> 和 <code>template</code> 可以先自己研究怎么写</li>\n<li><code>Style Scope</code>（样式作用域）可以交给 AI 完善</li>\n</ul>\n<h2>部署与域名（放到公网）</h2>\n<p>首先明确自己是否需要git相关网站做仓库云储存（推荐做），个人完成的项目也可选择不做。初学者可以在网上找较新的教学视频进行学习</p>\n<p>如果只想做静态前端网站，<strong>买国外域名即可（找一些国内方便支付的知名网站即可，如Namesilo、GoDaddy）</strong>，国内域名需要备案。补充：最近听了知乎黑客松的宣讲会，了解到知乎下的ai works提供了底下域名部署服务，实在搞不明白域名购买的可以了解一下，我会另写一篇有关黑客松宣讲会的记录。</p>\n<p>常见做法是用 GitHub Pages 或其他托管平台展示前端，然后在购买域名的网站里，把 DNS 指向托管平台给出的地址。这里以 Netlify 为例：</p>\n<p>Netlify可以连接GitHub的账号并检测其中仓库进行代理构建网站页面，可自动构建（每月免费300积分，检测仓库变动自动构建一次15积分，建议设置路径到稳定版本的分支），也可以用GitHub page action自动构建然后加到Netlify代理（推荐），如果没有做git仓库的也可以直接拖拽文件到相应位置。</p>\n<p>连接仓库后，填入购买的域名进行DNS构建，把给出的代理码放到购买域名的网站代理服务中（具体看是什么网站,，比如Namesilo，找到Domain Manager页面中找到Change Nameservers以填入）</p>\n<h2>去掉 Netlify 水印</h2>\n<p>Netlify 免费版右下角会有 “Powered by Netlify” 徽章，可以用 CSS 注入法隐藏：</p>\n<p>参考：<a href=\"https://blog.csdn.net/2603_97351629/article/details/169646287\">Netlify 免费版如何隐藏右下角 “Powered by Netlify” 徽章（CSDN）</a></p>\n"
     },
     {
       "type": "link",
       "title": "Netlify 免费版如何隐藏右下角 “Powered by Netlify” 徽章（CSDN）",
       "url": "https://blog.csdn.net/2603_97351629/article/details/169646287",
       "host": "blog.csdn.net",
+      "path": "content:Web_make_Now",
+      "from": "Web_make_Now",
+      "updatedAt": "2026-11-28T00:00:00.000Z"
+    },
+    {
+      "type": "link",
+      "title": "www.runoob.com",
+      "url": "https://www.runoob.com/",
+      "host": "runoob.com",
+      "path": "content:Web_make_Now",
+      "from": "Web_make_Now",
+      "updatedAt": "2026-11-28T00:00:00.000Z"
+    },
+    {
+      "type": "link",
+      "title": "cn.vuejs.org",
+      "url": "https://cn.vuejs.org/",
+      "host": "cn.vuejs.org",
       "path": "content:Web_make_Now",
       "from": "Web_make_Now",
       "updatedAt": "2026-11-28T00:00:00.000Z"
@@ -585,118 +724,6 @@
       "path": "src/content/待放/S_H_Advice.md",
       "href": "/wiki/Software_Hardware_Advice",
       "html": "<h1>软件、硬件与 AI 方向概览</h1>\n<p>——转自计算机协会26年招新群</p>\n<p>在计算机相关学习与实践中，方向大体可以分为三类：软件方向、硬件方向、AI 方向。 其中软件方向和硬件方向是传统主线，AI 方向则是近几年快速发展的独立技术栈，已经形成了从算法、模型、训练、推理到基础设施和硬件加速的完整体系。</p>\n<h2>一、软件方向</h2>\n<p>软件方向主要关注“如何把功能做出来”，强调编程能力、系统设计、工程实现和产品落地。</p>\n<h3>1. 前端开发</h3>\n<p>前端负责网页、客户端界面和交互体验。主要内容包括 HTML、CSS、JavaScript，以及 Vue、React 等框架。\n适合对界面设计、交互逻辑、产品体验感兴趣的同学。\n难易程度： 入门到中等</p>\n<h3>2. 后端开发</h3>\n<p>后端负责业务逻辑、数据处理、接口设计、权限控制和服务部署。常用语言有 Java、Python、Go（未来的方向）、Node.js。\n适合喜欢系统逻辑、接口设计和工程开发的同学。\n难易程度： 中等到较难</p>\n<h3>3. 全栈开发</h3>\n<p>全栈开发同时涉及前端和后端，能够独立完成一个完整系统。\n适合想快速做出完整项目、参加比赛或做创业型产品的同学。\n难易程度： 中等到较难</p>\n<h3>4. 移动端开发</h3>\n<p>移动端开发主要面向 Android、iOS 或跨平台应用，如 Flutter、React Native。\n核心是页面适配、系统接口调用和移动端交互体验。\n难易程度： 中等</p>\n<h3>5. 桌面端开发</h3>\n<p>桌面端开发包括 Windows、Linux、macOS 上的软件应用开发。常见技术有 Python Qt、Electron、C#、JavaFX。\n适合做工具软件、科研工具、实验平台和本地应用。\n难易程度： 入门到中等</p>\n<h3>6. 嵌入式软件</h3>\n<p>嵌入式软件运行在硬件设备内部，常见于单片机、传感器、控制器和机器人系统。主要内容包括 C/C++、外设驱动、串口通信、实时控制和底层调试。\n难易程度： 较难</p>\n<h3>7. 操作系统与系统软件</h3>\n<p>该方向偏底层，关注进程、线程、内存、文件系统、调度、系统调用等内容。\n适合喜欢底层原理、系统性能和内核机制的同学。\n难易程度： 较难</p>\n<h3>8. 测试与质量保障</h3>\n<p>测试方向负责保证软件功能正确、性能稳定、兼容性良好。\n包括功能测试、接口测试、自动化测试、性能测试和缺陷管理。\n难易程度： 入门到中等</p>\n<h3>9. 运维与 DevOps</h3>\n<p>DevOps 方向负责部署、监控、日志、容器化、CI/CD 和系统自动化。\n需要掌握 Linux、Docker、Shell、网络和服务器管理。\n难易程度： 中等到较难</p>\n<h3>10. 数据分析与数据工程</h3>\n<p>数据分析偏向业务分析、数据清洗、统计建模和报表展示；数据工程偏向数据管道、ETL、仓库和调度系统。\n适合对数据处理和业务洞察感兴趣的同学。\n难易程度： 入门到中等</p>\n<h2>二、硬件方向</h2>\n<p>硬件方向主要关注“设备怎么做出来、怎么稳定运行”，强调电路、器件、控制、通信和系统集成。由于绝大部分不仅需要物理，还要求软硬结合，所以整体起步难度就很高，但好在比较稳定</p>\n<h3>1. 单片机开发</h3>\n<p>单片机开发是硬件方向最常见的入门路径。\n主要内容包括 STM32、51、Arduino、GPIO、定时器、ADC、PWM、串口等。\n难易程度： 较难</p>\n<h3>2. 嵌入式系统开发</h3>\n<p>嵌入式系统开发比单片机更完整，通常涉及操作系统、外设驱动、硬件接口和实时控制。 常见于机器人、工业控制、智能设备和边缘终端。\n难易程度： 难</p>\n<h3>3. 电路设计</h3>\n<p>电路设计包括模拟电路、数字电路、信号调理、电源设计等内容。\n这是硬件开发的基础，要求对器件、电压、电流、功耗和稳定性有较强理解。 难易程度： 较难</p>\n<h3>4. PCB 设计</h3>\n<p>PCB 设计主要负责原理图绘制、板级布局布线和信号完整性。\n涉及 Altium Designer、KiCad 等工具，也常与焊接和硬件调试配合。\n难易程度： 中等到较难</p>\n<h3>5. FPGA 开发</h3>\n<p>FPGA 使用 Verilog 或 VHDL 编写硬件逻辑，适合做高速、并行、低延迟系统。常见于通信、图像处理、加速计算和数字系统设计。\n难易程度： 较难</p>\n<h3>6. 传感器与物联网</h3>\n<p>该方向关注环境感知、数据采集和设备联网。\n常见内容包括温湿度、压力、光照、IMU、蓝牙、Wi-Fi、MQTT 等。\n难易程度： 入门到中等</p>\n<h3>7. 机器人与控制系统</h3>\n<p>机器人与控制系统涉及电机控制、姿态控制、路径控制和反馈控制。\n需要结合机械、电路、传感器和控制理论。\n难易程度： 较难</p>\n<h3>8. 计算机体系结构</h3>\n<p>该方向研究 CPU、缓存、内存、总线、流水线、指令集和性能优化。\n适合想理解计算机底层运行机制的同学。\n难易程度： 较难</p>\n<h2>三、AI 方向（LLM普遍方向）</h2>\n<p>AI 方向已经不是单纯的“算法分支”，而是一整套从模型、数据、训练、推理、部署到基础设施和硬件协同的完整体系。\n为了便于理解，可以将 AI 分成五层：应用层、模型层、Infra 层、HPC 层、硬件加速层。</p>\n<h3>1. AI 应用层(智能体开发)</h3>\n<p>这一层面向真实业务场景，重点是“把 AI 用起来”。\n主要内容包括：</p>\n<ul>\n<li>智能问答</li>\n<li>文本生成</li>\n<li>图像识别</li>\n<li>语音识别</li>\n<li>多模态应用</li>\n<li>智能推荐</li>\n<li>Agent 应用</li>\n<li>RAG 检索增强生成</li>\n<li>提示词设计与工作流编排\n这一层更接近产品与工程实现，适合希望快速看到效果的同学。\n难易程度： 入门到中</li>\n</ul>\n<h3>9. AI 模型层</h3>\n<p>模型层关注“模型本身怎么设计、训练和优化”。\n这是 AI 的核心技术层。\n主要内容包括：\n机器学习基础\n深度学习\nCNN、RNN、Transformer\n大语言模型\n预训练与微调\n对齐与强化学习\n多模态模型\n评估与泛化能力分析\n这一层更偏算法、数学和训练经验，适合有一定基础并愿意深入研究的同学。 难易程度： 中等到很难</p>\n<h3>10. AI Infra 层</h3>\n<pre><code>AI Infra 是近几年非常重要的方向，主要解决“模型如何高效训练、部署和服务”。理论上只要AI不是活人，这个岗位就存在一天\n主要内容包括：\n训练框架与分布式训练\n推理服务\n模型加载与调度\n显存管理\nKV Cache 管理\nBatch 策略\n多卡通信\n模型压缩与量化\n自动化部署\n任务编排与资源调度\n典型技术栈可能包括：\nPyTorch\nTensorFlow\nvLLM\nTriton\nDeepSpeed\nRay\nKubernetes\nDocker\nONNX Runtime\n这一层非常适合做工程优化、系统优化和大模型服务平台，也适合对“模型跑得快、跑得稳、跑得省”感兴趣的人。\n难易程度： 较难\n</code></pre>\n<h3>11. AI HPC 层</h3>\n<pre><code>HPC 即高性能计算。AI HPC 主要关注大模型训练与推理中的计算、通信和系统效率问题。 这部分和 AI Infra 有重叠，但更强调底层性能、并行计算和集群计算。\n主要内容包括：\nCUDA 编程\nGPU 并行计算\n多机多卡训练\nNCCL 通信\n张量并行、流水线并行、数据并行\n内存带宽优化\n算子融合\nKernel 优化\n性能 profiling\n集群调度与资源管理\n这类方向非常适合做底层优化、算子加速、训练加速和大模型系统研究。它对计算机体系结构、并行计算和系统能力要求较高。\n难易程度： 很难\n</code></pre>\n<h3>12. AI 硬件加速层</h3>\n<pre><code>这一层关注“AI 跑在什么硬件上、如何更快更省”。\n主要内容包括：\nGPU、NPU、TPU、FPGA 等加速器\n显存与带宽设计\n片上缓存与通信\n异构计算\n边缘 AI 设备\n模型在端侧的部署与压缩\n硬件-软件协同优化\n适合对芯片、系统架构和推理部署感兴趣的同学。\n这一层通常要求同时懂算法、系统和硬件，非常综合。\n难易程度： 很难\n</code></pre>\n<h2>四、物理 AI 与具身智能</h2>\n<pre><code>如果说传统 AI 主要处理的是文本、图像、语音等“数字世界”的信息，那么物理 AI 和 具身智能 更强调让智能体进入真实环境，与物理世界发生交互。它们是 AI 从“理解世界”走向“作用于世界”的关键方向。\n</code></pre>\n<h3>13. 物理 AI 的基本含义</h3>\n<pre><code>物理 AI 通常指面向真实物理环境的智能系统，它不仅要识别信息，还要理解物体状态、空间关系、动力学变化以及任务约束。\n与纯软件 AI 相比，物理 AI 的核心难点不在“看懂”，而在于“能否稳定地感知、推理并执行动作”。\n这类系统通常需要同时具备：\n感知能力：识别物体、场景、姿态和状态\n推理能力：判断当前环境是否满足任务条件\n决策能力：选择下一步动作\n控制能力：将动作稳定映射到真实硬件\n反馈能力：根据传感器结果持续修正策略\n因此，物理 AI 并不是单一模型问题，而是一个融合了感知、控制、规划、学习和系统工程的综合问题。\n</code></pre>\n<h3>14. 具身智能的核心概念</h3>\n<pre><code>具身智能强调“智能不是孤立存在于模型中的，而是存在于身体、环境和交互之中”。 它认为真正的智能体必须通过身体与世界交互，在运动、碰撞、抓取、导航、操作等过程中形成对环境的理解。\n与传统大模型相比，具身智能有几个明显区别：\n输入不再只是文本，而是图像、深度、触觉、IMU、力矩等多模态信号\n输出不再只是回答，而是实际动作、轨迹和控制指令\n目标不再只是语义正确，而是物理上可执行、可稳定、可恢复\n评估不再只看准确率，还要看成功率、鲁棒性、安全性和泛化能力 换句话说，具身智能更像是“会行动的 AI”。\n</code></pre>\n<h3>15. 物理 AI 与具身智能的技术栈</h3>\n<pre><code>这一方向通常需要多层技术协同：\n\n感知层\n\n包括视觉、深度、语音、触觉、力觉、IMU、激光雷达等传感器数据处理。\n目标是让智能体尽可能准确地感知环境。\n\n表征层\n\n将传感器信息转换成可供模型理解的状态表示，例如场景图、目标位姿、障碍物分布、抓取点、可达区域等。\n这一层决定了系统能否“理解自己和环境”。\n\n决策层\n\n负责规划下一步动作，包括行为选择、任务分解、路径规划、抓取策略、姿态调整等。这部分可以使用规则、规划算法、强化学习，也可以使用大模型进行高层决策。\n\n控制层\n\n负责把高层决策落到真实硬件上，例如机械臂轨迹控制、移动底盘控制、关节控制、稳定性控制等。\n这一层要求高实时性和高可靠性。\n\n学习层\n\n通过仿真、示教、强化学习、模仿学习和在线反馈不断优化策略。\n具身智能往往不能只依赖离线训练，还需要大量与环境交互的数据。\n</code></pre>\n<h3>16. 物理 AI 的意义</h3>\n<pre><code>物理 AI 的意义在于，它把 AI 从“屏幕里的智能”推进到“现实中的智能”。\n它的价值不仅在机器人领域，也扩展到工业、物流、医疗、家居、农业、安防、服务业等场景。例如：\n工业机械臂自动抓取与装配\n移动机器人自主导航\n家庭服务机器人整理物品\n仓储系统自动分拣\n巡检机器人识别异常\n手术辅助系统的精细控制\n这些任务都要求 AI 不只是“能说”，而是“能做”，并且要在复杂环境里长期稳定运行。\n</code></pre>\n<h3>5. 物理 AI 与传统 AI 的差异</h3>\n<pre><code>物理 AI 的难度明显高于传统软件 AI，原因主要在于：\n世界是连续的、噪声的、不可完全建模的\n动作有代价，错误可能带来真实损失\n环境会变化，分布会漂移\n数据采集成本高\n仿真与现实之间存在差距\n安全性要求高\n因此，物理 AI 往往更依赖系统工程、控制理论、机器人学和高质量的实验平台。\n</code></pre>\n<h3>17. 具身智能的研究趋势</h3>\n<pre><code>当前具身智能的发展趋势主要有几个方向：\n从单任务走向多任务：一个模型完成抓取、搬运、导航、交互等多种任务\n从固定场景走向开放场景：能适应不同房间、不同物体、不同工况\n从单模态走向多模态融合：视觉、语言、触觉、力觉联合决策\n从离线训练走向在线适应：具备持续学习和环境适应能力\n从纯策略学习走向模型 + 规划 + 控制融合：提高稳定性和可解释性\n这意味着未来的具身智能不只是“一个机器人模型”，而更像一个完整的智能系统栈。\n</code></pre>\n<h2>总结</h2>\n<pre><code>如果把物理 AI 和具身智能纳入方向选择，那么它实际上是一个高度交叉的领域：\n软件工程能力决定系统是否能落地\n硬件基础决定设备是否能稳定运行\nAI 模型能力决定感知和决策是否足够智能\n控制与机器人知识决定动作是否安全可靠\nHPC 和 Infra 能力决定训练与部署是否高效\n因此，具身智能是非常典型的“软硬结合 + AI + 系统工程”方向。\n它适合那些既想做前沿 AI，又愿意接触真实设备和复杂系统的人。\n</code></pre>\n<h2>五、省电建议</h2>\n<h3>适合快速入门、容易做出成果的方向</h3>\n<pre><code>前端开发(面临100%下岗（其实倒也不至于，参考西邮的纸鹿学长：[www.zhilu.site](https://www.zhilu.site/)）)\n数据分析\n测试\n单片机开发\nAI 应用开发\n</code></pre>\n<h3></h3>\n<pre><code>适合做项目、竞赛和工程实践的方向\n\n后端开发\n全栈开发\n嵌入式系统\nIoT\n</code></pre>\n<h3></h3>\n<pre><code>适合深入研究、长期积累的方向\n\n\n操作系统\n体系结构\nFPGA\nAI 模型训练\nAI HPC\nAI Infra\n硬件加速\n具身智能\n</code></pre>\n<h2>六、总结</h2>\n<pre><code>软件方向：主要解决“功能怎么实现”\n硬件方向：主要解决“设备怎么构建”\nAI 方向：主要解决“智能能力如何落地”，并且横跨软件、硬件、Infra 和 HPC 最重要的不是一开始就选最难的方向，而是先找到自己更偏向：  做应用，还是做底层\n写代码，还是做硬件\n偏工程，还是偏研究\n偏模型，还是偏系统\n这样更容易形成长期发展路径。\n</code></pre>\n"
-    },
-    {
-      "type": "link",
-      "title": "www.zhilu.site",
-      "url": "https://www.zhilu.site/",
-      "host": "zhilu.site",
-      "path": "content:Software_Hardware_Advice",
-      "from": "Software_Hardware_Advice",
-      "updatedAt": "2026-11-27T00:00:00.000Z"
-    },
-    {
-      "type": "doc",
-      "slug": "Communicate_withTeacher",
-      "title": "与辅导员交流的方式",
-      "section": "其他模块",
-      "module": "more",
-      "submodule": "maxims",
-      "summary": "学会如何与辅导员或老师有效、有礼貌地沟通",
-      "updatedAt": "2026-11-25T00:00:00.000Z",
-      "links": [
-        "https://mp.weixin.qq.com/s/6JoGXVdQ-c-4oF3DXhjsyg"
-      ],
-      "files": [],
-      "path": "src/content/more/maxims/Communicate_withTeacher.md",
-      "href": "/wiki/Communicate_withTeacher",
-      "html": "<h1>一个电话能解决的问题，请尽量少发微信</h1>\n<h2>摘自 微信公众号：华农陈巍</h2>\n<p><a href=\"https://mp.weixin.qq.com/s/6JoGXVdQ-c-4oF3DXhjsyg\">一个电话能解决的问题，请尽量少发微信</a></p>\n<p>微信，作为现今最为主要的社交软件平台，在该平台进行工作交流，咨询答疑已经成为常态。</p>\n<p>但对于辅导员，带着几百号学生，负责各类专项工作，工作生活掺杂其中，必然造成的一大现象就是好友较多，微信群也较多，各类资讯信息也是一波接着一波。</p>\n<p>吃完早餐，来到办公室，精神饱满，即将开始新一天的工作，例行惯例般的打开手机微信，查看各类信息，低着头，一个个点开，一个个往下刷，看到通知及时回复，看到有同学发文字信息过来咨询，也认真解答，这种习以为常的行为，久而久之，问题却慢慢突显出来了。</p>\n<p>这会有什么问题呢？问题就在于用微信进行咨询，但由于各方面原因，辅导员并没有及时回复。</p>\n<p>最后的结果或许忘了回你的咨询信息，或许回了前面几句，忘了回你后面的追问，又或者这个问题本身就不好回答，一下没回，后面就忘了回了。那这又是什么原因造成的呢？</p>\n<h3><strong>第一个：有时，在微信上咨询的问题真没时间一一进行回复。</strong></h3>\n<p>看着咨询问题在微信上闪烁，但等会有个会议要参加，紧接着又约了学生谈有关事项，紧接着还有同学过来进行现场咨询。</p>\n<p>看似一天时间很长，但就在会议，谈话，处理事务性工作期间稍纵即逝。上午还记着要抽出时间回复学生的咨询，但一到下午，事情一多，或许就忘记回复了。</p>\n<h3><strong>第二个：有时，一个咨询问题并不是回答是与否就能简单解决的。</strong></h3>\n<p>一个稍微复杂的问题通过微信的问与答，阐述清楚，前前后后可能需要5—10分钟，有些甚至需要半个小时，这仅仅只是一位同学，如果有5位，10位同学同时咨询呢？带的学生越多，这种情况就更为常见了。</p>\n<p>曾经尝试过一大清早对微信发来的咨询问题进行充分解答，解答完后，发现已近11点，再看回自己上午所列的6件待办事项，一件都还没开始，忽觉头脑发僵，疲乏感随之而来。</p>\n<h3><strong>第三个：其中一部分问题的答案在相关文件、讲座或通知中都有提及的。</strong></h3>\n<p>粗略统计了一下，这一类微信咨询大概占有近50%，一位同学进行提问或许感触不深，但当有近5位同学在微信留言时呢？百感交集啊！望大家在询问前先阅读有关通知，或许询问班上主要班委后在进行询问会更为合适。</p>\n<ul>\n<li>另：有些问题基本可以靠常识去回答的，或者本身就很难回答的，就不要去微信辅导员了。</li>\n</ul>\n<h3><strong>第四个：微信留言，有些真没礼貌。</strong></h3>\n<p>“我想问一下那个事情怎么办理？”同学，你就不能加个称呼？即使知道也不想回答。</p>\n<p>“老师在吗？我的户口想回生源地，该怎么处理？”你好，能否自我介绍一下，哪个班的某某，微信好友太多，有些没及时进行备注。</p>\n<p>如若出现以上情况，发微信一直不回，学生对于辅导员会不会有这样的想法呢？这位辅导员对我们真不上心，发了微信都不回的；这位辅导员真没礼貌，发了微信都不回的；哎，我们的辅导员，微信找他都找不到的…</p>\n<ul>\n<li>谁都不想以上情况发生，而为了尽量避免以上情况的发生，<strong>建议：一个电话能解决的问题，请尽量少发微信。</strong></li>\n</ul>\n<p>直接的电话交流，速度快，既能精准解决你的问题，同时也可以大大节约了双方的时间，1分钟的交谈或许就能解决文字的问与答10分钟，而对于紧急又重要的事情，更加需要直接电话联系了。</p>\n<h3><strong>老师和其他职业是一样的，周末是正常放假，正常休息。</strong></h3>\n<p>一般来说，正常上班时间都是可以给辅导员电话的，但由于刚刚开始上班时，上午8点半或下午2点半，一方面会议较多安排在这个时候，另一方面该时间段也是高效处理事务性工作的时候，所以这一个段时间通常较忙，要么不太方便接，要么无法给你详细的解答，那什么时间段会更加方便呢？</p>\n<p>建议：一般上午11点15至11点45，下午5点15至5点45，会是一个相对较好的时间进行电话咨询。当然，具体的也要结合自己的辅导员时间安排会更为贴切。</p>\n<p>或许也有人有这样的疑问：那什么情况用微信提问会好一点呢？</p>\n<p>微信提问或请假，在有礼貌的前提下，一条信息将情况说清楚，看完后能够一次完整快速回答的问题，这种情况建议可以利用微信进行提问。</p>\n"
-    },
-    {
-      "type": "link",
-      "title": "一个电话能解决的问题，请尽量少发微信",
-      "url": "https://mp.weixin.qq.com/s/6JoGXVdQ-c-4oF3DXhjsyg",
-      "host": "mp.weixin.qq.com",
-      "path": "content:Communicate_withTeacher",
-      "from": "Communicate_withTeacher",
-      "updatedAt": "2026-11-25T00:00:00.000Z"
-    },
-    {
-      "type": "doc",
-      "slug": "clubs",
-      "title": "社团",
-      "section": "组织模块",
-      "module": "organization",
-      "submodule": null,
-      "summary": "华南理工大学学生社团总览：分类、招新时间、社团名录与加入方式。",
-      "updatedAt": "2026-11-22T00:00:00.000Z",
-      "links": [
-        "https://www.scut.edu.cn/en/ClubswSocieties/list.htm",
-        "https://www2.scut.edu.cn/youth/"
-      ],
-      "files": [],
-      "path": "src/content/organization/club.md",
-      "href": "/wiki/clubs",
-      "html": "<h2>社团概况</h2>\n<p>华南理工大学现有学生社团 <strong>101 个</strong>，分布在五山校区、大学城校区和广州国际校区，覆盖学术科技、创新创业、文化体育、志愿公益、自律互助等多个方向。</p>\n<p>社团由<strong>学生社团联合会（校社联）<strong>统一服务与管理，由</strong>校团委</strong>指导。</p>\n<h2>社团联合会（校社联）</h2>\n<ul>\n<li>成立于 <strong>1999 年 11 月 11 日</strong></li>\n<li>全称：华南理工大学学生社团联合会，简称「校社联」</li>\n<li>英文缩写：USGS（Union of Social Groups for Students）</li>\n<li>职能：<strong>服务社团、管理社团、发展社团</strong></li>\n<li>早期以「三色激流」区分社团：红色—学术实践型、黄色—文娱体育型、蓝色—社会服务型</li>\n<li>吉祥物「小鹰联联」，会徽「三色激流」，会歌《飞翔的小鹰》</li>\n</ul>\n<p>与学生会、百步梯学生创新中心并列为全校性学生组织，是华工学生组织的最高平台之一。</p>\n<h2>招新时间</h2>\n<p>各校区社团招新（「百团大战」）时间不同，大致集中在<strong>秋季学期开学后的十月</strong>。</p>\n<table>\n<thead>\n<tr>\n<th>校区</th>\n<th>招新时间</th>\n<th>说明</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>五山校区</td>\n<td>10 月 24 日</td>\n<td></td>\n</tr>\n<tr>\n<td>大学城校区</td>\n<td>10 月 11 日</td>\n<td></td>\n</tr>\n<tr>\n<td>广州国际校区</td>\n<td>10 月 31 日</td>\n<td></td>\n</tr>\n</tbody></table>\n<p>具体以当年官方通知为准。每年十月初会在大学城和国际校区举办「百团大战」进行社团招新。</p>\n<h2>社团分类与名录</h2>\n<h3>思想政治类</h3>\n<p>青年马克思主义学习研究协会、基层工作服务协会、「习语心传」学生党员宣讲团、学生模拟政协协会</p>\n<h3>学术科技类</h3>\n<p>ALLstar 天文协会、金融协会、漫天星设计协会、量化投资协会、电子商务协会、无线电爱好者协会、数模电子协会、科幻协会、土木与交通学院科技协会、模型协会、知识产权协会、科普协会、计算机协会、猎狐无线电定向协会、大数据应用协会、结构协会、机器人协会、军事爱好者协会、心理学社、公关协会、英语口语协会、英语俱乐部、英语推广社、剑盾投资俱乐部、工业设计协会、鸣辩学社、学生创新俱乐部</p>\n<h3>创新创业类</h3>\n<p>微电子协会、人工智能协会、OpenHarmony 技术俱乐部、机器人协会、智能建造协会、嵌入式协会、研究生创新实践交流协会、学生创新俱乐部、大学生创业协会、职业发展协会</p>\n<h3>文化体育类</h3>\n<ul>\n<li><strong>艺术</strong>：星月口琴社、艺术创想协会、艺术设计协会、Melody 音乐协会、剧趣社、追光音乐剧社、笃行剧社、ACL 动漫协会、ZACA 动漫协会、FunTuan 尤克里里团、M.shadow 魔术协会、S.K 街舞协会、吉他协会、金话筒主持人协会、乐群相声社、民族器乐协会、陶笛艺术协会、陶艺协会</li>\n<li><strong>体育</strong>：Project Ace 网球协会、X-JAM 滑板协会、传统弓协会、击跆道协会、极限飞盘协会、毽球协会、轮滑协会、排球协会、攀岩协会、乒乓球协会、跆拳道协会、武术协会、游泳协会、羽毛球协会、自行车协会、足球协会（北校）、足球爱好者协会（南校）、长板社、篮球部落协会、Touch 橄榄球协会、华园台球协会、清新瑜伽社、健身健美协会、EPE 健身操协会、国际舞协会、学生武术队</li>\n<li><strong>文化</strong>：微博协会、海外文化拓展协会、C.C.电影爱好者协会、GBT 电子竞技协会、车迷协会、岗底斯藏文化分享社、港澳台文化交流促进会、美食文化协会、美食协会、魔方爱好者协会、翔之原文学社、悦读协会、木棉社、葡萄酒文化协会、棋牌协会、日语社、手账研究社、书画协会、素食文化协会、All Star 天文协会、粤语社、纸艺坊、广州国际校区中外文化交流协会、华工校史文化解说队、会展爱好者协会、大学 ING、科幻协会、记忆协会、纪录片协会、BG 桌面赛拓协会、DIY 联盟、钢笔协会、客家文化协会、umedia 智慧媒体圈、推理爱好者协会、电子商务协会、模拟联合国协会、旅游运动协会、饮品协会、咖啡协会、子非鱼汉服协会、模型协会、法语社、摄影协会</li>\n</ul>\n<h3>志愿公益类</h3>\n<p>学生红十字会、爱心协会、美丽青年公益协会、助学支教协会、爱西支教协会、Fresh 环保协会、医学健心同行协会、求是志愿者协会、求是学社、国学盛行社、创益协会、小宠协会</p>\n<h3>自律互助类</h3>\n<p>法律援助社、校友服务发展会、8+招生宣传协会、TOT 励志协会、大学生自律会、励行社</p>\n<blockquote>\n<p>以上名录综合自「华工社团之声」公众号与「华工微博协会」发布的社团名录，具体以当年招新为准。</p>\n</blockquote>\n<h2>如何加入</h2>\n<ol>\n<li><strong>关注官方渠道</strong>：留意「华工社团之声」公众号发布的招新公告</li>\n<li><strong>参加百团大战</strong>：开学后各校区集中招新，现场可以当面咨询、当场报名</li>\n<li><strong>直接联系社团</strong>：通过公众号、招新群联系感兴趣的社团负责人</li>\n<li><strong>零基础也能加</strong>：多数文体类社团欢迎零基础同学，会安排常规训练</li>\n</ol>\n<h2>待补充</h2>\n<p>以下内容还需要收集，欢迎补充：</p>\n<ul>\n<li>各社团的<strong>具体招新要求</strong>（面试形式、是否限制年级/专业）</li>\n<li>各社团的<strong>活动频率与场地</strong></li>\n<li>各社团的<strong>公众号 / 招新群</strong>联系方式（此类信息一般在社团内部流通）</li>\n<li>校社联的<strong>办公地点与固定联系方式</strong></li>\n<li>社团<strong>注册、年审、经费申请</strong>的流程</li>\n</ul>\n<h2>参考来源</h2>\n<ul>\n<li><a href=\"https://www.scut.edu.cn/en/ClubswSocieties/list.htm\">华南理工大学官网 · Clubs &amp; Societies（英文）</a></li>\n<li><a href=\"https://www2.scut.edu.cn/youth/\">共青团华南理工大学委员会</a></li>\n<li>「华工社团之声」微信公众号</li>\n<li>「华工微博协会」社团名录</li>\n</ul>\n"
-    },
-    {
-      "type": "doc",
-      "slug": "school-orgs",
-      "title": "校级组织",
-      "section": "组织模块",
-      "module": "organization",
-      "submodule": null,
-      "summary": "华南理工大学面向本科生的校级机构与组织，链接指向学校官网。",
-      "updatedAt": "2026-11-22T00:00:00.000Z",
-      "links": [
-        "https://www.scut.edu.cn/new/8996/list.htm",
-        "https://www2.scut.edu.cn/student/",
-        "https://jyzx.scut.edu.cn/",
-        "https://www2.scut.edu.cn/student/xlzx/list.htm",
-        "https://www2.scut.edu.cn/aid/",
-        "https://www2.scut.edu.cn/youth/",
-        "https://jw.scut.edu.cn/",
-        "https://admission.scut.edu.cn/",
-        "https://bbtxt.scut.edu.cn/",
-        "https://ehall.scut.edu.cn/",
-        "http://freshman.scut.edu.cn/",
-        "https://fssc.scut.edu.cn/",
-        "https://pay.cw.scut.edu.cn",
-        "https://www.lib.scut.edu.cn/main.htm",
-        "http://web.scut.edu.cn/",
-        "https://www.scut.edu.cn/hospital/",
-        "http://www2.scut.edu.cn/houqin/",
-        "https://www2.scut.edu.cn/security/",
-        "https://www2.scut.edu.cn/student/xlzx1/list.htm",
-        "http://www2.scut.edu.cn/scutnxq/",
-        "http://www2.scut.edu.cn/gzic/",
-        "http://www2.scut.edu.cn/gzic/2018/1101/c30300a442078/page.htm",
-        "http://www.scut.edu.cn/smae/",
-        "http://www.scut.edu.cn/architecture/",
-        "http://www2.scut.edu.cn/ee/",
-        "http://www2.scut.edu.cn/cs/",
-        "http://www.scut.edu.cn/sse/",
-        "http://www.scut.edu.cn/ep/",
-        "http://www2.scut.edu.cn/automation/",
-        "http://www.scut.edu.cn/sba/",
-        "http://www2.scut.edu.cn/spa/",
-        "http://www.scut.edu.cn/sfl/",
-        "http://www.scut.edu.cn/law/index.htm",
-        "http://www2.scut.edu.cn/math/"
-      ],
-      "files": [],
-      "path": "src/content/organization/school-orgs.md",
-      "href": "/wiki/school-orgs",
-      "html": "<p>本篇汇总华南理工大学面向本科生的校级机构与组织，链接均指向学校官网。\n信息来源：<a href=\"https://www.scut.edu.cn/new/8996/list.htm\">华南理工大学官网 · 机构设置</a></p>\n<blockquote>\n<p>提示：校级组织分为「职能部门」和「学生组织」两类。前者管办事、开证明、办手续；后者招学生加入、办活动。</p>\n</blockquote>\n<h2>一、与学生工作直接相关</h2>\n<h3>党委学生工作部（学生工作处）</h3>\n<p>学校学生工作的主管部门，下设多个中心。</p>\n<ul>\n<li><strong><a href=\"https://www2.scut.edu.cn/student/\">学生工作部（学生工作处）官网</a></strong></li>\n<li><strong><a href=\"https://jyzx.scut.edu.cn/\">学生就业指导中心</a></strong>：就业指导、招聘信息、三方协议</li>\n<li><strong><a href=\"https://www2.scut.edu.cn/student/xlzx/list.htm\">心理健康教育与咨询中心</a></strong>：心理咨询预约</li>\n<li><strong><a href=\"https://www2.scut.edu.cn/aid/\">学生资助管理中心</a></strong>：助学贷款、奖助学金、勤工助学</li>\n<li><strong><a href=\"https://www2.scut.edu.cn/youth/\">校团委</a></strong>：共青团、志愿服务、社会实践</li>\n</ul>\n<h3>本科生院</h3>\n<p>本科教学的主管部门，课程、成绩、学籍、毕业都归口这里。</p>\n<ul>\n<li><strong><a href=\"https://jw.scut.edu.cn/\">本科生院（教务处）官网</a></strong></li>\n<li><a href=\"https://admission.scut.edu.cn/\">招生办公室</a>：本科招生</li>\n<li><a href=\"https://bbtxt.scut.edu.cn/\">百步梯创新学院</a>：拔尖创新人才培养</li>\n</ul>\n<blockquote>\n<p>选课、查成绩、开在读证明，一般走 <strong><a href=\"https://ehall.scut.edu.cn/\">办事大厅</a></strong>，不直接找本科生院。</p>\n</blockquote>\n<h2>二、办事与服务入口</h2>\n<p>新生最常用的几个入口都在这里，建议收藏。</p>\n<ul>\n<li><strong><a href=\"http://freshman.scut.edu.cn/\">数字迎新系统</a></strong>：新生报到必用</li>\n<li><strong><a href=\"https://ehall.scut.edu.cn/\">办事大厅</a></strong>：一站式线上办事</li>\n<li><strong><a href=\"https://fssc.scut.edu.cn/\">师生服务中心</a></strong>：线下办事窗口</li>\n<li><a href=\"https://pay.cw.scut.edu.cn\">统一支付平台</a>：学费、住宿费缴纳</li>\n<li><a href=\"https://www.lib.scut.edu.cn/main.htm\">图书馆</a>：借书、预约座位、数据库</li>\n<li><strong><a href=\"http://web.scut.edu.cn/\">网络与信息化办公室</a></strong>：校园网、VPN、统一认证</li>\n<li><a href=\"https://www.scut.edu.cn/hospital/\">校医院</a>：就医、体检、医保</li>\n<li><a href=\"http://www2.scut.edu.cn/houqin/\">后勤处</a>：宿舍、食堂、报修</li>\n<li><a href=\"https://www2.scut.edu.cn/security/\">党委保卫部（保卫处）</a>：户籍、安全、失物招领</li>\n<li><strong><a href=\"https://www2.scut.edu.cn/student/xlzx1/list.htm\">心理咨询</a></strong>：免费心理咨询</li>\n</ul>\n<h2>三、校区管理</h2>\n<p>华工有三个校区，新生先确认自己在哪个校区。</p>\n<ul>\n<li><a href=\"http://www2.scut.edu.cn/scutnxq/\">大学城校区管委会办公室</a></li>\n<li><strong><a href=\"http://www2.scut.edu.cn/gzic/\">广州国际校区</a></strong>：学生事务、教学事务、全球事务分设办公室<ul>\n<li><a href=\"http://www2.scut.edu.cn/gzic/2018/1101/c30300a442078/page.htm\">广州国际校区学生事务办公室</a></li>\n</ul>\n</li>\n</ul>\n<h2>四、院系设置</h2>\n<p>本科生的日常管理、辅导员、专业课都在学院。<strong>注意：院系内容由学院模块维护，这里只放官网入口。</strong></p>\n<p>全部院系名单见：<a href=\"https://www.scut.edu.cn/new/8996/list.htm\">机构设置 · 院系设置</a></p>\n<p>部分与本科教学相关度高的学院：</p>\n<ul>\n<li><a href=\"http://www.scut.edu.cn/smae/\">机械与汽车工程学院</a></li>\n<li><a href=\"http://www.scut.edu.cn/architecture/\">建筑学院</a></li>\n<li><a href=\"http://www2.scut.edu.cn/ee/\">电子与信息学院</a></li>\n<li><a href=\"http://www2.scut.edu.cn/cs/\">计算机科学与工程学院</a></li>\n<li><a href=\"http://www.scut.edu.cn/sse/\">软件学院</a></li>\n<li><a href=\"http://www.scut.edu.cn/ep/\">电力学院</a></li>\n<li><a href=\"http://www2.scut.edu.cn/automation/\">自动化科学与工程学院</a></li>\n<li><a href=\"http://www.scut.edu.cn/sba/\">工商管理学院</a></li>\n<li><a href=\"http://www2.scut.edu.cn/spa/\">公共管理学院</a></li>\n<li><a href=\"http://www.scut.edu.cn/sfl/\">外国语学院</a></li>\n<li><a href=\"http://www.scut.edu.cn/law/index.htm\">法学院</a></li>\n<li><a href=\"http://www2.scut.edu.cn/math/\">数学学院</a></li>\n</ul>\n<blockquote>\n<p>完整名单较多，建议直接看官网机构设置页，避免遗漏或过时。</p>\n</blockquote>\n<h2>五、常用联系方式</h2>\n<table>\n<thead>\n<tr>\n<th>事项</th>\n<th>入口</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>报到入学</td>\n<td><strong><a href=\"http://freshman.scut.edu.cn/\">数字迎新系统</a></strong></td>\n</tr>\n<tr>\n<td>选课查分</td>\n<td><strong><a href=\"https://ehall.scut.edu.cn/\">办事大厅</a></strong></td>\n</tr>\n<tr>\n<td>就业协议</td>\n<td><strong><a href=\"https://jyzx.scut.edu.cn/\">就业中心</a></strong></td>\n</tr>\n<tr>\n<td>缴费</td>\n<td><a href=\"https://pay.cw.scut.edu.cn\">统一支付平台</a></td>\n</tr>\n<tr>\n<td>校园网</td>\n<td><strong><a href=\"http://web.scut.edu.cn/\">信息化服务</a></strong></td>\n</tr>\n<tr>\n<td>心理求助</td>\n<td><strong><a href=\"https://www2.scut.edu.cn/student/xlzx/list.htm\">心理咨询中心</a></strong></td>\n</tr>\n</tbody></table>\n<hr>\n<h2>说明</h2>\n<ul>\n<li>以上链接来自华南理工大学官网 <a href=\"https://www.scut.edu.cn/new/8996/list.htm\">机构设置页面</a>，后续如官网调整可能失效。</li>\n<li>学生组织（学生会、社团等）的招新与活动信息，请关注对应组织的公众号，本文暂未收录。</li>\n<li>内容持续补充中，欢迎提交 PR。</li>\n</ul>\n"
-    },
-    {
-      "type": "link",
-      "title": "华南理工大学官网 · Clubs & Societies（英文）",
-      "url": "https://www.scut.edu.cn/en/ClubswSocieties/list.htm",
-      "host": "scut.edu.cn",
-      "path": "content:clubs",
-      "from": "clubs",
-      "updatedAt": "2026-11-22T00:00:00.000Z"
     }
   ]
 }
