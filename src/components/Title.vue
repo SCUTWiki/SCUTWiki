@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useTheme } from '../composables/useTheme'
 import { useContentStats, formatDate } from '../composables/useContentStats'
+import { useInteractive } from '../composables/useInteractive'
 
 defineProps({
   variant: { type: String, default: 'home' },
@@ -15,7 +16,18 @@ const { theme, toggle: toggleTheme } = useTheme()
 
 const keyword = ref('')
 const searchOpen = ref(false)
-const flagOpen = ref(false)
+const { open: panelOpen, toggle: togglePanel } = useInteractive()
+const pulling = ref(false)
+
+function onFlagClick() {
+  pulling.value = false
+  // 重新触发一次下拉动画
+  requestAnimationFrame(() => {
+    pulling.value = true
+    window.setTimeout(() => { pulling.value = false }, 620)
+  })
+  togglePanel()
+}
 
 const { entries, counts } = useContentStats()
 
@@ -155,10 +167,11 @@ function submitSearch() {
     <!-- 倒挂三角旗：点开拉出一条目录 -->
     <button
       class="hp-flag"
+      :class="{ 'is-pulling': pulling }"
       type="button"
-      :aria-expanded="flagOpen"
-      aria-label="展开目录"
-      @click="flagOpen = !flagOpen"
+      :aria-expanded="panelOpen"
+      aria-label="展开互动区"
+      @click="onFlagClick"
     >
       <i class="hp-flag-pin" />
       <svg class="hp-flag-cloth" viewBox="0 0 44 54" aria-hidden="true">
@@ -166,16 +179,6 @@ function submitSearch() {
         <path d="M25 15a9 9 0 1 0 0 18 11.5 11.5 0 0 1 0-18z" fill="#1d5b45" />
       </svg>
     </button>
-
-    <transition name="hp-drop">
-      <nav v-if="flagOpen" class="hp-flag-menu" aria-label="站点目录">
-        <p class="hp-flag-menu-title">目录 · 待定</p>
-        <ul>
-          <li v-for="n in 6" :key="n" />
-        </ul>
-        <p class="hp-flag-menu-hint">这里以后放板块导航 / 互动入口</p>
-      </nav>
-    </transition>
   </header>
 
   <!-- 其它页面：保持原来的标题样式 -->
