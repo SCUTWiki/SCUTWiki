@@ -86,6 +86,34 @@ function excerptOf(md, max = 80) {
   return text.length > max ? text.slice(0, max) + '…' : text
 }
 
+/** front-matter 里的 links 可能是数组、单个字符串，或逗号/换行分隔的字符串 */
+function normalizeLinks(value) {
+  if (!value) return []
+  const raw = Array.isArray(value) ? value : String(value).split(/[\s,，]+/)
+  const out = []
+  for (const item of raw) {
+    const url = typeof item === 'object' && item !== null ? item.url : item
+    const text = String(url ?? '').trim()
+    if (text) out.push(text)
+  }
+  return [...new Set(out)]
+}
+
+/** 正文里的链接：优先取 Markdown 的 [文字](url) 文字，其次裸 URL */
+function bodyLinks(md) {
+  // 去掉代码块和行内代码，避免把示例链接也算进去
+  const text = md.replace(/```[\s\S]*?```/g, ' ').replace(/`[^`]*`/g, ' ')
+  const map = new Map()
+  for (const m of text.matchAll(/\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)/g)) {
+    map.set(m[2], (m[1] || m[2]).trim())
+  }
+  for (const m of text.matchAll(/https?:\/\/[^\s)\]<>"']+/g)) {
+    const url = m[0].replace(/[.,;:]+$/, '')
+    if (!map.has(url)) map.set(url, url)
+  }
+  return map
+}
+
 const mdFiles = walk(CONTENT_DIR).filter((f) => f.toLowerCase().endsWith('.md'))
 const entries = []
 const fileRefs = new Map()
@@ -93,12 +121,31 @@ const linkRefs = new Map()
 
 for (const abs of mdFiles) {
   const relPath = rel(abs)
-  const raw = fs.readFileSync(abs, 'utf8')
-  const { data, content } = matter(raw)
+  let raw = fs.readFileSync(abs, 'utf8').replace(/^\uFEFF/, '')
+
+  // 编辑器有时会在 --- 之前多出空行，这里容错一下
+  if (/^\s+---/.test(raw)) {
+    raw = raw.replace(/^\s+(?=---)/, '')
+    console.warn(`[content] ${relPath} 开头有空行，已自动忽略（建议 --- 顶格写在第一行）`)
+  }
+
+  // 单个文件的 front-matter 写错时只跳过它，不让整次扫描失败
+  let parsed
+  try {
+    parsed = matter(raw)
+  } catch (error) {
+    console.warn(`[content] front-matter 解析失败，已跳过 ${relPath}：${error.message}`)
+    continue
+  }
+  const { data, content } = parsed
 
   // 没有用 --- 包起来的 front-matter 时，整段会被当成正文，这里提醒一下
   if (!raw.trimStart().startsWith('---')) {
     console.warn(`[content] 缺少 front-matter（应以 --- 开头）：${relPath}`)
+  }
+
+  if (!content.trim()) {
+    console.warn(`[content] 正文为空：${relPath}`)
   }
 
   const slug = String(data.slug || path.basename(abs, '.md')).trim()
@@ -106,7 +153,9 @@ for (const abs of mdFiles) {
   const section = String(data.section || '未分类')
   const updatedAt = toISOString(data.updatedAt, relPath)
 
-  const links = [...new Set((Array.isArray(data.links) ? data.links : []).map(String))]
+  // front-matter + 正文里的链接都算
+  const inBody = bodyLinks(content)
+  const links = [...new Set([...normalizeLinks(data.links), ...inBody.keys()])]
   const files = [...new Set((Array.isArray(data.files) ? data.files : []).map(String))]
 
   for (const file of files) {
@@ -125,7 +174,12 @@ for (const abs of mdFiles) {
   for (const url of links) {
     const prev = linkRefs.get(url)
     if (!prev || String(updatedAt || '') > String(prev.updatedAt || '')) {
-      linkRefs.set(url, { url, from: slug, updatedAt })
+      linkRefs.set(url, {
+        url,
+        from: slug,
+        title: inBody.get(url) || url,
+        updatedAt,
+      })
     }
   }
 
@@ -185,7 +239,7 @@ const files = [...fileRefs.values()].map((item) => ({
 
 const links = [...linkRefs.values()].map((item) => ({
   type: 'link',
-  title: item.url,
+  title: item.title || item.url,
   url: item.url,
   host: (() => {
     try {

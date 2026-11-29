@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>开源社区 · 全部项目 · SCUTwiki</title>
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      (function () {
+        try {
+          var t = new URLSearchParams(location.search).get("theme") || localStorage.getItem("os-theme");
+          if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="nav">
+      <a class="nav-logo" href="index.html"><img class="logo-mark" src="assets/logo-mark.png" alt="SCUTWiki" /><span class="logo-text">SCUT<span class="logo-wiki">Wiki</span></span></a>
+      <nav class="nav-menu">
+        <a class="nav-item" href="#">首页</a>
+        <a class="nav-item" href="#">通用</a>
+        <a class="nav-item" href="#">学院</a>
+        <a class="nav-item" href="#">组织</a>
+        <a class="nav-item is-current" href="index.html">开源</a>
+        <a class="nav-item" href="#">联系</a>
+        <a class="nav-item" href="#">其他</a>
+      </nav>
+
+      <button class="cord" type="button" id="themeToggle" aria-label="切换到深色模式" title="切换浅色 / 深色模式">
+        <span class="cord-body">
+          <span class="cord-line"></span>
+          <span class="cord-knob"></span>
+        </span>
+      </button>
+    </header>
+
+    <div class="projects">
+      <aside class="cat-rail" id="catRail">
+        <a class="rail-home" href="index.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5"></path>
+            <path d="m11 18-6-6 6-6"></path>
+          </svg>
+          返回
+        </a>
+        <button class="cat-head" id="catToggle" type="button" aria-expanded="true">
+          分类
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"></path>
+          </svg>
+        </button>
+        <div class="cat-list" id="catList"></div>
+
+        <a class="rail-submit" href="guide.html">我要投稿</a>
+      </aside>
+
+      <main class="proj-main">
+        <form class="search" role="search" id="projSearchForm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+          <input id="projSearch" type="search" placeholder="搜索开源项目、文档与工具" />
+        </form>
+
+        <div class="filter-bar">
+          <span class="filter-label">分类标签：</span>
+          <div class="tags" id="tagList"></div>
+
+          <div class="sort">
+            <select class="sort-select" id="sortSelect" aria-label="排序方式">
+              <option value="date">按时间</option>
+              <option value="stars">按星数</option>
+              <option value="visits">按访问数</option>
+            </select>
+            <button class="sort-dir" type="button" id="sortDir" aria-label="切换升序 / 降序">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 14 6-6 6 6"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="cards" id="projCards"></div>
+        <p class="result-empty" id="resultEmpty" hidden>没有找到匹配的项目</p>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

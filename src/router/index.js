@@ -3,7 +3,13 @@ import Home from '../views/Home.vue'
 import College from '../views/College/WikiHome.vue'
 import Faculty from '../views/Faculty/Faculty.vue'
 import Club from '../views/Club/Club.vue'
-import Opensource from '../views/OpenSource/Opensource.vue'
+import Opensource from '../views/Opensource/Opensource.vue'
+import ProjectsView from '../views/Opensource/ProjectsView.vue'
+import DetailView from '../views/Opensource/DetailView.vue'
+import GuideView from '../views/Opensource/GuideView.vue'
+import SubmitView from '../views/Opensource/SubmitView.vue'
+import MyPostsView from '../views/Opensource/MyPostsView.vue'
+import BuildingView from '../views/Opensource/BuildingView.vue'
 import Contact from '../views/Contact/Contact.vue'
 import More from '../views/More/More.vue'
 import About from '../views/aboutUs/About.vue'
@@ -23,6 +29,12 @@ const routes = [
   { path: '/faculty', name: 'faculty', component: Faculty },
   { path: '/club', name: 'club', component: Club },
   { path: '/opensource', name: 'opensource', component: Opensource },
+  { path: '/opensource/projects', name: 'opensource-projects', component: ProjectsView },
+  { path: '/opensource/project/:name', name: 'opensource-project-detail', component: DetailView },
+  { path: '/opensource/guide', name: 'opensource-guide', component: GuideView },
+  { path: '/opensource/submit', name: 'opensource-submit', component: SubmitView },
+  { path: '/opensource/myposts', name: 'opensource-myposts', component: MyPostsView },
+  { path: '/opensource/building', name: 'opensource-building', component: BuildingView },
   { path: '/contact', name: 'contact', component: Contact },
   { path: '/more', name: 'more', component: More },
   { path: '/more/:sub', name: 'more-sub', component: More },
