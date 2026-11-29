@@ -12,6 +12,9 @@ const { entries, files } = useContentStats()
 
 const entry = computed(() => entries.find((item) => item.slug === route.params.slug))
 
+// 找不到词条时，列出最新几篇做兜底
+const latest = computed(() => entries.slice(0, 4))
+
 // 这篇词条引用的附件（public/files 下的文件可直接打开）
 const attachments = computed(() =>
   (entry.value?.files || [])
@@ -42,7 +45,7 @@ function goBack() {
 
       <article v-if="entry" class="pg-doc" v-html="entry.html" />
 
-      <section v-if="attachments.length" class="pg-section">
+      <section v-if="entry && attachments.length" class="pg-section">
         <h2>附件 · {{ attachments.length }}</h2>
         <ul class="pg-doc-list">
           <li v-for="file in attachments" :key="file.path">
@@ -54,12 +57,23 @@ function goBack() {
         </ul>
       </section>
 
-      <template v-else>
+      <section v-if="!entry" class="pg-section">
         <p class="pg-lead">没有找到这个词条，可能已经被移动或删除。</p>
+        <p class="pg-note">下面是最新更新的几篇，也可以直接回到全部词条。</p>
+
+        <ul class="pg-doc-list">
+          <li v-for="item in latest" :key="item.slug">
+            <RouterLink :to="item.href">
+              <b>{{ item.title }}</b>
+              <span>{{ formatDate(item.updatedAt) }}</span>
+            </RouterLink>
+          </li>
+        </ul>
+
         <div class="pg-link-row">
-          <RouterLink class="pg-link" to="/wiki">回到列表 →</RouterLink>
+          <RouterLink class="pg-btn" to="/wiki">回到全部词条</RouterLink>
         </div>
-      </template>
+      </section>
     </div>
   </main>
 </template>
