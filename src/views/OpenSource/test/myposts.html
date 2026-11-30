@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>我的投稿 · SCUTwiki</title>
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      (function () {
+        try {
+          var t = new URLSearchParams(location.search).get("theme") || localStorage.getItem("os-theme");
+          if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="nav">
+      <a class="nav-logo" href="index.html"><img class="logo-mark" src="assets/logo-mark.png" alt="SCUTWiki" /><span class="logo-text">SCUT<span class="logo-wiki">Wiki</span></span></a>
+      <nav class="nav-menu">
+        <a class="nav-item" href="#">首页</a>
+        <a class="nav-item" href="#">通用</a>
+        <a class="nav-item" href="#">学院</a>
+        <a class="nav-item" href="#">组织</a>
+        <a class="nav-item is-current" href="index.html">开源</a>
+        <a class="nav-item" href="#">联系</a>
+        <a class="nav-item" href="#">其他</a>
+      </nav>
+
+      <button class="cord" type="button" id="themeToggle" aria-label="切换到深色模式" title="切换浅色 / 深色模式">
+        <span class="cord-body">
+          <span class="cord-line"></span>
+          <span class="cord-knob"></span>
+        </span>
+      </button>
+    </header>
+
+    <div class="layout">
+      <aside class="rail">
+        <div class="rail-inner">
+          <a class="rail-home" href="index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5"></path>
+              <path d="m11 18-6-6 6-6"></path>
+            </svg>
+            返回
+          </a>
+          <div class="rail-actions rail-nav">
+            <a class="rail-btn" href="guide.html">投稿流程</a>
+            <a class="rail-btn" href="submit.html">提交项目</a>
+            <a class="rail-btn is-active" href="myposts.html">我的投稿</a>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <div class="records-head">
+          <div>
+            <h2>我的投稿</h2>
+            <p class="crumbs">贡献记录与各条投稿的审核进度，点击左侧记录查看详情</p>
+          </div>
+        </div>
+
+        <div class="posts-layout">
+          <section class="posts-list" id="postsList"></section>
+          <section class="posts-detail" id="postsDetail"></section>
+        </div>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

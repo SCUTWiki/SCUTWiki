@@ -396,13 +396,13 @@
       background: #000;
       color: #f2f5f8;
 
-      /* 入口卡片配色（深色模式）：高饱和，黑底上更跳 */
-      --card-blue: #2563eb;
-      --card-purple: #7c3aed;
-      --card-yellow: #b45309;
-      --card-green: #15803d;
-      --card-sky: #0369a1;
-      --card-pink: #be123c;
+      /* 入口卡片配色（深色模式）：高饱和斜向渐变，最亮的一端也保证白字可读 */
+      --card-blue: linear-gradient(135deg, #2563eb 0%, #1e3a8a 100%);
+      --card-purple: linear-gradient(135deg, #7c3aed 0%, #4c1d95 100%);
+      --card-yellow: linear-gradient(135deg, #b45309 0%, #7c2d12 100%);
+      --card-green: linear-gradient(135deg, #15803d 0%, #14532d 100%);
+      --card-sky: linear-gradient(135deg, #0369a1 0%, #0c4a6e 100%);
+      --card-pink: linear-gradient(135deg, #be123c 0%, #881337 100%);
     }
 
     body.is-dark .top {
@@ -466,6 +466,8 @@
 
     body.is-dark .card {
       color: #f2f5f8;
+      /* 顶部一条极细的高光，让渐变更像一块有厚度的色板 */
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
     }
 
     body.is-dark .card p {

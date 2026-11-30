@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>建设中 · SCUTwiki</title>
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      (function () {
+        try {
+          var t = new URLSearchParams(location.search).get("theme") || localStorage.getItem("os-theme");
+          if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="nav">
+      <a class="nav-logo" href="index.html"><img class="logo-mark" src="assets/logo-mark.png" alt="SCUTWiki" /><span class="logo-text">SCUT<span class="logo-wiki">Wiki</span></span></a>
+      <nav class="nav-menu">
+        <a class="nav-item" href="#">首页</a>
+        <a class="nav-item" href="#">通用</a>
+        <a class="nav-item" href="#">学院</a>
+        <a class="nav-item" href="#">组织</a>
+        <a class="nav-item is-current" href="index.html">开源</a>
+        <a class="nav-item" href="#">联系</a>
+        <a class="nav-item" href="#">其他</a>
+      </nav>
+
+      <button class="cord" type="button" id="themeToggle" aria-label="切换到深色模式" title="切换浅色 / 深色模式">
+        <span class="cord-body">
+          <span class="cord-line"></span>
+          <span class="cord-knob"></span>
+        </span>
+      </button>
+    </header>
+
+    <main class="building">
+      <div class="building-card">
+        <span class="badge">建设中</span>
+        <h1 id="buildingTitle">这个页面还在建设</h1>
+        <p>内容正在准备中，先回开源主页看看吧。</p>
+        <a href="index.html">返回</a>
+      </div>
+    </main>
+
+    <script>
+      const t = new URLSearchParams(location.search).get("t");
+      if (t) document.getElementById("buildingTitle").textContent = t + " · 还在建设";
+    </script>
+    <script src="app.js"></script>
+  </body>
+</html>
