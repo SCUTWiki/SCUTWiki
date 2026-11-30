@@ -54,3 +54,10 @@ Thumbs.db
 # 本地临时文件
 *.tmpdir/
 .edge-tmp/
+
+# Local Netlify folder
+.netlify
+
+# Cloudflare / Wrangler
+.wrangler/
+.dev.vars
