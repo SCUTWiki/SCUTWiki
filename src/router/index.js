@@ -28,6 +28,8 @@ const routes = [
   { path: '/college', name: 'college', component: College },
   { path: '/faculty', name: 'faculty', component: Faculty },
   { path: '/club', name: 'club', component: Club },
+  { path: '/club/game', name: 'club-game', component: () => import('../views/Club/ClubGame.vue') },
+  { path: '/club/:sub', name: 'club-sub', component: Club },
   { path: '/opensource', name: 'opensource', component: Opensource },
   { path: '/opensource/projects', name: 'opensource-projects', component: ProjectsView },
   { path: '/opensource/project/:name', name: 'opensource-project-detail', component: DetailView },
