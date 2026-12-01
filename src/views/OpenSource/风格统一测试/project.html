@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>项目详情 · 开源模块 · SCUTWiki</title>
+  <script>(function(){try{var t=localStorage.getItem('scutwiki-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="assets/opensource.css">
+</head>
+<body class="os-body">
+
+<header class="os-head">
+  <div class="os-wrap os-head-in">
+    <a class="os-brand" href="index.html">
+      <img class="os-logo" src="assets/logo.svg" alt="SCUTWiki">
+      <span class="os-brand-text">
+        <span class="os-word">SCUT<em>Wiki</em></span>
+        <span class="os-tag">welcome, students of SCUT!</span>
+      </span>
+    </a>
+    <div class="os-tools">
+      <span class="os-badge">改版原型 · 只读</span>
+      <button class="os-theme" type="button" data-theme-toggle aria-label="切换深浅色" title="切换深浅色">
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <nav class="os-wrap os-nav" aria-label="模块导航">
+    <span class="os-nav-item is-muted" title="本原型只演示开源模块">首页</span>
+    <span class="os-nav-item is-muted" title="本原型只演示开源模块">通用</span>
+    <span class="os-nav-item is-muted" title="本原型只演示开源模块">学院</span>
+    <span class="os-nav-item is-muted" title="本原型只演示开源模块">组织</span>
+    <a class="os-nav-item is-current" href="index.html">开源</a>
+    <span class="os-nav-item is-muted" title="本原型只演示开源模块">联系</span>
+    <span class="os-nav-item is-muted" title="本原型只演示开源模块">其他</span>
+  </nav>
+</header>
+
+<main class="os-main">
+  <div class="os-wrap">
+    <div class="os-narrow">
+      <a class="os-back" href="projects.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+        全部项目
+      </a>
+      <div id="os-detail"></div>
+    </div>
+  </div>
+</main>
+
+<footer class="os-foot">
+  <div class="os-wrap os-foot-in">
+    <span>SCUTWIKI · 学生共建 · 2026</span>
+    <span>开源模块改版原型 · 只读查看</span>
+  </div>
+</footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  var D = window.OS_DATA, OS = window.OS;
+  var m = location.search.match(/[?&]name=([^&]*)/);
+  var name = m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : '';
+  var proj = D.PROJECTS.filter(function (p) { return p.name === name; })[0];
+  var box = document.getElementById('os-detail');
+
+  if (!proj) {
+    document.title = '项目信息暂未收录 · 开源模块 · SCUTWiki';
+    box.innerHTML = '' +
+      '<section class="os-build">' +
+        '<span class="badge">提示</span>' +
+        '<h1>项目信息暂未收录</h1>' +
+        '<p>这个项目的详情页还在准备中，先回开源社区看看其他项目吧。</p>' +
+        '<a href="projects.html">返回开源社区</a>' +
+      '</section>';
+    return;
+  }
+
+  var detail = D.PROJECT_DETAILS[proj.name] || {};
+  var brief = detail.brief || '来自本校的开源项目，欢迎打开仓库了解详情。';
+  var desc = detail.desc || '这个项目的详细介绍正在补充中，可先查看仓库 README 了解功能与使用方式。';
+  var license = detail.license || '未注明';
+  var updated = detail.updated || proj.date;
+  var images = detail.images || [];
+  var avatar = proj.author.charAt(0).toUpperCase();
+
+  var html = '' +
+    '<section class="os-dhead">' +
+      '<h1 class="os-dtitle">' + OS.esc(proj.name) + '</h1>' +
+      '<div class="os-dstats">' +
+        '<span class="stat">' + OS.star + OS.fmt(proj.stars) + '</span>' +
+        '<span class="stat">' + OS.eye + OS.fmt(proj.visits) + '</span>' +
+        '<span>发布于 ' + OS.esc(proj.date) + '</span>' +
+        '<span>分类 · ' + OS.esc(proj.cat) + '</span>' +
+      '</div>' +
+    '</section>' +
+
+    '<section class="os-author">' +
+      '<div class="os-avatar tone-' + proj.tone + '">' + OS.esc(avatar) + '</div>' +
+      '<div class="os-author-id">' +
+        '<div class="os-author-name">' + OS.esc(proj.author) + '</div>' +
+        '<div class="os-author-tag">UP / 项目作者</div>' +
+      '</div>' +
+      '<p class="os-author-brief">' + OS.esc(brief) + '</p>' +
+    '</section>' +
+
+    '<section class="os-dlinks">' +
+      '<a class="os-btn is-fill" href="#" onclick="return false">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>' +
+        '仓库地址</a>' +
+      '<a class="os-btn" href="#" onclick="return false">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>' +
+        '在线演示</a>' +
+      '<a class="os-btn" href="guide.html" style="margin-left:auto">投稿规范 →</a>' +
+    '</section>';
+
+  if (images.length) {
+    html += '<section class="os-dsection"><h3>演示图</h3><div class="os-gallery">' +
+      images.map(function (img) {
+        return '<div class="os-shot tone-' + img.tone + '">' +
+          '<span class="os-glyph">' + OS.esc(img.glyph) + '</span>' +
+          '<span class="os-shot-label">' + OS.esc(img.label) + '</span>' +
+        '</div>';
+      }).join('') + '</div></section>';
+  }
+
+  html += '' +
+    '<section class="os-dsection"><h3>项目介绍</h3>' +
+      '<div class="os-prose">' +
+        desc.split('\n\n').map(function (p) { return '<p>' + OS.esc(p) + '</p>'; }).join('') +
+      '</div>' +
+    '</section>' +
+
+    '<div class="os-meta">' +
+      '<div><span class="k">开源许可证</span><b>' + OS.esc(license) + '</b></div>' +
+      '<div><span class="k">最近更新</span><b>' + OS.esc(updated) + '</b></div>' +
+    '</div>' +
+
+    '<section class="os-dsection os-discuss">' +
+      '<h3>讨论区</h3>' +
+      '<div class="os-empty"><strong>登录账号后可发表评论</strong>登录后即可在此讨论项目问题、使用反馈与改进建议</div>' +
+    '</section>';
+
+  box.innerHTML = html;
+  document.title = proj.name + ' · 开源模块 · SCUTWiki';
+})();
+</script>
+</body>
+</html>

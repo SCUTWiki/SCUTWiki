@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>投稿流程 · 开源模块 · SCUTWiki</title>
+  <script>(function(){try{var t=localStorage.getItem('scutwiki-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="assets/opensource.css">
+</head>
+<body class="os-body">
+
+<header class="os-head">
+  <div class="os-wrap os-head-in">
+    <a class="os-brand" href="index.html">
+      <img class="os-logo" src="assets/logo.svg" alt="SCUTWiki">
+      <span class="os-brand-text">
+        <span class="os-word">SCUT<em>Wiki</em></span>
+        <span class="os-tag">welcome, students of SCUT!</span>
+      </span>
+    </a>
+    <div class="os-tools">
+      <span class="os-badge">改版原型 · 只读</span>
+      <button class="os-theme" type="button" data-theme-toggle aria-label="切换深浅色" title="切换深浅色">
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <nav class="os-wrap os-nav" aria-label="模块导航">
+    <span class="os-nav-item is-muted" title="本原型只演示开源模块">首页</span>
+    <span class="os-nav-item is-muted" title="本原型只演示开源模块">通用</span>
+    <span class="os-nav-item is-muted" title="本原型只演示开源模块">学院</span>
+    <span class="os-nav-item is-muted" title="本原型只演示开源模块">组织</span>
+    <a class="os-nav-item is-current" href="index.html">开源</a>
+    <span class="os-nav-item is-muted" title="本原型只演示开源模块">联系</span>
+    <span class="os-nav-item is-muted" title="本原型只演示开源模块">其他</span>
+  </nav>
+</header>
+
+<main class="os-main">
+  <div class="os-wrap">
+    <header class="os-hero">
+      <span class="os-eyebrow">OPENSOURCE / CONTRIBUTING</span>
+      <h1>投稿流程</h1>
+      <p class="os-lead">提交前先按清单准备好下面这些信息，再去填写投稿表单。审核由编辑部人工完成，通常 3–5 个工作日。</p>
+    </header>
+
+    <div class="os-shell">
+      <aside class="os-rail">
+        <p class="os-rail-title">投稿入口</p>
+        <div class="os-rail-actions">
+          <a class="os-rail-btn is-active" href="guide.html">投稿流程</a>
+          <a class="os-rail-btn" href="submit.html">提交项目</a>
+          <a class="os-rail-btn" href="myposts.html">我的投稿</a>
+        </div>
+        <hr class="os-rail-sep">
+        <div class="os-rail-actions">
+          <a class="os-rail-btn" href="index.html">← 返回开源首页</a>
+        </div>
+        <p class="os-rail-note"><strong>小提示</strong>先把仓库设为公开、补好 LICENSE 和 README，审核会顺利得多。</p>
+      </aside>
+
+      <div class="os-bodycol">
+        <div class="os-steps">
+          <div class="os-step">
+            <span class="os-step-num">1</span>
+            <div><strong>准备信息</strong><p>对照下方清单逐项准备</p></div>
+          </div>
+          <div class="os-step">
+            <span class="os-step-num">2</span>
+            <div><strong>填写表单</strong><p>在提交项目页录入信息</p></div>
+          </div>
+          <div class="os-step">
+            <span class="os-step-num">3</span>
+            <div><strong>编辑部审核</strong><p>3–5 个工作日，可能反馈修改</p></div>
+          </div>
+          <div class="os-step">
+            <span class="os-step-num">4</span>
+            <div><strong>收录展示</strong><p>通过后出现在项目列表</p></div>
+          </div>
+        </div>
+
+        <section class="os-guide">
+          <article class="os-gitem">
+            <div>
+              <h3>项目名称 <span class="os-req">*</span></h3>
+              <p class="os-role">展示在项目卡片上的标题。</p>
+            </div>
+            <div class="os-how">
+              <strong>怎么获得</strong>
+              <p>从仓库名或 README 标题提炼，格式建议「用途 + 技术 / 平台」，例如「基于 STM32 的环境监测站」；不要用纯编号或外人看不懂的英文代号。</p>
+            </div>
+          </article>
+
+          <article class="os-gitem">
+            <div>
+              <h3>仓库地址 <span class="os-req">*</span></h3>
+              <p class="os-role">读者查看源码、编辑核对可访问性的入口。</p>
+            </div>
+            <div class="os-how">
+              <strong>怎么获得</strong>
+              <p>打开 GitHub / Gitee 仓库主页，复制浏览器地址栏里的链接。提交前确认仓库为 <strong>Public 公开</strong>状态，私有仓库无法通过审核。</p>
+            </div>
+          </article>
+
+          <article class="os-gitem">
+            <div>
+              <h3>演示 / 文档地址</h3>
+              <p class="os-role">在线体验或查看详细文档的入口，选填。</p>
+            </div>
+            <div class="os-how">
+              <strong>怎么获得</strong>
+              <p>项目部署上线后，把访问域名填进来（GitHub Pages、Vercel、自己的服务器均可）；文档可以是仓库内 README 链接或在线文档地址。暂时没有可以留空。</p>
+            </div>
+          </article>
+
+          <article class="os-gitem">
+            <div>
+              <h3>开源许可证 <span class="os-req">*</span></h3>
+              <p class="os-role">声明他人使用、修改、分发你代码的权利，是收录的必要条件。</p>
+            </div>
+            <div class="os-how">
+              <strong>怎么获得</strong>
+              <ul>
+                <li><strong>GitHub</strong>：仓库页面 → Add file → Create new file，文件名输入 <code class="os-code">LICENSE</code>，点右侧「Choose a license template」，选择 MIT / Apache-2.0 / GPL-3.0 等后提交。</li>
+                <li><strong>Gitee</strong>：进入仓库「管理 → 开源许可证」，选择协议后生成 LICENSE 文件。</li>
+                <li>也可以手动在仓库根目录新建 <code class="os-code">LICENSE</code>，粘贴许可证全文。</li>
+                <li>拿不准时：软件代码选 MIT（最宽松）；教程、文档类作品可选 CC BY-SA 4.0。</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="os-gitem">
+            <div>
+              <h3>项目分类 <span class="os-req">*</span></h3>
+              <p class="os-role">决定项目在列表中的归类与筛选。</p>
+            </div>
+            <div class="os-how">
+              <strong>怎么获得</strong>
+              <p>对照提交页下拉里的分类（硬件 / 固件、嵌入式工具、Web 应用、移动端应用、开发工具 / 脚本、教程 / 学习资料、其他），按项目最主要的用途选一个；跨类别按主用途归类。</p>
+            </div>
+          </article>
+
+          <article class="os-gitem">
+            <div>
+              <h3>标签</h3>
+              <p class="os-role">帮助读者按技术栈、平台、场景检索，选填。</p>
+            </div>
+            <div class="os-how">
+              <strong>怎么获得</strong>
+              <p>从仓库 Topics 或 README 关键词提炼，如 <code class="os-code">STM32</code>、<code class="os-code">传感器</code>、<code class="os-code">IoT</code>；多个标签用逗号分隔，每个标签 2–8 个字为宜。</p>
+            </div>
+          </article>
+
+          <article class="os-gitem">
+            <div>
+              <h3>一句话简介 <span class="os-req">*</span></h3>
+              <p class="os-role">项目卡片上的短介绍，吸引读者点开。</p>
+            </div>
+            <div class="os-how">
+              <strong>怎么获得</strong>
+              <p>从 README 第一段压缩成 50 字以内：先说解决什么问题，再说适合谁；不要堆砌「强大、高效」这类形容词。</p>
+            </div>
+          </article>
+
+          <article class="os-gitem">
+            <div>
+              <h3>详细介绍 <span class="os-req">*</span></h3>
+              <p class="os-role">项目详情页的主体说明。</p>
+            </div>
+            <div class="os-how">
+              <strong>怎么获得</strong>
+              <p>整理 README 中的内容，包含：项目背景、核心功能、技术栈 / 硬件平台、运行方式、适用人群、后续计划。README 完善的项目直接复用即可。</p>
+            </div>
+          </article>
+
+          <article class="os-gitem">
+            <div>
+              <h3>封面图</h3>
+              <p class="os-role">项目卡片的视觉封面。</p>
+            </div>
+            <div class="os-how">
+              <strong>怎么获得</strong>
+              <p>两种方式：自己上传清晰截图（界面、实物或架构图，建议 16:9）；不上传截图时，可在提交页直接挑选预设底色 + 图案组合。</p>
+            </div>
+          </article>
+
+          <article class="os-gitem">
+            <div>
+              <h3>作者 / 团队名称 <span class="os-req">*</span></h3>
+              <p class="os-role">展示时使用的署名。</p>
+            </div>
+            <div class="os-how">
+              <strong>怎么获得</strong>
+              <p>填个人昵称或团队名；多人协作可填团队名，成员名单写进详细介绍里。</p>
+            </div>
+          </article>
+
+          <article class="os-gitem">
+            <div>
+              <h3>联系方式 <span class="os-req">*</span></h3>
+              <p class="os-role">审核反馈与后续更新联系用，仅编辑部可见，不会公开展示。</p>
+            </div>
+            <div class="os-how">
+              <strong>怎么获得</strong>
+              <p>填常用邮箱（GitHub 账号绑定邮箱即可），确保能收到审核结果通知。</p>
+            </div>
+          </article>
+        </section>
+
+        <div class="os-link-row" style="margin-top:28px">
+          <a class="os-link is-fill" href="submit.html">去提交项目 →</a>
+          <a class="os-link" href="projects.html">看看别人做了什么</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="os-foot">
+  <div class="os-wrap os-foot-in">
+    <span>SCUTWIKI · 学生共建 · 2026</span>
+    <span>开源模块改版原型 · 只读查看</span>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
