@@ -121,7 +121,13 @@ const linkRefs = new Map()
 
 for (const abs of mdFiles) {
   const relPath = rel(abs)
-  const raw = fs.readFileSync(abs, 'utf8')
+  let raw = fs.readFileSync(abs, 'utf8').replace(/^\uFEFF/, '')
+
+  // 编辑器有时会在 --- 之前多出空行，这里容错一下
+  if (/^\s+---/.test(raw)) {
+    raw = raw.replace(/^\s+(?=---)/, '')
+    console.warn(`[content] ${relPath} 开头有空行，已自动忽略（建议 --- 顶格写在第一行）`)
+  }
 
   // 单个文件的 front-matter 写错时只跳过它，不让整次扫描失败
   let parsed
@@ -136,6 +142,10 @@ for (const abs of mdFiles) {
   // 没有用 --- 包起来的 front-matter 时，整段会被当成正文，这里提醒一下
   if (!raw.trimStart().startsWith('---')) {
     console.warn(`[content] 缺少 front-matter（应以 --- 开头）：${relPath}`)
+  }
+
+  if (!content.trim()) {
+    console.warn(`[content] 正文为空：${relPath}`)
   }
 
   const slug = String(data.slug || path.basename(abs, '.md')).trim()

@@ -7,7 +7,9 @@ import QuickFolder from '../components/home/QuickFolder.vue'
 import StatsLedger from '../components/home/StatsLedger.vue'
 import BottomBand from '../components/home/BottomBand.vue'
 import HomeRail from '../components/home/HomeRail.vue'
+import InteractivePanel from '../components/home/InteractivePanel.vue'
 import { useContentStats, fileTypeSummary, formatDate, typeLabel } from '../composables/useContentStats'
+import { useInteractive } from '../composables/useInteractive'
 
 // 六个模块的固定信息；目录与代表内容优先取实际词条，没有词条时用页面里真实存在的结构
 const moduleDefs = [
@@ -94,6 +96,7 @@ const quickLinks = [
 ]
 
 const { counts, fileTypes, entries } = useContentStats()
+const { open: panelOpen, close: closePanel } = useInteractive()
 
 const stats = computed(() => [
   { label: '文章汇总', count: counts.doc, href: '/wiki' },
@@ -134,7 +137,10 @@ function goToPush(index) {
 }
 
 onMounted(startPushTimer)
-onBeforeUnmount(stopPushTimer)
+onBeforeUnmount(() => {
+  stopPushTimer()
+  closePanel()
+})
 
 const footerLinks = [
   { label: '关于我们', index: '01', href: '/about' },
@@ -158,11 +164,17 @@ const railItems = [
     <main class="hp-main">
       <div class="hp-wrap">
         <div class="hp-grid">
-          <!-- 左侧页面索引：快速定位各区块 -->
+          <!-- 左侧：默认是页面索引，点顶部旗子切换成互动面板 -->
           <div class="hp-gutter">
-            <span class="hp-gutter-label">页面索引</span>
-            <div class="hp-gutter-line" />
-            <HomeRail :items="railItems" />
+            <Transition name="hp-panel-pop">
+              <InteractivePanel v-if="panelOpen" @close="closePanel" />
+            </Transition>
+
+            <template v-if="!panelOpen">
+              <span class="hp-gutter-label">页面索引</span>
+              <div class="hp-gutter-line" />
+              <HomeRail :items="railItems" />
+            </template>
           </div>
 
           <div>
