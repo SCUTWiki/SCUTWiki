@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>提交项目 · 开源模块 · SCUTWiki</title>
+  <script>(function(){try{var t=localStorage.getItem('scutwiki-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="assets/opensource.css">
+</head>
+<body class="os-body">
+
+<header class="os-head">
+  <div class="os-wrap os-head-in">
+    <a class="os-brand" href="index.html">
+      <img class="os-logo" src="assets/logo.svg" alt="SCUTWiki">
+      <span class="os-brand-text">
+        <span class="os-word">SCUT<em>Wiki</em></span>
+        <span class="os-tag">welcome, students of SCUT!</span>
+      </span>
+    </a>
+    <div class="os-tools">
+      <span class="os-badge">改版原型 · 只读</span>
+      <button class="os-theme" type="button" data-theme-toggle aria-label="切换深浅色" title="切换深浅色">
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <nav class="os-wrap os-nav" aria-label="模块导航">
+    <span class="os-nav-item is-muted" title="本原型只演示开源模块">首页</span>
+    <span class="os-nav-item is-muted" title="本原型只演示开源模块">通用</span>
+    <span class="os-nav-item is-muted" title="本原型只演示开源模块">学院</span>
+    <span class="os-nav-item is-muted" title="本原型只演示开源模块">组织</span>
+    <a class="os-nav-item is-current" href="index.html">开源</a>
+    <span class="os-nav-item is-muted" title="本原型只演示开源模块">联系</span>
+    <span class="os-nav-item is-muted" title="本原型只演示开源模块">其他</span>
+  </nav>
+</header>
+
+<main class="os-main">
+  <div class="os-wrap">
+    <header class="os-hero">
+      <span class="os-eyebrow">OPENSOURCE / SUBMIT</span>
+      <h1>提交项目</h1>
+      <p class="os-lead">带 <span class="os-req">*</span> 为必填项；信息准备方式可先看「投稿流程」。提交后编辑部会在 3–5 个工作日内回复。</p>
+    </header>
+
+    <div class="os-shell">
+      <aside class="os-rail">
+        <p class="os-rail-title">投稿入口</p>
+        <div class="os-rail-actions">
+          <a class="os-rail-btn" href="guide.html">投稿流程</a>
+          <a class="os-rail-btn is-active" href="submit.html">提交项目</a>
+          <a class="os-rail-btn" href="myposts.html">我的投稿</a>
+        </div>
+        <hr class="os-rail-sep">
+        <div class="os-rail-actions">
+          <a class="os-rail-btn" href="index.html">← 返回开源首页</a>
+        </div>
+        <p class="os-rail-note"><strong>表单是占位</strong>原型里的字段与校验照搬现有需求，但不连接后端，提交只会切到成功提示。</p>
+      </aside>
+
+      <div class="os-bodycol">
+        <form class="os-form" id="os-form" novalidate>
+          <div class="os-f">
+            <label for="f-name">项目名称 <span class="os-req">*</span></label>
+            <input id="f-name" type="text" placeholder="例如：基于 STM32 的环境监测站">
+          </div>
+
+          <div class="os-f">
+            <label for="f-license">开源许可证 <span class="os-req">*</span></label>
+            <select id="f-license">
+              <option>MIT</option>
+              <option>Apache-2.0</option>
+              <option>GPL-3.0</option>
+              <option>BSD-3-Clause</option>
+              <option>CC BY-SA 4.0</option>
+              <option>其他 / 仓库内说明</option>
+            </select>
+          </div>
+
+          <div class="os-f">
+            <label for="f-repo">仓库地址 <span class="os-req">*</span></label>
+            <input id="f-repo" type="url" placeholder="https://github.com/xxx/xxx">
+            <p class="os-hint">代码仓库主页链接，需公开可访问</p>
+          </div>
+
+          <div class="os-f">
+            <label for="f-demo">演示 / 文档地址</label>
+            <input id="f-demo" type="url" placeholder="https://…（选填）">
+          </div>
+
+          <div class="os-f">
+            <label for="f-cat">项目分类 <span class="os-req">*</span></label>
+            <select id="f-cat">
+              <option>硬件 / 固件</option>
+              <option>嵌入式工具</option>
+              <option>Web 应用</option>
+              <option>移动端应用</option>
+              <option>开发工具 / 脚本</option>
+              <option>教程 / 学习资料</option>
+              <option>其他</option>
+            </select>
+          </div>
+
+          <div class="os-f">
+            <label for="f-tags">标签</label>
+            <input id="f-tags" type="text" placeholder="多个标签用逗号分隔，如：STM32, 传感器, IoT">
+          </div>
+
+          <div class="os-f os-f-wide">
+            <label for="f-brief">一句话简介 <span class="os-req">*</span></label>
+            <input id="f-brief" type="text" placeholder="用一句话说明项目做什么、适合谁（50 字以内）">
+          </div>
+
+          <div class="os-f os-f-wide">
+            <label for="f-desc">详细介绍 <span class="os-req">*</span></label>
+            <textarea id="f-desc" placeholder="建议包含：项目背景、核心功能、技术栈 / 硬件平台、运行方式、适用人群与后续计划。"></textarea>
+          </div>
+
+          <div class="os-f os-f-wide">
+            <label>封面图</label>
+            <div class="os-picker">
+              <div class="os-picker-tabs">
+                <button class="os-ptab is-active" type="button" data-ptab="upload">上传图片</button>
+                <button class="os-ptab" type="button" data-ptab="preset">预设封面</button>
+              </div>
+
+              <div class="os-pane" data-pane="upload">
+                <div class="os-drop">
+                  <span><strong>点击选择</strong> 或拖拽截图到此处上传<br>建议尺寸 16:9，清晰展示界面或实物效果</span>
+                </div>
+              </div>
+
+              <div class="os-pane os-hide" data-pane="preset">
+                <div class="os-preset">
+                  <div class="os-preview">
+                    <div class="os-preview-cover tone-blue" id="os-pv">
+                      <span class="os-glyph" id="os-pv-glyph">{ }</span>
+                    </div>
+                  </div>
+                  <div class="os-preset-opts">
+                    <div class="os-optrow">
+                      <span class="os-optlabel">底色</span>
+                      <div class="os-swatches" id="os-tones"></div>
+                    </div>
+                    <div class="os-optrow">
+                      <span class="os-optlabel">图案</span>
+                      <div class="os-gswatches" id="os-glyphs"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="os-f">
+            <label for="f-author">作者 / 团队名称 <span class="os-req">*</span></label>
+            <input id="f-author" type="text" placeholder="个人昵称或团队名">
+          </div>
+
+          <div class="os-f">
+            <label for="f-contact">联系方式 <span class="os-req">*</span></label>
+            <input id="f-contact" type="email" placeholder="邮箱（用于审核反馈与后续联系）">
+          </div>
+        </form>
+
+        <label class="os-consent">
+          <input type="checkbox" id="os-consent">
+          <span>我确认：项目内容为原创或已获授权，仓库公开可访问，不存在侵权或违规内容；同意平台在收录后以表单信息展示项目，并保留作者署名。</span>
+        </label>
+
+        <div class="os-actions">
+          <button class="os-submit" type="button" id="os-do-submit" disabled>提交投稿</button>
+          <button class="os-ghost" type="button">保存草稿</button>
+        </div>
+
+        <section class="os-build os-hide" id="os-success" style="margin-top:32px">
+          <span class="badge">提交成功</span>
+          <h1>投稿已进入审核队列</h1>
+          <p>编辑部将在 3–5 个工作日内完成审核，结果会发送到你填写的联系邮箱，也可以在「我的投稿」中查看进度。</p>
+          <a href="myposts.html">查看我的投稿</a>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="os-foot">
+  <div class="os-wrap os-foot-in">
+    <span>SCUTWIKI · 学生共建 · 2026</span>
+    <span>开源模块改版原型 · 只读查看</span>
+  </div>
+</footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  var D = window.OS_DATA, OS = window.OS;
+
+  /* 封面预设：底色 + 图案 */
+  var tone = 'blue';
+  var glyph = '{ }';
+
+  document.getElementById('os-tones').innerHTML = D.TONES.map(function (t, i) {
+    return '<button class="os-swatch tone-' + t.key + (i === 0 ? ' is-active' : '') +
+      '" type="button" title="' + t.name + '" data-tone="' + t.key + '"></button>';
+  }).join('');
+
+  document.getElementById('os-glyphs').innerHTML = D.GLYPHS.map(function (g, i) {
+    return '<button class="os-gswatch' + (i === 0 ? ' is-active' : '') +
+      '" type="button" data-glyph="' + OS.esc(g) + '">' + OS.esc(g) + '</button>';
+  }).join('');
+
+  function paint() {
+    var pv = document.getElementById('os-pv');
+    D.TONES.forEach(function (t) { pv.classList.toggle('tone-' + t.key, t.key === tone); });
+    document.getElementById('os-pv-glyph').textContent = glyph;
+  }
+
+  document.addEventListener('click', function (e) {
+    var sw = e.target.closest('[data-tone]');
+    if (sw) {
+      tone = sw.getAttribute('data-tone');
+      Array.prototype.forEach.call(document.querySelectorAll('.os-swatch'), function (b) {
+        b.classList.toggle('is-active', b === sw);
+      });
+      paint();
+      return;
+    }
+    var gs = e.target.closest('[data-glyph]');
+    if (gs) {
+      glyph = gs.getAttribute('data-glyph');
+      Array.prototype.forEach.call(document.querySelectorAll('.os-gswatch'), function (b) {
+        b.classList.toggle('is-active', b === gs);
+      });
+      paint();
+    }
+  });
+
+  /* 上传 / 预设 切换 */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-ptab]'), function (tab) {
+    tab.addEventListener('click', function () {
+      var key = tab.getAttribute('data-ptab');
+      Array.prototype.forEach.call(document.querySelectorAll('[data-ptab]'), function (t) {
+        t.classList.toggle('is-active', t === tab);
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-pane]'), function (p) {
+        p.classList.toggle('os-hide', p.getAttribute('data-pane') !== key);
+      });
+    });
+  });
+
+  /* 勾选确认后才可提交 */
+  var consent = document.getElementById('os-consent');
+  var submitBtn = document.getElementById('os-do-submit');
+
+  consent.addEventListener('change', function () {
+    submitBtn.disabled = !consent.checked;
+  });
+
+  submitBtn.addEventListener('click', function () {
+    document.getElementById('os-form').classList.add('os-hide');
+    document.querySelector('.os-consent').classList.add('os-hide');
+    document.querySelector('.os-actions').classList.add('os-hide');
+    document.getElementById('os-success').classList.remove('os-hide');
+    document.getElementById('os-success').scrollIntoView({ block: 'center' });
+  });
+})();
+</script>
+</body>
+</html>

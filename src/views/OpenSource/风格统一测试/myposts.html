@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>我的投稿 · 开源模块 · SCUTWiki</title>
+  <script>(function(){try{var t=localStorage.getItem('scutwiki-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="assets/opensource.css">
+</head>
+<body class="os-body">
+
+<header class="os-head">
+  <div class="os-wrap os-head-in">
+    <a class="os-brand" href="index.html">
+      <img class="os-logo" src="assets/logo.svg" alt="SCUTWiki">
+      <span class="os-brand-text">
+        <span class="os-word">SCUT<em>Wiki</em></span>
+        <span class="os-tag">welcome, students of SCUT!</span>
+      </span>
+    </a>
+    <div class="os-tools">
+      <span class="os-badge">改版原型 · 只读</span>
+      <button class="os-theme" type="button" data-theme-toggle aria-label="切换深浅色" title="切换深浅色">
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <nav class="os-wrap os-nav" aria-label="模块导航">
+    <span class="os-nav-item is-muted" title="本原型只演示开源模块">首页</span>
+    <span class="os-nav-item is-muted" title="本原型只演示开源模块">通用</span>
+    <span class="os-nav-item is-muted" title="本原型只演示开源模块">学院</span>
+    <span class="os-nav-item is-muted" title="本原型只演示开源模块">组织</span>
+    <a class="os-nav-item is-current" href="index.html">开源</a>
+    <span class="os-nav-item is-muted" title="本原型只演示开源模块">联系</span>
+    <span class="os-nav-item is-muted" title="本原型只演示开源模块">其他</span>
+  </nav>
+</header>
+
+<main class="os-main">
+  <div class="os-wrap">
+    <header class="os-hero">
+      <span class="os-eyebrow">OPENSOURCE / MY POSTS</span>
+      <h1>我的投稿</h1>
+      <p class="os-lead">贡献记录与各条投稿的审核进度，点击左侧记录查看详情。</p>
+    </header>
+
+    <div class="os-shell">
+      <aside class="os-rail">
+        <p class="os-rail-title">投稿入口</p>
+        <div class="os-rail-actions">
+          <a class="os-rail-btn" href="guide.html">投稿流程</a>
+          <a class="os-rail-btn" href="submit.html">提交项目</a>
+          <a class="os-rail-btn is-active" href="myposts.html">我的投稿</a>
+        </div>
+        <hr class="os-rail-sep">
+        <div class="os-rail-actions">
+          <a class="os-rail-btn" href="index.html">← 返回开源首页</a>
+        </div>
+        <p class="os-rail-note"><strong>状态说明</strong>待审核 → 修改中 → 已收录；未通过会写明原因，可补充材料后重新投稿。</p>
+      </aside>
+
+      <div class="os-bodycol">
+        <div class="os-sec-head">
+          <h2>投稿记录</h2>
+          <span class="os-rule"></span>
+          <span class="os-more" id="os-postcount"></span>
+        </div>
+
+        <div class="os-posts">
+          <section class="os-postlist" id="os-postlist"></section>
+          <section class="os-postdetail" id="os-postdetail"></section>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="os-foot">
+  <div class="os-wrap os-foot-in">
+    <span>SCUTWIKI · 学生共建 · 2026</span>
+    <span>开源模块改版原型 · 只读查看</span>
+  </div>
+</footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  var D = window.OS_DATA, OS = window.OS;
+  var posts = D.MY_POSTS;
+  var activeId = posts[0].id;
+
+  document.getElementById('os-postcount').textContent = '共 ' + posts.length + ' 条';
+
+  function renderList() {
+    document.getElementById('os-postlist').innerHTML = posts.map(function (p) {
+      var st = D.POST_STATUS[p.status];
+      return '<button class="os-post' + (p.id === activeId ? ' is-active' : '') + '" type="button" data-post="' + p.id + '">' +
+        '<span class="os-thumb tone-' + p.tone + '">' + OS.esc(p.glyph) + '</span>' +
+        '<span class="os-postbody">' +
+          '<h3>' + OS.esc(p.name) + '</h3>' +
+          '<span class="os-postmeta">' + OS.esc(p.cat) + ' · ' + OS.esc(p.date) + '</span>' +
+          '<span class="os-status ' + st.cls + '">' + st.label + '</span>' +
+        '</span>' +
+      '</button>';
+    }).join('');
+  }
+
+  function renderDetail() {
+    var p = posts.filter(function (x) { return x.id === activeId; })[0];
+    var st = D.POST_STATUS[p.status];
+    document.getElementById('os-postdetail').innerHTML = '' +
+      '<h3>' + OS.esc(p.name) + '</h3>' +
+      '<p class="os-detail-sub">' + OS.esc(p.cat) + '　　投稿于 ' + OS.esc(p.date) +
+        '<span class="os-status ' + st.cls + '">' + st.label + '</span></p>' +
+      '<div class="os-timeline">' +
+        p.steps.map(function (s) {
+          return '<div class="os-tl ' + s.state + '">' +
+            '<span class="os-dot">' + D.TL_DOT[s.state] + '</span>' +
+            '<div class="os-tl-body">' +
+              '<h4>' + OS.esc(s.title) + '</h4>' +
+              (s.desc ? '<p>' + OS.esc(s.desc) + '</p>' : '') +
+              (s.note ? '<div class="os-tl-note">' + OS.esc(s.note) + '</div>' : '') +
+            '</div>' +
+          '</div>';
+        }).join('') +
+      '</div>';
+  }
+
+  document.getElementById('os-postlist').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-post]');
+    if (!btn) return;
+    activeId = Number(btn.getAttribute('data-post'));
+    renderList();
+    renderDetail();
+  });
+
+  renderList();
+  renderDetail();
+})();
+</script>
+</body>
+</html>
