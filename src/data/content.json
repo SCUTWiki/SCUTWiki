@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-02T04:39:31.907Z",
+  "generatedAt": "2026-12-02T04:42:39.406Z",
   "counts": {
     "doc": 29,
-    "file": 4,
+    "file": 5,
     "link": 66
   },
   "fileTypes": {
+    "jpg": 3,
     "png": 1,
-    "jpg": 2,
     "pdf": 1
   },
   "entries": [
@@ -126,10 +126,12 @@
         "https://www.gzyyjt.net/",
         "https://www2.scut.edu.cn/gzic/2025/0826/c30283a599818/page.htm"
       ],
-      "files": [],
+      "files": [
+        "public/files/校车发车信息.jpg"
+      ],
       "path": "src/content/college/campus/campus-transit.md",
       "href": "/wiki/campus-transit",
-      "html": "<h2>公共交通</h2>\n<ul>\n<li>五山校区：地铁 3 号线五山站。</li>\n<li>大学城校区：地铁 4 号线、7 号线、12号线大学城南站。</li>\n<li>广州国际校区：公交番 10、番 17、番 186 到华工国际校区公交总站；番 72、番 87 到北门方向。</li>\n</ul>\n<p>去广州南站：地铁 7 号线到板桥站转番 72；去白云机场：地铁 3 号线到汉溪长隆换 7 号线到板桥再转番 72。出发前用<a href=\"https://www.gzyyjt.net/\">广州交通·行讯通</a>核对实时路线。</p>\n<h2>跨校区班车</h2>\n<ul>\n<li>广州国际校区往返五山校区/大学城校区有学生班车，工作日国际校区发车约 07:00–14:00 多班、五山返程约 13:00–22:00 多班；周末班次较少。乘车前需在 <strong>GZIC 智慧服务</strong>小程序“交通车预约”订票。</li>\n<li>五山校区和大学城校区跨校区班车不需要预约，只需提前排队，让老师先上。发车时间地点见图片，注：五山校区上下车点已改为图书馆门口\n<img src=\"%5Cfiles%5C%E6%A0%A1%E8%BD%A6%E5%8F%91%E8%BD%A6%E4%BF%A1%E6%81%AF.jpg\" alt=\"校车发车信息\"></li>\n</ul>\n<blockquote>\n<p>班车时刻与考试周调整以<a href=\"https://www2.scut.edu.cn/gzic/2025/0826/c30283a599818/page.htm\">校区当期公告</a>为准</p>\n</blockquote>\n"
+      "html": "<h2>公共交通</h2>\n<ul>\n<li>五山校区：地铁 3 号线五山站。</li>\n<li>大学城校区：地铁 4 号线、7 号线、12号线大学城南站。</li>\n<li>广州国际校区：公交番 10、番 17、番 186 到华工国际校区公交总站；番 72、番 87 到北门方向。</li>\n</ul>\n<p>去广州南站：地铁 7 号线到板桥站转番 72；去白云机场：地铁 3 号线到汉溪长隆换 7 号线到板桥再转番 72。出发前用<a href=\"https://www.gzyyjt.net/\">广州交通·行讯通</a>核对实时路线。</p>\n<h2>跨校区班车</h2>\n<ul>\n<li>广州国际校区往返五山校区/大学城校区有学生班车，工作日国际校区发车约 07:00–14:00 多班、五山返程约 13:00–22:00 多班；周末班次较少。乘车前需在 <strong>GZIC 智慧服务</strong>小程序“交通车预约”订票。</li>\n<li>五山校区和大学城校区跨校区班车不需要预约，只需提前排队，让老师先上。发车时间地点见图片，注：五山校区上下车点已改为图书馆门口\n<img src=\"/files/%E6%A0%A1%E8%BD%A6%E5%8F%91%E8%BD%A6%E4%BF%A1%E6%81%AF.jpg\" alt=\"校车发车信息\"></li>\n</ul>\n<blockquote>\n<p>班车时刻与考试周调整以<a href=\"https://www2.scut.edu.cn/gzic/2025/0826/c30283a599818/page.htm\">校区当期公告</a>为准</p>\n</blockquote>\n"
     },
     {
       "type": "doc",
@@ -567,6 +569,16 @@
     }
   ],
   "files": [
+    {
+      "type": "file",
+      "title": "校车发车信息.jpg",
+      "path": "public/files/校车发车信息.jpg",
+      "ext": "jpg",
+      "size": 321057,
+      "from": "campus-transit",
+      "url": "/files/校车发车信息.jpg",
+      "updatedAt": "2026-12-02T12:42:13+08:00"
+    },
     {
       "type": "file",
       "title": "黑客松提供资源.jpg",
@@ -1206,6 +1218,16 @@
   ],
   "recent": [
     {
+      "type": "file",
+      "title": "校车发车信息.jpg",
+      "path": "public/files/校车发车信息.jpg",
+      "ext": "jpg",
+      "size": 321057,
+      "from": "campus-transit",
+      "url": "/files/校车发车信息.jpg",
+      "updatedAt": "2026-12-02T12:42:13+08:00"
+    },
+    {
       "type": "doc",
       "slug": "campus-corners",
       "title": "校园角落与开放时间",
@@ -1320,10 +1342,12 @@
         "https://www.gzyyjt.net/",
         "https://www2.scut.edu.cn/gzic/2025/0826/c30283a599818/page.htm"
       ],
-      "files": [],
+      "files": [
+        "public/files/校车发车信息.jpg"
+      ],
       "path": "src/content/college/campus/campus-transit.md",
       "href": "/wiki/campus-transit",
-      "html": "<h2>公共交通</h2>\n<ul>\n<li>五山校区：地铁 3 号线五山站。</li>\n<li>大学城校区：地铁 4 号线、7 号线、12号线大学城南站。</li>\n<li>广州国际校区：公交番 10、番 17、番 186 到华工国际校区公交总站；番 72、番 87 到北门方向。</li>\n</ul>\n<p>去广州南站：地铁 7 号线到板桥站转番 72；去白云机场：地铁 3 号线到汉溪长隆换 7 号线到板桥再转番 72。出发前用<a href=\"https://www.gzyyjt.net/\">广州交通·行讯通</a>核对实时路线。</p>\n<h2>跨校区班车</h2>\n<ul>\n<li>广州国际校区往返五山校区/大学城校区有学生班车，工作日国际校区发车约 07:00–14:00 多班、五山返程约 13:00–22:00 多班；周末班次较少。乘车前需在 <strong>GZIC 智慧服务</strong>小程序“交通车预约”订票。</li>\n<li>五山校区和大学城校区跨校区班车不需要预约，只需提前排队，让老师先上。发车时间地点见图片，注：五山校区上下车点已改为图书馆门口\n<img src=\"%5Cfiles%5C%E6%A0%A1%E8%BD%A6%E5%8F%91%E8%BD%A6%E4%BF%A1%E6%81%AF.jpg\" alt=\"校车发车信息\"></li>\n</ul>\n<blockquote>\n<p>班车时刻与考试周调整以<a href=\"https://www2.scut.edu.cn/gzic/2025/0826/c30283a599818/page.htm\">校区当期公告</a>为准</p>\n</blockquote>\n"
+      "html": "<h2>公共交通</h2>\n<ul>\n<li>五山校区：地铁 3 号线五山站。</li>\n<li>大学城校区：地铁 4 号线、7 号线、12号线大学城南站。</li>\n<li>广州国际校区：公交番 10、番 17、番 186 到华工国际校区公交总站；番 72、番 87 到北门方向。</li>\n</ul>\n<p>去广州南站：地铁 7 号线到板桥站转番 72；去白云机场：地铁 3 号线到汉溪长隆换 7 号线到板桥再转番 72。出发前用<a href=\"https://www.gzyyjt.net/\">广州交通·行讯通</a>核对实时路线。</p>\n<h2>跨校区班车</h2>\n<ul>\n<li>广州国际校区往返五山校区/大学城校区有学生班车，工作日国际校区发车约 07:00–14:00 多班、五山返程约 13:00–22:00 多班；周末班次较少。乘车前需在 <strong>GZIC 智慧服务</strong>小程序“交通车预约”订票。</li>\n<li>五山校区和大学城校区跨校区班车不需要预约，只需提前排队，让老师先上。发车时间地点见图片，注：五山校区上下车点已改为图书馆门口\n<img src=\"/files/%E6%A0%A1%E8%BD%A6%E5%8F%91%E8%BD%A6%E4%BF%A1%E6%81%AF.jpg\" alt=\"校车发车信息\"></li>\n</ul>\n<blockquote>\n<p>班车时刻与考试周调整以<a href=\"https://www2.scut.edu.cn/gzic/2025/0826/c30283a599818/page.htm\">校区当期公告</a>为准</p>\n</blockquote>\n"
     },
     {
       "type": "doc",
@@ -1376,24 +1400,6 @@
       "path": "src/content/college/life/life-events.md",
       "href": "/wiki/life-events",
       "html": "<h2>信息从哪里来</h2>\n<p>活动与通知主要发布在学校官网信息中心、团学组织公众号、各学院官网通知公告及书院社区。阅读时留意发布时间、报名截止与适用对象。</p>\n<h2>查看建议</h2>\n<p>把学校与学院官网过去一年的通知按时间浏览一遍，可大致把握竞赛、讲座、评选与实践项目的节奏。社团与组织活动以其公众号当期推送为准。</p>\n<blockquote>\n<p>由于华工的活动票机制，常常需要对一些活动转发朋友圈点赞，所有不太用担心错过一些有趣的社团活动 </p>\n</blockquote>\n<blockquote>\n<p>活动时效性强，本页不罗列具体场次，请以官方当期通知为准。</p>\n</blockquote>\n"
-    },
-    {
-      "type": "doc",
-      "slug": "life-food",
-      "title": "美食推荐",
-      "section": "大学主模块",
-      "module": "college",
-      "submodule": "life",
-      "summary": "食堂与商业街的开放要点与查询方式。",
-      "updatedAt": "2026-11-30T00:00:00.000Z",
-      "links": [
-        "https://www2.scut.edu.cn/gzic/30318/list.htm",
-        "https://scut.wiki/life/"
-      ],
-      "files": [],
-      "path": "src/content/college/life/life-food.md",
-      "href": "/wiki/life-food",
-      "html": "<h2>食堂</h2>\n<ul>\n<li><p>以广州国际校区为例，官网假期公告曾公开 D5 餐厅二楼窗口供餐时段（7:00–9:00、11:00–13:00、17:00–19:00），B1 餐厅也有历史时段信息；学期中具体窗口、二楼档口和夜宵安排请看餐厅门口公告。</p>\n</li>\n<li><p>大学城校区校内有第一、第二饭堂，供餐时间：早上9点前，中午11:30 - 13:00，傍晚16:30 - 19:00(部分外包窗口或有不同)</p>\n<blockquote>\n<p>东门附近饭点有自发的小食街出现，人称第三饭堂。</p>\n</blockquote>\n</li>\n</ul>\n<h2>商业街与商铺</h2>\n<ul>\n<li>国际校区 E5 商业街有麦当劳（7:00–23:00）、遇见小面（10:00–22:00）等；宿舍区常用水果屋（10:00–22:30）。商铺营业时间节假日与寒暑假可能单独调整。</li>\n<li>大学城：<ul>\n<li>校内：位置：篮球场旁的二层小型商业建筑<blockquote>\n<p>入驻商铺：麦当劳，遇见小面，瑞幸，包道，华园云鲤，九龙茶记，711</p>\n</blockquote>\n</li>\n<li>校外：<ol>\n<li><p>穗石村\n位置：教学区东门外</p>\n</li>\n<li><p>大学城其它位置\n中大旁边的GoGo新天地</p>\n</li>\n<li><p>华师旁边的北亭村</p>\n</li>\n<li><p>广工饭堂</p>\n</li>\n</ol>\n</li>\n</ul>\n</li>\n</ul>\n<blockquote>\n<p>内容整理自<a href=\"https://scut.wiki/life/\">华工手册生活篇</a>；营业安排以现场与校区公告为准。</p>\n</blockquote>\n"
     }
   ]
 }
