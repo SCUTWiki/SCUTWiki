@@ -1,231 +1,700 @@
 <script setup>
-import { computed } from 'vue'
-import '../../assets/pages.css'
-
+/**
+ * 组织模块（参照 College/WikiHome.vue 的视觉模式）：
+ *   /club          板块选择页：快速进入卡片 + 全部目录
+ *   /club/<sub>    板块页：顶部返回 + 板块切换 + 正文
+ *
+ * 内容来自 src/content/organization/<submodule>/*.md
+ */
+import { computed, watch, nextTick } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import Title from '../../components/Title.vue'
+import ClubGameBoard from './ClubGameBoard.vue'
 import { useContentStats } from '../../composables/useContentStats'
+import { formatDate } from '../../composables/useContentStats'
 
+const route = useRoute()
+const router = useRouter()
 const { entries } = useContentStats()
 
-// 指定展示顺序：校级组织在前，社团在后
-const ORDER = ['school-orgs', 'clubs']
+// 板块登记：key 对应 src/content/organization/<key>/ 目录
+const submodules = [
+  { key: 'school', icon: '🏛', label: '校级组织', desc: '面向全校学生的组织机构与办事入口' },
+  { key: 'college', icon: '🏫', label: '院级组织', desc: '各学院的学生会、团委与特色组织' },
+  { key: 'clubs', icon: '🎭', label: '社团', desc: '百余个学生社团的分类、名录与招新信息' },
+]
 
-const orgEntries = computed(() => {
-  const list = entries.filter((entry) => entry.module === 'organization')
-  return list.sort((a, b) => {
-    const ia = ORDER.indexOf(a.slug)
-    const ib = ORDER.indexOf(b.slug)
-    // 在 ORDER 里的按顺序排，不在的排最后
-    if (ia !== -1 && ib !== -1) return ia - ib
-    if (ia !== -1) return -1
-    if (ib !== -1) return 1
-    return String(b.updatedAt || '').localeCompare(String(a.updatedAt || ''))
-  })
+const orgEntries = computed(() =>
+  entries.filter((entry) => entry.module === 'organization'),
+)
+
+// 目录里出现、但没登记过的新板块，自动补一项
+const discovered = computed(() => {
+  const known = new Set(submodules.map((s) => s.key))
+  const keys = [...new Set(orgEntries.value.map((e) => e.submodule).filter(Boolean))]
+  return keys.filter((k) => !known.has(k)).map((k) => ({ key: k, icon: '📄', label: k, desc: '' }))
 })
 
-// 从 html 里抽取 h2 标题，生成目录
-function tocOf(html) {
+const allSubmodules = computed(() => [...submodules, ...discovered.value])
+
+const entriesOf = (key) =>
+  orgEntries.value
+    .filter((e) => e.submodule === key)
+    .sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')))
+
+// 首页卡片需要篇数
+const cards = computed(() =>
+  allSubmodules.value.map((s) => ({ ...s, count: entriesOf(s.key).length })),
+)
+
+const currentKey = computed(() => route.params.sub || null)
+const current = computed(() => allSubmodules.value.find((s) => s.key === currentKey.value))
+
+const list = computed(() => entriesOf(currentKey.value))
+
+function go(key) {
+  router.push(`/club/${key}`)
+}
+const goSiteHome = () => router.push('/')
+const goClubHome = () => router.push('/club')
+
+// ---- 正文目录：给 h2 加锚点 ----
+function tocOf(html, prefix) {
   const items = []
   const re = /<h2[^>]*>([\s\S]*?)<\/h2>/g
   let m
   while ((m = re.exec(html))) {
     const text = m[1].replace(/<[^>]+>/g, '').trim()
-    if (text) items.push({ id: `h-${items.length}`, text })
+    if (text) items.push({ id: `${prefix}-h-${items.length}`, text })
   }
   return items
 }
-
-// 给 html 里的每个 h2 加上 id，供跳转使用
-function withAnchors(html) {
+function withAnchors(html, prefix) {
   let i = 0
-  return html.replace(/<h2(\s[^>]*)?>/g, (all, attr) => {
-    const id = `h-${i++}`
-    return `<h2 id="${id}"${attr || ''}>`
-  })
+  return html.replace(/<h2(\s[^>]*)?>/g, (all, attr) => `<h2 id="${prefix}-h-${i++}"${attr || ''}>`)
 }
 
 const articles = computed(() =>
-  orgEntries.value.map((entry) => ({
-    ...entry,
-    toc: tocOf(entry.html),
-    html: withAnchors(entry.html),
+  list.value.map((e) => ({ ...e, toc: tocOf(e.html, e.slug), html: withAnchors(e.html, e.slug) })),
+)
+
+// 首页用：每个板块带上它的小节列表，点小节直接跳到子页面锚点
+const outline = computed(() =>
+  cards.value.map((s) => ({
+    ...s,
+    sections: entriesOf(s.key).flatMap((e) =>
+      tocOf(e.html, e.slug).map((item) => ({ id: item.id, text: item.text })),
+    ),
   })),
+)
+
+// 首页点小节跳进来时，等渲染完再滚到锚点
+watch(
+  () => [route.params.sub, route.hash],
+  async ([sub, hash]) => {
+    if (!sub || !hash) return
+    await nextTick()
+    const el = document.getElementById(hash.replace(/^#/, ''))
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  },
+  { immediate: true },
 )
 </script>
 
 <template>
-  <Title />
+  <div class="club-app">
+    <Title variant="home" :compact="true" />
 
-  <main class="pg">
-    <div class="pg-wrap">
-      <header class="pg-hero">
-        <span class="pg-eyebrow">ORGANIZATION / 组织模块</span>
-        <h1>组织模块</h1>
-        <p class="pg-lead">部门、社团的内容介绍与交流。</p>
+    <!-- ============ 首页：左内容 + 右游戏 ============ -->
+    <div v-if="!currentKey" class="cl-wrap">
+      <header class="cl-bar">
+        <button type="button" class="cl-site-home" @click="goSiteHome">← 返回 Home 首页</button>
+        <span class="cl-brand">SCUT · 组织模块</span>
       </header>
 
-      <div class="org-shell">
-        <!-- 左侧目录：跟随滚动 -->
-        <aside v-if="articles.length" class="org-side">
-          <p class="org-toc-title">本页目录</p>
-          <ul class="org-toc-list">
-            <li v-for="art in articles" :key="art.slug">
-              <a class="org-toc-h1" :href="`#${art.slug}`">{{ art.title }}</a>
-              <ul v-if="art.toc.length" class="org-toc-sub">
-                <li v-for="item in art.toc" :key="item.id">
-                  <a :href="`#${item.id}`">{{ item.text }}</a>
-                </li>
-              </ul>
-            </li>
-          </ul>
+      <div class="cl-home-shell">
+        <!-- 左：内容 -->
+        <div class="cl-home-main">
+          <header class="cl-intro">
+            <h2 class="cl-title">SCUT · 组织模块</h2>
+            <p class="cl-lead">校级组织、院级组织与社团，找组织从这里开始。</p>
+          </header>
+
+          <section class="cl-block">
+            <h3 class="cl-h3">快速进入</h3>
+            <nav class="cl-cards" aria-label="板块入口">
+              <a
+                v-for="c in cards"
+                :key="c.key"
+                class="cl-card"
+                :href="`/club/${c.key}`"
+                @click.prevent="go(c.key)"
+              >
+                <span class="cl-icon" aria-hidden="true">{{ c.icon }}</span>
+                <strong>{{ c.label }}</strong>
+                <small>{{ c.desc }}</small>
+                <span class="cl-arrow" aria-hidden="true">进入 →</span>
+              </a>
+            </nav>
+          </section>
+
+          <section class="cl-block">
+            <h3 class="cl-h3">全部目录</h3>
+            <div class="cl-grid">
+              <div v-for="s in outline" :key="s.key" class="cl-group">
+                <h4>
+                  <a :href="`/club/${s.key}`" @click.prevent="go(s.key)">
+                    {{ s.label }} ↗
+                  </a>
+                </h4>
+                <ul class="cl-group-list">
+                  <li v-for="item in s.sections" :key="item.id">
+                    <RouterLink :to="`/club/${s.key}#${item.id}`" class="cl-group-link">
+                      {{ item.text }}
+                    </RouterLink>
+                  </li>
+                  <li v-if="!s.sections.length" class="cl-item-empty">待补充</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- 右：小游戏 -->
+        <aside class="cl-home-side" aria-label="小游戏">
+          <ClubGameBoard />
+          <p class="cl-side-tip">
+            牌面上的社团都能在
+            <RouterLink to="/club/clubs">社团板块</RouterLink>
+            里找到详细介绍。
+          </p>
+        </aside>
+      </div>
+    </div>
+
+    <!-- ============ 板块页：左侧固定导航 + 右侧正文 ============ -->
+    <div v-else class="cl-wrap">
+      <header class="cl-bar">
+        <button type="button" class="cl-site-home" @click="goClubHome">← 全部板块</button>
+        <span class="cl-brand">SCUT · {{ current?.label || currentKey }}</span>
+      </header>
+
+      <div class="cl-shell">
+        <!-- 左侧固定导航 -->
+        <aside class="cl-side" aria-label="板块与文章导航">
+          <p class="cl-side-title">板块</p>
+          <nav class="cl-side-nav">
+            <RouterLink
+              v-for="s in cards"
+              :key="s.key"
+              class="cl-side-item"
+              :class="{ active: s.key === currentKey }"
+              :to="`/club/${s.key}`"
+            >
+              {{ s.label }}<em>{{ s.count }}</em>
+            </RouterLink>
+          </nav>
+
+          <template v-if="articles.length && articles[0].toc.length">
+            <p class="cl-side-title">本页目录</p>
+            <ul class="cl-toc">
+              <li v-for="item in articles[0].toc" :key="item.id">
+                <a :href="`#${item.id}`">{{ item.text }}</a>
+              </li>
+            </ul>
+          </template>
         </aside>
 
         <!-- 右侧正文 -->
-        <div class="org-main">
-          <section
-            v-for="art in articles"
-            :key="art.slug"
-            :id="art.slug"
-            class="org-article"
-          >
-            <h2 class="org-title">{{ art.title }}</h2>
-            <p class="pg-meta">{{ art.summary }}</p>
-            <article class="pg-doc" v-html="art.html" />
-          </section>
+        <div class="cl-main">
+          <header class="cl-intro">
+            <h2 class="cl-title">{{ current?.label || currentKey }}</h2>
+            <p v-if="current?.desc" class="cl-lead">{{ current.desc }}</p>
+          </header>
 
-          <p v-if="!articles.length" class="pg-lead">组织模块还没有内容，等待投稿。</p>
+          <article v-for="art in articles" :key="art.slug" :id="art.slug" class="cl-article">
+            <p class="cl-meta">更新于 {{ formatDate(art.updatedAt) }} · {{ art.summary }}</p>
+            <div class="cl-doc" v-html="art.html" />
+          </article>
 
-          <div style="margin-top: 2.5rem">
-            <RouterLink class="pg-link" to="/wiki">查看全部词条 →</RouterLink>
+          <p v-if="!articles.length" class="cl-lead">这个板块还没有内容，等待投稿。</p>
+
+          <div class="cl-foot">
+            <RouterLink class="cl-site-home" to="/wiki">查看全部词条 →</RouterLink>
           </div>
         </div>
       </div>
     </div>
-  </main>
+  </div>
 </template>
 
 <style scoped>
-/* ===== 两栏布局 ===== */
-.org-shell {
+.club-app {
+  --hp-green: #43b581;
+  color: var(--color-text);
+}
+
+.cl-wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1.2rem 1.25rem 4rem;
+  font-family: 'Noto Serif SC', 'Songti SC', Georgia, serif;
+}
+
+/* ===== 顶部条 ===== */
+.cl-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+.cl-site-home {
+  font: inherit;
+  font-size: 0.84rem;
+  cursor: pointer;
+  color: var(--hp-green);
+  background: var(--color-background-soft);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  text-decoration: none;
+}
+.cl-site-home:hover {
+  border-color: var(--hp-green);
+}
+.cl-brand {
+  font-size: 0.84rem;
+  color: var(--color-text);
+  opacity: 0.7;
+}
+
+/* ===== 标题区 ===== */
+.cl-intro {
+  margin: 0 0 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+.cl-title {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--color-heading);
+  margin: 0 0 0.3rem;
+  letter-spacing: 0.02em;
+}
+.cl-lead {
+  margin: 0;
+  color: var(--color-text);
+  opacity: 0.8;
+}
+
+/* ===== 区块 ===== */
+.cl-block {
+  margin: 0 0 2.4rem;
+}
+.cl-h3 {
+  font-size: 1.05rem;
+  font-weight: 650;
+  color: var(--color-heading);
+  margin: 0 0 0.9rem;
+  padding-left: 0.65rem;
+  border-left: 3px solid var(--hp-green);
+}
+
+/* ===== 快速进入卡片 ===== */
+.cl-cards {
   display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
-  gap: 48px;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.cl-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  position: relative;
+  padding: 1.1rem 1.1rem 1.4rem;
+  border-right: 1px solid var(--color-border);
+  background: var(--color-background-soft);
+  color: var(--color-heading);
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+}
+.cl-card:last-child {
+  border-right: 0;
+}
+.cl-card:hover {
+  background: var(--color-background-mute);
+  transform: translateY(-2px);
+}
+.cl-icon {
+  font-size: 1.4rem;
+  line-height: 1;
+  filter: grayscale(1);
+  opacity: 0.7;
+}
+.cl-card strong {
+  font-size: 1rem;
+}
+.cl-card small {
+  color: var(--color-text);
+  opacity: 0.8;
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+.cl-arrow {
+  position: absolute;
+  right: 1rem;
+  bottom: 0.9rem;
+  font-size: 0.75rem;
+  color: var(--hp-green);
+}
+
+/* ===== 全部目录 ===== */
+.cl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1.4rem;
+}
+.cl-group {
+  border-top: 2px solid var(--color-heading);
+  padding: 0.6rem 0 0;
+}
+.cl-group h4 {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+}
+.cl-group h4 a {
+  color: var(--color-heading);
+  text-decoration: none;
+}
+.cl-group h4 a:hover {
+  color: var(--hp-green);
+}
+.cl-group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.3rem;
+}
+.cl-group li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-size: 0.84rem;
+  color: var(--color-text);
+}
+.cl-item-date {
+  font-size: 0.72rem;
+  opacity: 0.45;
+}
+.cl-item-empty {
+  opacity: 0.4;
+  font-style: italic;
+}
+
+/* 全部目录里的小节链接：带左竖线，hover 变绿 */
+.cl-group-link {
+  display: block;
+  padding: 0.22rem 0 0.22rem 0.7rem;
+  border-left: 1px solid var(--color-border);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--color-text);
+  text-decoration: none;
+  opacity: 0.72;
+  transition: color 0.2s, border-color 0.2s, opacity 0.2s;
+}
+.cl-group-link:hover {
+  color: var(--hp-green);
+  border-left-color: var(--hp-green);
+  opacity: 1;
+}
+
+/* ===== 首页两栏：左内容 + 右游戏 ===== */
+.cl-home-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 2.4rem;
   align-items: start;
-  margin-top: 40px;
 }
 
-/* ===== 左侧固定目录 ===== */
-.org-side {
+.cl-home-main {
+  min-width: 0;
+}
+
+.cl-home-side {
   position: sticky;
-  top: 24px;
+  top: 1.2rem;
   align-self: start;
-  max-height: calc(100vh - 48px);
-  overflow-y: auto;
-  padding-right: 16px;
-  border-right: 1px solid rgba(242, 239, 228, 0.14);
-}
-:global(html[data-theme='light']) .org-side {
-  border-color: rgba(19, 34, 27, 0.14);
 }
 
-.org-toc-title {
-  margin: 0 0 14px;
-  font-size: 10px;
+.cl-side-tip {
+  margin: 0.8rem 0 0;
+  font-size: 0.72rem;
+  line-height: 1.7;
+  opacity: 0.45;
+  text-align: center;
+}
+.cl-side-tip a {
+  color: var(--hp-green);
+  text-decoration: none;
+}
+
+/* ===== 板块页两栏 ===== */
+.cl-shell {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 2.6rem;
+  align-items: start;
+}
+
+/* 左侧固定导航 */
+.cl-side {
+  position: sticky;
+  top: 1.2rem;
+  align-self: start;
+  max-height: calc(100vh - 2.4rem);
+  overflow-y: auto;
+  padding-right: 1rem;
+  border-right: 1px solid var(--color-border);
+}
+
+.cl-side-title {
+  margin: 0 0 0.6rem;
+  font-size: 0.7rem;
   letter-spacing: 3px;
   opacity: 0.45;
 }
 
-.org-toc-list,
-.org-toc-sub {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.cl-side-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 1.6rem;
 }
 
-.org-toc-list > li {
-  margin-bottom: 18px;
-}
-
-.org-toc-h1 {
-  display: block;
-  margin-bottom: 6px;
-  font-size: 14px;
-  font-weight: 600;
-  color: inherit;
+.cl-side-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.45rem 0.6rem;
+  border-left: 2px solid transparent;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  color: var(--color-text);
   text-decoration: none;
-  opacity: 0.95;
+  opacity: 0.78;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, opacity 0.2s;
 }
-
-.org-toc-sub {
-  margin-left: 2px;
-  padding-left: 12px;
-  border-left: 1px solid rgba(242, 239, 228, 0.14);
+.cl-side-item em {
+  font-style: normal;
+  font-size: 0.7rem;
+  opacity: 0.5;
 }
-:global(html[data-theme='light']) .org-toc-sub {
-  border-color: rgba(19, 34, 27, 0.14);
+.cl-side-item:hover {
+  color: var(--hp-green);
+  opacity: 1;
 }
-
-.org-toc-sub a {
-  display: block;
-  padding: 4px 0;
-  font-size: 12.5px;
-  line-height: 1.5;
-  color: inherit;
-  text-decoration: none;
-  opacity: 0.62;
-  transition: opacity 0.2s, color 0.2s;
-}
-.org-toc-sub a:hover,
-.org-toc-h1:hover {
-  color: var(--hp-green-soft);
+.cl-side-item.active {
+  background: var(--color-background-mute);
+  border-left-color: var(--hp-green);
+  color: var(--hp-green);
   opacity: 1;
 }
 
-/* ===== 右侧正文 ===== */
-.org-main {
+/* 本页目录 */
+.cl-toc {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.15rem;
+}
+.cl-toc a {
+  display: block;
+  padding: 0.3rem 0.6rem;
+  border-left: 1px solid var(--color-border);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--color-text);
+  text-decoration: none;
+  opacity: 0.68;
+  transition: opacity 0.2s, color 0.2s, border-color 0.2s;
+}
+.cl-toc a:hover {
+  color: var(--hp-green);
+  border-left-color: var(--hp-green);
+  opacity: 1;
+}
+
+.cl-main {
   min-width: 0;
 }
 
-.org-title {
-  margin: 0 0 8px;
-  font-family: var(--hp-serif);
-  font-size: clamp(24px, 3vw, 32px);
-  font-weight: 700;
-  letter-spacing: 1px;
-  line-height: 1.3;
-}
-
-.org-article {
+/* ===== 正文 ===== */
+.cl-article {
   scroll-margin-top: 24px;
 }
-.org-article + .org-article {
-  margin-top: 56px;
-  padding-top: 40px;
-  border-top: 1px solid rgba(242, 239, 228, 0.14);
+.cl-article + .cl-article {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-border);
 }
-:global(html[data-theme='light']) .org-article + .org-article {
-  border-color: rgba(19, 34, 27, 0.14);
+.cl-meta {
+  margin: 0 0 1rem;
+  font-size: 0.76rem;
+  opacity: 0.45;
+  letter-spacing: 0.5px;
 }
 
-/* 正文 h2 跳转留距离 */
-:deep(.pg-doc h2) {
+.cl-doc {
+  font-size: 0.95rem;
+  line-height: 1.95;
+}
+.cl-doc :deep(h2) {
+  margin: 2rem 0 0.7rem;
+  font-size: 1.3rem;
+  font-weight: 650;
+  color: var(--color-heading);
   scroll-margin-top: 24px;
 }
+.cl-doc :deep(h3) {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--color-heading);
+}
+.cl-doc :deep(p) {
+  margin: 0.7rem 0;
+  opacity: 0.86;
+}
+.cl-doc :deep(ul),
+.cl-doc :deep(ol) {
+  margin: 0.7rem 0;
+  padding-left: 1.3rem;
+  opacity: 0.86;
+}
+.cl-doc :deep(li) {
+  margin: 0.3rem 0;
+}
+.cl-doc :deep(a) {
+  color: var(--hp-green);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(67, 181, 129, 0.4);
+}
+.cl-doc :deep(a:hover) {
+  border-bottom-color: var(--hp-green);
+}
+.cl-doc :deep(strong) {
+  font-weight: 650;
+  color: var(--color-heading);
+}
+.cl-doc :deep(blockquote) {
+  margin: 1rem 0;
+  padding: 0.5rem 1rem;
+  border-left: 3px solid var(--hp-green);
+  background: var(--color-background-mute);
+  border-radius: 4px;
+  opacity: 0.9;
+}
+.cl-doc :deep(blockquote p) {
+  margin: 0.3rem 0;
+}
+.cl-doc :deep(table) {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.88rem;
+}
+.cl-doc :deep(th),
+.cl-doc :deep(td) {
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--color-border);
+  text-align: left;
+}
+.cl-doc :deep(th) {
+  background: var(--color-background-mute);
+  font-weight: 600;
+  color: var(--color-heading);
+}
+.cl-doc :deep(code) {
+  padding: 0.12rem 0.35rem;
+  font-size: 0.86em;
+  background: var(--color-background-mute);
+  border-radius: 4px;
+}
+.cl-doc :deep(img) {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+.cl-doc :deep(hr) {
+  margin: 2rem 0;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+}
 
-/* ===== 窄屏：变回上下堆叠 ===== */
-@media (max-width: 860px) {
-  .org-shell {
+.cl-foot {
+  margin-top: 2.5rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--hp-green);
+  outline-offset: 2px;
+}
+
+/* ===== 窄屏 ===== */
+@media (max-width: 1080px) {
+  /* 首页：游戏收到下方 */
+  .cl-home-shell {
     grid-template-columns: 1fr;
-    gap: 16px;
-    margin-top: 28px;
+    gap: 1.6rem;
   }
-  .org-side {
+  .cl-home-side {
+    position: static;
+    max-width: 360px;
+  }
+}
+
+@media (max-width: 860px) {
+  .cl-cards {
+    grid-template-columns: 1fr;
+  }
+  .cl-card {
+    border-right: 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .cl-card:last-child {
+    border-bottom: 0;
+  }
+  .cl-title {
+    font-size: 1.5rem;
+  }
+  /* 窄屏：左侧导航收到顶部，改为横向滚动 */
+  .cl-shell {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .cl-side {
     position: static;
     max-height: none;
-    padding: 16px;
+    padding: 0 0 0.8rem;
     border-right: 0;
-    border: 1px solid rgba(242, 239, 228, 0.14);
-    border-radius: 8px;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .cl-side-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-bottom: 0.8rem;
+  }
+  .cl-toc {
+    display: none;
   }
 }
 </style>

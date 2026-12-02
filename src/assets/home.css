@@ -1601,3 +1601,26 @@ html[data-theme='light'] .hp-push-dots button { border-color: rgba(19, 34, 27, 0
   transform: translateX(-100%);
   opacity: 1;
 }
+
+/* 互动面板跟随主页深浅色 */
+.hp-panel {
+  background: radial-gradient(900px 520px at 70% 0%, #232323 0%, transparent 60%), var(--hp-bg);
+}
+html[data-theme='light'] .hp-panel {
+  background: radial-gradient(900px 520px at 70% 0%, #e7f1ea 0%, transparent 60%), #f6f3ea;
+  color: #13221b;
+  border-color: rgba(18, 34, 26, 0.16);
+}
+html[data-theme='light'] .hp-panel-title { color: rgba(18, 34, 26, 0.55); }
+html[data-theme='light'] .hp-panel-close { color: rgba(18, 34, 26, 0.45); }
+html[data-theme='light'] .hp-panel-close:hover { color: #13221b; }
+html[data-theme='light'] .hp-panel-btn {
+  border-color: rgba(18, 34, 26, 0.2);
+  color: #13221b;
+}
+html[data-theme='light'] .hp-panel-btn:hover {
+  background: rgba(18, 34, 26, 0.06);
+  border-color: #2f8060;
+  color: #1d5b45;
+}
+html[data-theme='light'] .hp-panel-foot { color: rgba(18, 34, 26, 0.35); }
