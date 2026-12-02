@@ -45,11 +45,20 @@ watch(() => props.itemId, async id => {
   }
 }, { immediate: true })
 
+/**
+ * gen-content.mjs 扫描 src/content 下的 md 生成 content.json：
+ * frontmatter.slug → e.slug，路径第一段 → e.module（这里为 college）。
+ * 按 slug 映射，优先取 college 模块，避免其它模块同 slug 冲突。
+ */
 const docBySlug = computed(() => {
   const map = {}
-  for (const e of (content.entries || [])) map[e.slug] = e
+  for (const e of (content.entries || [])) {
+    if (!map[e.slug] || e.module === 'college') map[e.slug] = e
+  }
   return map
 })
+
+function docFor(id) { return docBySlug.value[id] || null }
 const currentItem = computed(() => findItem(activeId.value))
 const pn = computed(() => neighbors(activeId.value))
 </script>
@@ -65,7 +74,7 @@ const pn = computed(() => neighbors(activeId.value))
 
     <WikiLayout :items="toc" label="本页目录" mode="switch" :single="true">
       <section v-for="s in page.items" :key="s.id" :id="s.id" class="cs-doc">
-        <div v-if="docBySlug[s.id]" class="cs-md" v-html="docBySlug[s.id].html" />
+        <div v-if="docFor(s.id)" class="cs-md" v-html="docFor(s.id).html" />
         <template v-else>
           <div class="cs-stub" :data-kind="s.kind || undefined">
             <p v-if="s.hint" class="cs-hint">{{ s.hint }}</p>
