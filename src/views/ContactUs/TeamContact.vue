@@ -22,7 +22,7 @@ import TeamTabs from '../../components/TeamTabs.vue'
 
       <section class="pg-section">
         <h2>入口</h2>
-        <div class="pg-grid two">
+        <div class="pg-grid three">
           <article class="pg-card">
             <span class="pg-tag">01 / 邮件</span>
             <h3>1291581212@qq.com</h3>
@@ -33,6 +33,15 @@ import TeamTabs from '../../components/TeamTabs.vue'
             <h3>QQ 群</h3>
             <p>群号：1131296704</p>
             <p>凭邮箱作密码进群，适合提问、短内容补充和临时讨论。</p>
+          </article>
+          <article class="pg-card">
+            <span class="pg-tag">03 / 提问处</span>
+            <h3>扫码提问</h3>
+            <p>零散问题、临时疑问可以发到这里，不用加好友，也不用写长邮件。</p>
+            <a class="pg-qa-link" href="/files/scutwiki-qa.png" target="_blank" rel="noopener">
+              <img class="pg-qa" src="/files/scutwiki-qa.png" alt="SCUTWiki 提问处二维码" />
+              <span>点击放大 ↗</span>
+            </a>
           </article>
         </div>
       </section>

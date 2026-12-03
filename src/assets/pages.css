@@ -273,3 +273,27 @@ a.pg-row:hover .pg-row-meta { opacity: 0.8; }
   border: 1px solid rgba(242, 239, 228, 0.12);
 }
 html[data-theme='light'] .pg-doc img { border-color: rgba(19, 34, 27, 0.12); }
+
+/* 联系页的提问处二维码 */
+.pg-qa-link {
+  display: block;
+  margin-top: 12px;
+  text-decoration: none;
+  color: inherit;
+}
+.pg-qa {
+  display: block;
+  width: 100%;
+  max-width: 200px;
+  border-radius: 8px;
+  border: 1px solid rgba(19, 34, 27, 0.14);
+  background: #fff;
+}
+.pg-qa-link span {
+  display: block;
+  margin-top: 6px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  opacity: 0.5;
+}
+.pg-qa-link:hover span { opacity: 0.9; }
