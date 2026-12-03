@@ -213,4 +213,34 @@ function onToggle() {
   68% { height: 60px; }
   85%, 100% { height: 58px; }
 }
+
+/* ============ 手机窄屏：导航两行平铺 ============ */
+@media (max-width: 640px) {
+  .nav {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    padding: 12px 16px;
+  }
+
+  .nav-logo { height: auto; }
+
+  .logo-mark { width: 32px; height: 32px; }
+
+  .logo-text { font-size: 20px; }
+
+  .nav-menu {
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+  }
+
+  .nav-item {
+    height: 38px;
+    padding: 0 12px;
+    font-size: 16px;
+  }
+}
 </style>
