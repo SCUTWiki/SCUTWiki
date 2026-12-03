@@ -939,6 +939,24 @@ img { display: block; max-width: 100%; }
   .hero-text h1 { font-size: 28px; }
 }
 
+/* 手机窄屏：查看更多对齐标题行；书/门竖排单列；隐藏装饰图标 */
+@media (max-width: 640px) {
+  .community-more {
+    top: 38px;
+    transform: none;
+  }
+
+  .community-art { display: none; }
+
+  .contribute {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    justify-items: center;
+  }
+
+  .contribute > a { min-height: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .door-panel, .book, .community, .card-cover { transition: none !important; }
 }
