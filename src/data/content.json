@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-06T08:24:09.374Z",
+  "generatedAt": "2026-12-06T08:28:19.619Z",
   "counts": {
-    "doc": 31,
-    "file": 6,
-    "link": 67
+    "doc": 32,
+    "file": 8,
+    "link": 68
   },
   "fileTypes": {
     "jpg": 4,
-    "png": 1,
+    "png": 3,
     "pdf": 1
   },
   "entries": [
@@ -29,6 +29,26 @@
       "path": "src/content/待放/lkygbpc-2027.md",
       "href": "/wiki/lkygbpc-2027",
       "html": "<h2>赛事简介</h2>\n<p>第 13 届李光耀全球创新创业大赛（LKYGBPC 2027）现已开放报名。大赛由新加坡管理大学创新与创业研究院（SMU IIE）主办，每两年举办一届，是亚洲最具全球代表性的深科技创业赛事之一。</p>\n<ul>\n<li>上一届收到 1500 多份创业计划，覆盖 91 个国家</li>\n<li>赛事奖项总价值超过 250 万美元</li>\n<li>往届入围企业累计融资已超 10 亿美元</li>\n</ul>\n<p><img src=\"/files/lkygbpc2027-poster.jpg\" alt=\"第 13 届李光耀全球创新创业大赛海报\"></p>\n<h2>分组与重点方向</h2>\n<p>本届分两组：</p>\n<ul>\n<li><strong>Beta 组</strong>：0 → 1，尚未产生收入</li>\n<li><strong>Infinity 组</strong>：1 → ∞，已产生收入，融资不超过 A 轮</li>\n</ul>\n<p>重点关注方向：碳科技、能源解决方案、绿色建筑与建造、可持续材料与循环经济、长寿与健康科技、城市出行与城市安全。</p>\n<h2>参赛资格</h2>\n<p>参赛门槛不高：团队中至少有一位创始人满足以下任一条件即可。</p>\n<ul>\n<li>在校学生</li>\n<li>2022 年 3 月 31 日之后毕业的校友</li>\n</ul>\n<h2>赛程安排</h2>\n<ol>\n<li>2026 年 10 月 — 2027 年 3 月：开放申请，早鸟建议在 2027 年 1 月 31 日前提交</li>\n<li>2027 年 4 月 — 6 月：全球评审</li>\n<li>2027 年 7 月：公布总决赛入围名单</li>\n<li>2027 年 8 月 — 9 月：线上导师辅导</li>\n<li>2027 年 10 月：新加坡总决赛</li>\n</ol>\n<p>除总决赛外，所有环节均在线上完成。</p>\n<h2>报名方式</h2>\n<ul>\n<li>报名链接：<a href=\"https://bit.ly/LKYGBPC2027\">https://bit.ly/LKYGBPC2027</a></li>\n<li>或扫描海报中的二维码</li>\n<li>入围总决赛的团队，主办方将赞助往返新加坡的机票与住宿，现场还有奖金角逐</li>\n</ul>\n<p>介绍人请填写「吴锦豪」。</p>\n"
+    },
+    {
+      "type": "doc",
+      "slug": "agi-bytedance-2026",
+      "title": "投身 AGI 浪潮，字节跳动的探索与思考",
+      "section": "其他模块",
+      "module": "待放",
+      "submodule": null,
+      "summary": "字节跳动朱文佳在 2026 字节跳动奖学金颁奖典礼上的分享：AGI 浪潮下的技术选择、组织环境与信念。",
+      "updatedAt": "2026-12-04T00:00:00.000Z",
+      "links": [
+        "https://mp.weixin.qq.com/s/2kidZVKsAdyiqjGA4dwnzA"
+      ],
+      "files": [
+        "public/files/agi-bytedance-1.png",
+        "public/files/agi-bytedance-2.png"
+      ],
+      "path": "src/content/待放/agi-bytedance-2026.md",
+      "href": "/wiki/agi-bytedance-2026",
+      "html": "<p><img src=\"/files/agi-bytedance-1.png\" alt=\"Advancing the frontier of intelligence\"></p>\n<p>12 月 3 日，2026 字节跳动奖学金颁奖典礼在北京举行，字节跳动大模型后训练相关负责人朱文佳在现场做了分享。他向获奖的同学们表示祝贺，同时分享了 AGI 浪潮下字节跳动在 AI 研究方面的探索和思考。以下是他的分享全文。</p>\n<p><em>字节跳动 Seed · 2026 年 12 月 4 日</em></p>\n<p>大家好，祝贺各位同学获得今年的字节跳动奖学金！2021 年，我们发起这个项目，希望可以让青年研究者多一份从容，保持年轻人的好奇，到更远的地方，探索智能的边界。</p>\n<p>很幸运，今天我们面对的是最好的时代。AGI 的序幕才刚刚展开，无论是模型的智能上限、产业的扩散效益，还是 AI 推动人类文明进步的潜力，都远未充分打开。ChatGPT 横空出世后，我们意识到，AI 正进入前所未有的新阶段，这一次的浪潮，会比 PC、Web 两次技术革命更具颠覆性，可能会与 16 至 17 世纪以数学物理方法为核心的科学革命相当甚至更高。</p>\n<p>我们看到，近期模型已经解决了许多数学难题，从数学竞赛达到 IMO 金牌水平，到解决 NS 方程和黎曼猜想这样的千禧年难题，只用了一年多一点的时间，远远超出了大家对 AI 进步速度的预期。接下来，AI 还可能会做出重大的科学发现和技术突破，在数字世界之外，对我们生活的真实世界产生更大的影响。</p>\n<p>今年 AGI 的浪潮来到了更深处，大家也都很关心产业界在做哪些前沿的 AI 研究工作。今天，我就和大家分享下字节在 AI 方面的思考和探索。</p>\n<h2>01 投身 AGI 浪潮</h2>\n<p>字节是一家技术驱动的公司。创业之初，我们捕捉到了移动互联网的发展机遇，希望通过技术创新解决移动端信息分发效率低的痛点，后续创始团队通过自学写出了第一版个性化推荐引擎，也让字节成为全球最早把推荐算法应用于主要产品的公司之一。</p>\n<p>后来，我们通过持续的技术创新，不断扩大创造力的边界，也让更多人享受到了科技带来的价值。所以当我们看到大模型技术出现时，我们对它能带来的巨大的、积极的影响是非常憧憬和期待的。</p>\n<p>技术驱动在今天更加重要，我们相信如果 AGI 能够实现，它可以帮助我们治愈疾病、发现新材料、揭示新的物理规律、探索宇宙更多的奥秘……创造的价值将是难以估量的。因此我们坚定地选择投身 AGI 浪潮，追求智能上限。</p>\n<h2>02 艰难的征途</h2>\n<p>愿景很美好，但也要承认，在这一次的 AI 浪潮中，我们目前没跑在最前面。客观来讲，我们和 Frontier Labs 还有比较大的差距，比如他们在技术上有先发优势，积累了充足的研究认知和工程实践经验，资源投入上也相当充分。</p>\n<p>2024 年下半年，Frontier Labs 就已经有了押注 Test-Time Compute 的认知，找到了新的 Scaling Law。之后 AI 在 Coding 上的进步速度也比我们想象的更快，进一步加速了通用 Agent 的发展。</p>\n<p>在数据飞轮方面，他们还有更多高价值的数据回流、更好的合成数据 Know-how 和更大的投入。根据行业推测，目前 Frontier Labs 的预训练数据量可能接近 200T，这个体量也是成倍超过国内公司的。这里面可能至少一半都是合成数据，也需要有大量资源才能做出。因为如果想合成 100T 的数据，实际可能需要 1000T 的总生成量，而且其中的推理、逻辑类数据密度和质量都要很好。</p>\n<p>在 AI 进展日新月异的节奏下，如果还希望有机会摸到上限，无论技术还是组织层面，我们都必须要求自己不断逼近一家公司的极限。</p>\n<h3>提升计算效率</h3>\n<p>我们相信 Bitter Lesson，相信用计算换智能是大模型发展的底层逻辑。在资源不够充沛的情况下，只有在计算效率上做到显著更高，才可能有摸到上限的机会。在这方面，我们做了一些原创性技术探索，很多工作也推动了行业在相关方向的进一步发展：</p>\n<ul>\n<li><strong>MegaScale</strong>：我们在 2023 年就搭建了大规模的稳定训练系统 MegaScale，在训练任务上，MFU 超过 55%，达到当时主流开源框架的 1.3 倍以上。在 2025 年和 2026 年，我们又做了 MegaScale-MoE 和 MegaScale-Omni 两个大规模生产级分布式训练系统，显著提高了 MoE 模型和多模态模型的训练效率。今年，我们也在持续探索更大规模的模型训练，优化低精度训练技术，积累相关工程经验，进一步提升训练的稳定性。</li>\n<li><strong>VeRL</strong>：2024 年，我们开源了 VeRL 框架，可以增加 RL 的吞吐量、更有效地使用 GPU 资源，显著提升大模型后训练的效率。当时很少有人关注到这个框架的价值，后来它成了大模型 RL 训练的主流开源基础设施之一，后续功能也扩展到了 Agent RL、多模态、VLA 等方向。</li>\n<li><strong>Hyper-Connections</strong>：我们意识到垂直方向上信息传递有瓶颈，应该把带宽加大。在 2024 年底，我们提出 Hyper-Connections，将单一残差流扩展为多流并行架构，显著提升了大模型性能，在 MoE 模型上实现了 1.8 倍的收敛加速。后来 DeepSeek 在这一工作上继续探索，提出 mHC，并应用在 DeepSeek V4 架构中。</li>\n<li><strong>Ouro &amp; Recycler</strong>：我们在 2024 年就有 Loop Transformer 相关的探索，意识到如果一个参数能用几遍的话，可以省很多内存，同时也希望尝试让模型通过做更多 Latent Reasoning 来提升智能。经过更多探索迭代后，我们在 2025 年先开源了 4 个使用 Loop Transformer 架构的小模型 Ouro，验证了实际效果；年底又研发了创新模型架构 Recycler，可以通过回收 Token 的 Hidden State，减少用自然语言 Token 推理导致的信息损失，让模型的智能更有效率。</li>\n</ul>\n<h3>探索智能上限</h3>\n<p>如果只看短期，想在几个月内快速发布能力比较强的模型，蒸馏是最容易的选择，但我们内部讨论后还是决定不这样做，因为蒸馏会带来几个长期问题：</p>\n<ul>\n<li>蒸馏本身难以持续，未来模型 Thinking 过程的可读性会下降，模型更多的思考可能都在潜空间里完成，能拿到的 Thinking 数据也可能比较古怪，蒸馏价值也会越来越低；</li>\n<li>更重要的是，蒸馏会掩盖模型研发中的反馈信号。比如在 Post-train 中加入几个 T 的高质量蒸馏数据，模型能力很快就会大幅提升，但 Pre-train 相关工作质量的高低就难以分辨和归因。如果团队无法获得连贯、完整的方法论和经验，就失去了技术探索的机会，也很难有基础做出创新成果。</li>\n</ul>\n<h3>相信 Scaling</h3>\n<p>AI 的发展，其实就是模型规模、算力和数据不断 Scaling 的过程，我们相信这个趋势仍将持续，充分的 Scaling 是打开智能上限的必要条件。</p>\n<p>推高 Scaling 的规模，需要大量算力和数据资源，只有把资源集中，才有可能看到最大规模的 Scaling 带来的智能涌现，所以我们也没有分散资源去投资任何一家通用大模型公司。</p>\n<p>我们觉得还是要把有限的资源集中起来，让 Seed 下一代的模型，预训练阶段 base model 的参数规模能做到更大，让模型有更强的学习能力，捕获训练数据中那些稀疏的高价值信号，有更强的涌现能力。要真正做出大突破，不推出自己的大模型是绝无可能的。小模型在日常任务上效果也许很好，但在真正长尾的任务上，小模型上限不高。所以 Scaling 这条路是不能绕过去的，即使慢一点，付出成本高一点，也必须去把它做对。</p>\n<p>我们看到 Frontier Labs 今年在预训练上的进展速度很快，其实我们内部的模型，今年预训练 Loss 下降的也比较快，也希望尽快追上他们。不过这也对算力和数据提出了更高要求。</p>\n<p>未来国产卡可能会为大规模训练提供关键支撑，我们很早也有相关探索，比如去年开源的 Seed-OSS 系列模型，其预训练就是在国产卡上完成的。这个过程帮助我们积累了大量经验，也将助力我们在下一代国产卡上进行更大规模的训练。</p>\n<p>大尺寸的模型训练，需要大幅增加高质量数据才有意义。为了支撑、匹配模型尺寸的 Scaling，我们在自建数据管线、合规采买数据方面也下了很大功夫。这些工作会帮助我们积累大量的数据构造、筛选上的经验，成为我们长期自研的基础。</p>\n<h3>推动 AI 走向真实世界</h3>\n<p>AI 的下一发展阶段，会走向真实世界，探索尚无标准答案的未知领域，从与真实世界的交互反馈中获得更多信息和智能。我们也正从加速科学发现、探索持续学习、Physical AI 等方向，积极探索下一代智能发展。</p>\n<ul>\n<li><strong>AI for Science</strong>：2020 年左右，我们就开始了对 AI 制药、分子模拟和计算生物学等方向的探索。从近一年的成果来看，生物方面，我们开源了 Protenix 和 PXDesign，Protenix 在 FoldBench-Corrected 上性能超过了 AlphaFold 3，PXDesign 在候选蛋白的生成效率上，较业界主流方法提升了约 10 倍，达到了当时领域内的领先水平。材料方面，我们研发了面向锂电池电解液的 AI 框架 BAMBOO，帮助比亚迪的兆瓦闪充电池实现充电 5 分钟，续航 400 公里。量子化学方面，我们开发并开源了基于 GPU 加速的大规模量子化学计算工具集 ByteQC，最高可实现单 A100 GPU 60 倍加速。此外，我们也在积极试水 AI for Science 的产业化。为了更灵活地配合生物科技领域的产业逻辑，我们分拆了 AI 制药团队，并以独立公司的形式运作。目前，该公司（Anew Labs）制药能力已从模型和算法进入具体靶点、具体分子和内部管线验证阶段，正在推进 4 条临床前阶段的自研药物管线。</li>\n<li><strong>STEM 科学家计划</strong>：今年 7 月，我们发起了 STEM 科学家计划，邀请了物理、化学、生物、材料等多个领域的前沿学者，围绕真实科研问题展开合作，目前也取得了一些进展。Seed 近期也会公布生物领域最新成果，通用模型可以驱动专业的科研工作流，完成多个目标蛋白质分子的设计，不仅是数字模拟，也成功通过了外部的 CRO 验证，其中部分工作也建立在我们之前开源的 Protenix 之上。</li>\n<li><strong>探索模型的学习潜力</strong>：今年 7 月，Seed 发布了 EdgeBench，这是业内首个用于衡量真实世界环境学习的超长程评测集，我们找到了 Agent 在环境学习维度上的新 Scaling Law，为理解未来 AI 如何在更复杂、更开放的环境中成长，提供了一个研究起点。</li>\n<li><strong>探索 Physical AI</strong>：AI 未来一定会进入物理世界，我们在机器人 VLM 上也做了相关探索。我们从机器人大脑的智能上限出发，选择了直接基于 Seed 通用基座模型进行训练的路线，让模型利用通用基座模型的多模态理解能力充分认知环境，输出机器人可执行的动作指令，同时通过算法创新保持 VLA 的低时延优势，从而实现高频动作输出。</li>\n</ul>\n<h3>创造环境，让 AGI 涌现</h3>\n<p>除了技术层面，在组织层面，我们也在不断思考和迭代，努力为 AGI 的涌现创造一个合适的组织环境。这样的组织大概率具备几个特点，包括长期探索能够被充分支持和保护、好的想法能够被激发、有价值的信号能被快速复现和规模化等等。我们相信，这样的组织环境将会更好地激发大家的创造力。</p>\n<p>去年，我们专门设立了前沿 AI 探索部门 Seed Edge，取消这个部门的 OKR 和绩效考核，就是希望长期探索可以被充分地保护。此外，我们内部也策划了很多有意思的活动，让信息尽可能流动，激发好的想法，建立通畅的反馈链路：</p>\n<ul>\n<li>比如 Seed 会定期举办全员 Catch-up 交流会，跟大家分享最近 AI 行业的新动态和有趣见闻、整体的业务进展情况以及近期业务的亮点和不足等等，干货很多，大家反响也很好。</li>\n<li>最近还有一个比较好玩的是，我们在 Seed 发起了一个「Sharp Eye」活动，让大家提出当前业务或流程上的各种问题，并附上自己的建议，我们对所有提建议的同学都有奖励，也会确保每一个建议都得到跟进和解决。也许个体的视角是局限的，那我们就尽量让每个人都被看见，然后拼成一个全局。</li>\n<li>我们也会长期组织 Seed Talk，邀请 Seed 里的技术同学分享自己的工作、论文或者在技术方面的认知、经验，这样不同技术团队、不同技术方向的同学有更多机会充分交流，大家可以相互学习各个领域的优秀实践。</li>\n</ul>\n<p>总之，我们的宗旨是，什么样的组织环境有利于让 AGI 涌现，我们就朝什么方向努力，去创造这样的组织。</p>\n<h2>03 信念和勇气</h2>\n<p>我们相信 AGI 是不同以往的创造，未来的发展空间可能会超出所有人的想象，基于此我们也做了很多努力和行动。</p>\n<p>但 AI 发展的另一面，是更快的变化和更大的不确定性，我们也没有十足把握能做到全球领先的水平。坚持自研的路线，如果掉队了或者做不到领先，公司也可能要陷入非常被动的境地，或者付出沉重的代价，这些都是很现实的。</p>\n<p>但无论如何，我们还是希望字节是一家有信念和勇气的公司。在这次人类历史上重要的技术浪潮里，敢于坚持自己的初心，保有信念和勇气。</p>\n<p>因为这一次，我们觉得不一样。</p>\n<blockquote>\n<p>「Because it is there.」</p>\n</blockquote>\n<p><img src=\"/files/agi-bytedance-2.png\" alt=\"Why climb Mount Everest? Because it&#39;s there.\"></p>\n"
     },
     {
       "type": "doc",
@@ -613,7 +633,27 @@
       "size": 85358,
       "from": "lkygbpc-2027",
       "url": "/files/lkygbpc2027-poster.jpg",
-      "updatedAt": "2026-12-06T08:23:41.633Z"
+      "updatedAt": "2026-12-06T16:25:00+08:00"
+    },
+    {
+      "type": "file",
+      "title": "agi-bytedance-2.png",
+      "path": "public/files/agi-bytedance-2.png",
+      "ext": "png",
+      "size": 904595,
+      "from": "agi-bytedance-2026",
+      "url": "/files/agi-bytedance-2.png",
+      "updatedAt": "2026-12-06T08:27:53.850Z"
+    },
+    {
+      "type": "file",
+      "title": "agi-bytedance-1.png",
+      "path": "public/files/agi-bytedance-1.png",
+      "ext": "png",
+      "size": 401727,
+      "from": "agi-bytedance-2026",
+      "url": "/files/agi-bytedance-1.png",
+      "updatedAt": "2026-12-06T08:27:53.463Z"
     },
     {
       "type": "file",
@@ -675,6 +715,15 @@
       "path": "content:lkygbpc-2027",
       "from": "lkygbpc-2027",
       "updatedAt": "2026-12-06T00:00:00.000Z"
+    },
+    {
+      "type": "link",
+      "title": "https://mp.weixin.qq.com/s/2kidZVKsAdyiqjGA4dwnzA",
+      "url": "https://mp.weixin.qq.com/s/2kidZVKsAdyiqjGA4dwnzA",
+      "host": "mp.weixin.qq.com",
+      "path": "content:agi-bytedance-2026",
+      "from": "agi-bytedance-2026",
+      "updatedAt": "2026-12-04T00:00:00.000Z"
     },
     {
       "type": "link",
@@ -1280,7 +1329,27 @@
       "size": 85358,
       "from": "lkygbpc-2027",
       "url": "/files/lkygbpc2027-poster.jpg",
-      "updatedAt": "2026-12-06T08:23:41.633Z"
+      "updatedAt": "2026-12-06T16:25:00+08:00"
+    },
+    {
+      "type": "file",
+      "title": "agi-bytedance-2.png",
+      "path": "public/files/agi-bytedance-2.png",
+      "ext": "png",
+      "size": 904595,
+      "from": "agi-bytedance-2026",
+      "url": "/files/agi-bytedance-2.png",
+      "updatedAt": "2026-12-06T08:27:53.850Z"
+    },
+    {
+      "type": "file",
+      "title": "agi-bytedance-1.png",
+      "path": "public/files/agi-bytedance-1.png",
+      "ext": "png",
+      "size": 401727,
+      "from": "agi-bytedance-2026",
+      "url": "/files/agi-bytedance-1.png",
+      "updatedAt": "2026-12-06T08:27:53.463Z"
     },
     {
       "type": "doc",
@@ -1309,6 +1378,35 @@
       "path": "content:lkygbpc-2027",
       "from": "lkygbpc-2027",
       "updatedAt": "2026-12-06T00:00:00.000Z"
+    },
+    {
+      "type": "doc",
+      "slug": "agi-bytedance-2026",
+      "title": "投身 AGI 浪潮，字节跳动的探索与思考",
+      "section": "其他模块",
+      "module": "待放",
+      "submodule": null,
+      "summary": "字节跳动朱文佳在 2026 字节跳动奖学金颁奖典礼上的分享：AGI 浪潮下的技术选择、组织环境与信念。",
+      "updatedAt": "2026-12-04T00:00:00.000Z",
+      "links": [
+        "https://mp.weixin.qq.com/s/2kidZVKsAdyiqjGA4dwnzA"
+      ],
+      "files": [
+        "public/files/agi-bytedance-1.png",
+        "public/files/agi-bytedance-2.png"
+      ],
+      "path": "src/content/待放/agi-bytedance-2026.md",
+      "href": "/wiki/agi-bytedance-2026",
+      "html": "<p><img src=\"/files/agi-bytedance-1.png\" alt=\"Advancing the frontier of intelligence\"></p>\n<p>12 月 3 日，2026 字节跳动奖学金颁奖典礼在北京举行，字节跳动大模型后训练相关负责人朱文佳在现场做了分享。他向获奖的同学们表示祝贺，同时分享了 AGI 浪潮下字节跳动在 AI 研究方面的探索和思考。以下是他的分享全文。</p>\n<p><em>字节跳动 Seed · 2026 年 12 月 4 日</em></p>\n<p>大家好，祝贺各位同学获得今年的字节跳动奖学金！2021 年，我们发起这个项目，希望可以让青年研究者多一份从容，保持年轻人的好奇，到更远的地方，探索智能的边界。</p>\n<p>很幸运，今天我们面对的是最好的时代。AGI 的序幕才刚刚展开，无论是模型的智能上限、产业的扩散效益，还是 AI 推动人类文明进步的潜力，都远未充分打开。ChatGPT 横空出世后，我们意识到，AI 正进入前所未有的新阶段，这一次的浪潮，会比 PC、Web 两次技术革命更具颠覆性，可能会与 16 至 17 世纪以数学物理方法为核心的科学革命相当甚至更高。</p>\n<p>我们看到，近期模型已经解决了许多数学难题，从数学竞赛达到 IMO 金牌水平，到解决 NS 方程和黎曼猜想这样的千禧年难题，只用了一年多一点的时间，远远超出了大家对 AI 进步速度的预期。接下来，AI 还可能会做出重大的科学发现和技术突破，在数字世界之外，对我们生活的真实世界产生更大的影响。</p>\n<p>今年 AGI 的浪潮来到了更深处，大家也都很关心产业界在做哪些前沿的 AI 研究工作。今天，我就和大家分享下字节在 AI 方面的思考和探索。</p>\n<h2>01 投身 AGI 浪潮</h2>\n<p>字节是一家技术驱动的公司。创业之初，我们捕捉到了移动互联网的发展机遇，希望通过技术创新解决移动端信息分发效率低的痛点，后续创始团队通过自学写出了第一版个性化推荐引擎，也让字节成为全球最早把推荐算法应用于主要产品的公司之一。</p>\n<p>后来，我们通过持续的技术创新，不断扩大创造力的边界，也让更多人享受到了科技带来的价值。所以当我们看到大模型技术出现时，我们对它能带来的巨大的、积极的影响是非常憧憬和期待的。</p>\n<p>技术驱动在今天更加重要，我们相信如果 AGI 能够实现，它可以帮助我们治愈疾病、发现新材料、揭示新的物理规律、探索宇宙更多的奥秘……创造的价值将是难以估量的。因此我们坚定地选择投身 AGI 浪潮，追求智能上限。</p>\n<h2>02 艰难的征途</h2>\n<p>愿景很美好，但也要承认，在这一次的 AI 浪潮中，我们目前没跑在最前面。客观来讲，我们和 Frontier Labs 还有比较大的差距，比如他们在技术上有先发优势，积累了充足的研究认知和工程实践经验，资源投入上也相当充分。</p>\n<p>2024 年下半年，Frontier Labs 就已经有了押注 Test-Time Compute 的认知，找到了新的 Scaling Law。之后 AI 在 Coding 上的进步速度也比我们想象的更快，进一步加速了通用 Agent 的发展。</p>\n<p>在数据飞轮方面，他们还有更多高价值的数据回流、更好的合成数据 Know-how 和更大的投入。根据行业推测，目前 Frontier Labs 的预训练数据量可能接近 200T，这个体量也是成倍超过国内公司的。这里面可能至少一半都是合成数据，也需要有大量资源才能做出。因为如果想合成 100T 的数据，实际可能需要 1000T 的总生成量，而且其中的推理、逻辑类数据密度和质量都要很好。</p>\n<p>在 AI 进展日新月异的节奏下，如果还希望有机会摸到上限，无论技术还是组织层面，我们都必须要求自己不断逼近一家公司的极限。</p>\n<h3>提升计算效率</h3>\n<p>我们相信 Bitter Lesson，相信用计算换智能是大模型发展的底层逻辑。在资源不够充沛的情况下，只有在计算效率上做到显著更高，才可能有摸到上限的机会。在这方面，我们做了一些原创性技术探索，很多工作也推动了行业在相关方向的进一步发展：</p>\n<ul>\n<li><strong>MegaScale</strong>：我们在 2023 年就搭建了大规模的稳定训练系统 MegaScale，在训练任务上，MFU 超过 55%，达到当时主流开源框架的 1.3 倍以上。在 2025 年和 2026 年，我们又做了 MegaScale-MoE 和 MegaScale-Omni 两个大规模生产级分布式训练系统，显著提高了 MoE 模型和多模态模型的训练效率。今年，我们也在持续探索更大规模的模型训练，优化低精度训练技术，积累相关工程经验，进一步提升训练的稳定性。</li>\n<li><strong>VeRL</strong>：2024 年，我们开源了 VeRL 框架，可以增加 RL 的吞吐量、更有效地使用 GPU 资源，显著提升大模型后训练的效率。当时很少有人关注到这个框架的价值，后来它成了大模型 RL 训练的主流开源基础设施之一，后续功能也扩展到了 Agent RL、多模态、VLA 等方向。</li>\n<li><strong>Hyper-Connections</strong>：我们意识到垂直方向上信息传递有瓶颈，应该把带宽加大。在 2024 年底，我们提出 Hyper-Connections，将单一残差流扩展为多流并行架构，显著提升了大模型性能，在 MoE 模型上实现了 1.8 倍的收敛加速。后来 DeepSeek 在这一工作上继续探索，提出 mHC，并应用在 DeepSeek V4 架构中。</li>\n<li><strong>Ouro &amp; Recycler</strong>：我们在 2024 年就有 Loop Transformer 相关的探索，意识到如果一个参数能用几遍的话，可以省很多内存，同时也希望尝试让模型通过做更多 Latent Reasoning 来提升智能。经过更多探索迭代后，我们在 2025 年先开源了 4 个使用 Loop Transformer 架构的小模型 Ouro，验证了实际效果；年底又研发了创新模型架构 Recycler，可以通过回收 Token 的 Hidden State，减少用自然语言 Token 推理导致的信息损失，让模型的智能更有效率。</li>\n</ul>\n<h3>探索智能上限</h3>\n<p>如果只看短期，想在几个月内快速发布能力比较强的模型，蒸馏是最容易的选择，但我们内部讨论后还是决定不这样做，因为蒸馏会带来几个长期问题：</p>\n<ul>\n<li>蒸馏本身难以持续，未来模型 Thinking 过程的可读性会下降，模型更多的思考可能都在潜空间里完成，能拿到的 Thinking 数据也可能比较古怪，蒸馏价值也会越来越低；</li>\n<li>更重要的是，蒸馏会掩盖模型研发中的反馈信号。比如在 Post-train 中加入几个 T 的高质量蒸馏数据，模型能力很快就会大幅提升，但 Pre-train 相关工作质量的高低就难以分辨和归因。如果团队无法获得连贯、完整的方法论和经验，就失去了技术探索的机会，也很难有基础做出创新成果。</li>\n</ul>\n<h3>相信 Scaling</h3>\n<p>AI 的发展，其实就是模型规模、算力和数据不断 Scaling 的过程，我们相信这个趋势仍将持续，充分的 Scaling 是打开智能上限的必要条件。</p>\n<p>推高 Scaling 的规模，需要大量算力和数据资源，只有把资源集中，才有可能看到最大规模的 Scaling 带来的智能涌现，所以我们也没有分散资源去投资任何一家通用大模型公司。</p>\n<p>我们觉得还是要把有限的资源集中起来，让 Seed 下一代的模型，预训练阶段 base model 的参数规模能做到更大，让模型有更强的学习能力，捕获训练数据中那些稀疏的高价值信号，有更强的涌现能力。要真正做出大突破，不推出自己的大模型是绝无可能的。小模型在日常任务上效果也许很好，但在真正长尾的任务上，小模型上限不高。所以 Scaling 这条路是不能绕过去的，即使慢一点，付出成本高一点，也必须去把它做对。</p>\n<p>我们看到 Frontier Labs 今年在预训练上的进展速度很快，其实我们内部的模型，今年预训练 Loss 下降的也比较快，也希望尽快追上他们。不过这也对算力和数据提出了更高要求。</p>\n<p>未来国产卡可能会为大规模训练提供关键支撑，我们很早也有相关探索，比如去年开源的 Seed-OSS 系列模型，其预训练就是在国产卡上完成的。这个过程帮助我们积累了大量经验，也将助力我们在下一代国产卡上进行更大规模的训练。</p>\n<p>大尺寸的模型训练，需要大幅增加高质量数据才有意义。为了支撑、匹配模型尺寸的 Scaling，我们在自建数据管线、合规采买数据方面也下了很大功夫。这些工作会帮助我们积累大量的数据构造、筛选上的经验，成为我们长期自研的基础。</p>\n<h3>推动 AI 走向真实世界</h3>\n<p>AI 的下一发展阶段，会走向真实世界，探索尚无标准答案的未知领域，从与真实世界的交互反馈中获得更多信息和智能。我们也正从加速科学发现、探索持续学习、Physical AI 等方向，积极探索下一代智能发展。</p>\n<ul>\n<li><strong>AI for Science</strong>：2020 年左右，我们就开始了对 AI 制药、分子模拟和计算生物学等方向的探索。从近一年的成果来看，生物方面，我们开源了 Protenix 和 PXDesign，Protenix 在 FoldBench-Corrected 上性能超过了 AlphaFold 3，PXDesign 在候选蛋白的生成效率上，较业界主流方法提升了约 10 倍，达到了当时领域内的领先水平。材料方面，我们研发了面向锂电池电解液的 AI 框架 BAMBOO，帮助比亚迪的兆瓦闪充电池实现充电 5 分钟，续航 400 公里。量子化学方面，我们开发并开源了基于 GPU 加速的大规模量子化学计算工具集 ByteQC，最高可实现单 A100 GPU 60 倍加速。此外，我们也在积极试水 AI for Science 的产业化。为了更灵活地配合生物科技领域的产业逻辑，我们分拆了 AI 制药团队，并以独立公司的形式运作。目前，该公司（Anew Labs）制药能力已从模型和算法进入具体靶点、具体分子和内部管线验证阶段，正在推进 4 条临床前阶段的自研药物管线。</li>\n<li><strong>STEM 科学家计划</strong>：今年 7 月，我们发起了 STEM 科学家计划，邀请了物理、化学、生物、材料等多个领域的前沿学者，围绕真实科研问题展开合作，目前也取得了一些进展。Seed 近期也会公布生物领域最新成果，通用模型可以驱动专业的科研工作流，完成多个目标蛋白质分子的设计，不仅是数字模拟，也成功通过了外部的 CRO 验证，其中部分工作也建立在我们之前开源的 Protenix 之上。</li>\n<li><strong>探索模型的学习潜力</strong>：今年 7 月，Seed 发布了 EdgeBench，这是业内首个用于衡量真实世界环境学习的超长程评测集，我们找到了 Agent 在环境学习维度上的新 Scaling Law，为理解未来 AI 如何在更复杂、更开放的环境中成长，提供了一个研究起点。</li>\n<li><strong>探索 Physical AI</strong>：AI 未来一定会进入物理世界，我们在机器人 VLM 上也做了相关探索。我们从机器人大脑的智能上限出发，选择了直接基于 Seed 通用基座模型进行训练的路线，让模型利用通用基座模型的多模态理解能力充分认知环境，输出机器人可执行的动作指令，同时通过算法创新保持 VLA 的低时延优势，从而实现高频动作输出。</li>\n</ul>\n<h3>创造环境，让 AGI 涌现</h3>\n<p>除了技术层面，在组织层面，我们也在不断思考和迭代，努力为 AGI 的涌现创造一个合适的组织环境。这样的组织大概率具备几个特点，包括长期探索能够被充分支持和保护、好的想法能够被激发、有价值的信号能被快速复现和规模化等等。我们相信，这样的组织环境将会更好地激发大家的创造力。</p>\n<p>去年，我们专门设立了前沿 AI 探索部门 Seed Edge，取消这个部门的 OKR 和绩效考核，就是希望长期探索可以被充分地保护。此外，我们内部也策划了很多有意思的活动，让信息尽可能流动，激发好的想法，建立通畅的反馈链路：</p>\n<ul>\n<li>比如 Seed 会定期举办全员 Catch-up 交流会，跟大家分享最近 AI 行业的新动态和有趣见闻、整体的业务进展情况以及近期业务的亮点和不足等等，干货很多，大家反响也很好。</li>\n<li>最近还有一个比较好玩的是，我们在 Seed 发起了一个「Sharp Eye」活动，让大家提出当前业务或流程上的各种问题，并附上自己的建议，我们对所有提建议的同学都有奖励，也会确保每一个建议都得到跟进和解决。也许个体的视角是局限的，那我们就尽量让每个人都被看见，然后拼成一个全局。</li>\n<li>我们也会长期组织 Seed Talk，邀请 Seed 里的技术同学分享自己的工作、论文或者在技术方面的认知、经验，这样不同技术团队、不同技术方向的同学有更多机会充分交流，大家可以相互学习各个领域的优秀实践。</li>\n</ul>\n<p>总之，我们的宗旨是，什么样的组织环境有利于让 AGI 涌现，我们就朝什么方向努力，去创造这样的组织。</p>\n<h2>03 信念和勇气</h2>\n<p>我们相信 AGI 是不同以往的创造，未来的发展空间可能会超出所有人的想象，基于此我们也做了很多努力和行动。</p>\n<p>但 AI 发展的另一面，是更快的变化和更大的不确定性，我们也没有十足把握能做到全球领先的水平。坚持自研的路线，如果掉队了或者做不到领先，公司也可能要陷入非常被动的境地，或者付出沉重的代价，这些都是很现实的。</p>\n<p>但无论如何，我们还是希望字节是一家有信念和勇气的公司。在这次人类历史上重要的技术浪潮里，敢于坚持自己的初心，保有信念和勇气。</p>\n<p>因为这一次，我们觉得不一样。</p>\n<blockquote>\n<p>「Because it is there.」</p>\n</blockquote>\n<p><img src=\"/files/agi-bytedance-2.png\" alt=\"Why climb Mount Everest? Because it&#39;s there.\"></p>\n"
+    },
+    {
+      "type": "link",
+      "title": "https://mp.weixin.qq.com/s/2kidZVKsAdyiqjGA4dwnzA",
+      "url": "https://mp.weixin.qq.com/s/2kidZVKsAdyiqjGA4dwnzA",
+      "host": "mp.weixin.qq.com",
+      "path": "content:agi-bytedance-2026",
+      "from": "agi-bytedance-2026",
+      "updatedAt": "2026-12-04T00:00:00.000Z"
     },
     {
       "type": "file",
@@ -1358,89 +1456,6 @@
       "path": "src/content/college/campus/campus-enroll.md",
       "href": "/wiki/campus-enroll",
       "html": "<h2>新生必办</h2>\n<ol>\n<li><strong>学生邮箱</strong>：edu 后缀邮箱可证明学生身份并享教育优惠。门户中若邮箱未注册，到 <a href=\"https://stuemail.scut.edu.cn\">https://stuemail.scut.edu.cn</a> 注册。</li>\n<li><strong>校园网</strong>：教学/办公/图书馆无线一般为 <code>scut</code>，宿舍为 <code>scut-student</code>；统一认证登录，未弹认证页可访问 <code>s.scut.edu.cn</code>。</li>\n<li><strong>一卡通</strong>：挂失、补办、圈存走网络与信息化办公室热线 <code>020-87110228</code>。</li>\n<li><strong>统一门户</strong>：办事大厅、教务、信息化服务入口 <a href=\"https://my.scut.edu.cn/up/\">https://my.scut.edu.cn/up/</a>。</li>\n</ol>\n<h2>办事窗口</h2>\n<p>三校区均有师生服务中心：五山（1 号楼 1–2 层中庭）、大学城（B1 栋二层南侧）、国际校区（C3b 二层北侧）。</p>\n<blockquote>\n<p>内容整理自<a href=\"https://scut.wiki/study/\">华工手册学习篇</a>与生活篇；具体办理时间以官方通知为准。</p>\n</blockquote>\n"
-    },
-    {
-      "type": "doc",
-      "slug": "campus-essentials",
-      "title": "必备App与公众号",
-      "section": "大学主模块",
-      "module": "college",
-      "submodule": "campus",
-      "summary": "校园常用系统入口与生活信息渠道（公众号）。",
-      "updatedAt": "2026-11-30T00:00:00.000Z",
-      "links": [
-        "https://scut.wiki/life/",
-        "https://my.scut.edu.cn/up/",
-        "http://jw2018.jw.scut.edu.cn/"
-      ],
-      "files": [],
-      "path": "src/content/college/campus/campus-essentials.md",
-      "href": "/wiki/campus-essentials",
-      "html": "<h2>必备入口（App / 小程序）</h2>\n<ul>\n<li><strong>统一门户</strong>：<a href=\"https://my.scut.edu.cn/up/\">my.scut.edu.cn/up</a> —— 教务、办事大厅。</li>\n<li><strong>教务系统</strong>：<a href=\"http://jw2018.jw.scut.edu.cn/\">jw2018.jw.scut.edu.cn</a> —— 成绩、课表、学分。</li>\n<li><strong>GZIC 智慧服务</strong>：国际校区报修、班车预约、场馆预约、门禁。</li>\n<li><strong>广州交通·行讯通</strong>：实时公交地铁查询。</li>\n</ul>\n<h2>常用公众号（生活信息渠道）</h2>\n<p>学生组织、校园媒体与书院公众号是获取一手生活信息的重要渠道，例如“华南哩咕”“鲤工包打听”等会产出大量生活攻略；学校与各书院官方公众号发布权威通知。</p>\n<blockquote>\n<p>查生活问题的建议顺序：① 学校/校区官网与官方服务中心 → ② 微信公众号自媒体 → ③ 同学经验。内容参考<a href=\"https://scut.wiki/life/\">华工手册生活篇</a>。</p>\n</blockquote>\n"
-    },
-    {
-      "type": "doc",
-      "slug": "campus-intro",
-      "title": "学校简介",
-      "section": "大学主模块",
-      "module": "college",
-      "submodule": "campus",
-      "summary": "华南理工大学的基本定位、校区分布与官方入口。",
-      "updatedAt": "2026-11-30T00:00:00.000Z",
-      "links": [
-        "https://www.scut.edu.cn/new/",
-        "https://www2.scut.edu.cn/gzic/",
-        "https://scut.wiki/",
-        "https://my.scut.edu.cn/up/",
-        "https://jw.scut.edu.cn/",
-        "https://www2.scut.edu.cn/graduate/"
-      ],
-      "files": [],
-      "path": "src/content/college/campus/campus-intro.md",
-      "href": "/wiki/campus-intro",
-      "html": "<h2>学校概况</h2>\n<p>华南理工大学（SCUT）是教育部直属的全国重点大学，以工为主、信息科学技术特色鲜明，位列“双一流”建设高校。学校位于广州，现有<strong>五山校区、大学城校区、广州国际校区</strong>三个校区，均位于广州。</p>\n<blockquote>\n<p>以下信息整理自<a href=\"https://scut.wiki/\">华工手册首页</a>；学校概况以学校官方介绍为准。</p>\n</blockquote>\n<h2>官方入口</h2>\n<ul>\n<li><a href=\"https://www.scut.edu.cn/new/\">华南理工大学官网</a></li>\n<li><a href=\"https://www2.scut.edu.cn/gzic/\">广州国际校区</a></li>\n<li><a href=\"https://my.scut.edu.cn/up/\">统一门户</a></li>\n<li><a href=\"https://jw.scut.edu.cn/\">教务处</a></li>\n<li><a href=\"https://www2.scut.edu.cn/graduate/\">研究生院</a></li>\n</ul>\n<p>阅读任何内容时，请留意发布时间、适用范围和信息来源；政策制度、报名入口、时刻表等优先参考官方一手来源。</p>\n"
-    },
-    {
-      "type": "doc",
-      "slug": "campus-tour",
-      "title": "各个校区",
-      "section": "大学主模块",
-      "module": "college",
-      "submodule": "campus",
-      "summary": "五山、大学城、广州国际三校区地址、定位与官方地图。",
-      "updatedAt": "2026-11-30T00:00:00.000Z",
-      "links": [
-        "https://map.scut.edu.cn/",
-        "https://www2.scut.edu.cn/gzic/30318/list.htm",
-        "https://www2.scut.edu.cn/gzic/2021/1025/c30320a448333/page.psp",
-        "https://scut.wiki/contacts/",
-        "https://scut.wiki/life/"
-      ],
-      "files": [],
-      "path": "src/content/college/campus/campus-tour.md",
-      "href": "/wiki/campus-tour",
-      "html": "<h2>三校区一览</h2>\n<table>\n<thead>\n<tr>\n<th>校区</th>\n<th>官方地址</th>\n<th>邮编</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>五山校区</td>\n<td>广州市天河区五山路 381 号</td>\n<td>510641</td>\n</tr>\n<tr>\n<td>大学城校区</td>\n<td>广州市番禺区广州大学城</td>\n<td>510006</td>\n</tr>\n<tr>\n<td>广州国际校区</td>\n<td>广州市番禺区兴业大道东 777 号</td>\n<td>511442</td>\n</tr>\n</tbody></table>\n<h2>校区特点</h2>\n<ul>\n<li><strong>五山校区</strong>：老校区，位于天河，地铁 3 号线五山站最常用，去天河方向方便。</li>\n<li><strong>大学城校区</strong>：位于番禺广州大学城，地铁 4 号线、7 号线、12号线大学城南站可达。</li>\n<li><strong>广州国际校区</strong>：位于番禺兴业大道东，新校区；地铁公交可换乘，官网提供详细出行说明。</li>\n</ul>\n<h2>地图与出行</h2>\n<ul>\n<li><a href=\"https://map.scut.edu.cn/\">华南理工大学官方电子地图</a></li>\n<li><a href=\"https://www2.scut.edu.cn/gzic/2021/1025/c30320a448333/page.psp\">广州国际校区交通出行说明</a></li>\n</ul>\n<p>内容整理自<a href=\"https://scut.wiki/contacts/\">华工手册通讯录</a>与<a href=\"https://scut.wiki/life/\">生活篇</a>。</p>\n"
-    },
-    {
-      "type": "doc",
-      "slug": "campus-transit",
-      "title": "校区通勤",
-      "section": "大学主模块",
-      "module": "college",
-      "submodule": "campus",
-      "summary": "三校区公共交通、跨校区班车与预约方式。",
-      "updatedAt": "2026-11-30T00:00:00.000Z",
-      "links": [
-        "https://scut.wiki/contacts/",
-        "https://www.gzyyjt.net/",
-        "https://www2.scut.edu.cn/gzic/2025/0826/c30283a599818/page.htm"
-      ],
-      "files": [
-        "public/files/校车发车信息.jpg"
-      ],
-      "path": "src/content/college/campus/campus-transit.md",
-      "href": "/wiki/campus-transit",
-      "html": "<h2>公共交通</h2>\n<ul>\n<li>五山校区：地铁 3 号线五山站。</li>\n<li>大学城校区：地铁 4 号线、7 号线、12号线大学城南站。</li>\n<li>广州国际校区：公交番 10、番 17、番 186 到华工国际校区公交总站；番 72、番 87 到北门方向。</li>\n</ul>\n<p>去广州南站：地铁 7 号线到板桥站转番 72；去白云机场：地铁 3 号线到汉溪长隆换 7 号线到板桥再转番 72。出发前用<a href=\"https://www.gzyyjt.net/\">广州交通·行讯通</a>核对实时路线。</p>\n<h2>跨校区班车</h2>\n<ul>\n<li>广州国际校区往返五山校区/大学城校区有学生班车，工作日国际校区发车约 07:00–14:00 多班、五山返程约 13:00–22:00 多班；周末班次较少。乘车前需在 <strong>GZIC 智慧服务</strong>小程序“交通车预约”订票。</li>\n<li>五山校区和大学城校区跨校区班车不需要预约，只需提前排队，让老师先上。发车时间地点见图片，注：五山校区上下车点已改为图书馆门口\n<img src=\"/files/%E6%A0%A1%E8%BD%A6%E5%8F%91%E8%BD%A6%E4%BF%A1%E6%81%AF.jpg\" alt=\"校车发车信息\"></li>\n</ul>\n<blockquote>\n<p>班车时刻与考试周调整以<a href=\"https://www2.scut.edu.cn/gzic/2025/0826/c30283a599818/page.htm\">校区当期公告</a>为准</p>\n</blockquote>\n"
     }
   ]
 }
