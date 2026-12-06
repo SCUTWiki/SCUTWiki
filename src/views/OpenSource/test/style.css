@@ -209,6 +209,7 @@ img {
 }
 
 .rail-btn {
+  position: relative;
   height: 56px;
   border: 1px solid var(--line);
   border-radius: 10px;
@@ -218,6 +219,35 @@ img {
   font-weight: 600;
   cursor: pointer;
   transition: box-shadow 0.2s ease, background 0.2s ease;
+}
+
+/* 描边环挂载控件：统一相对定位，供绝对定位的 .ring 铺满 */
+.back-btn,
+.rail-home,
+.cat-item,
+.tag,
+.btn-primary {
+  position: relative;
+}
+
+/* 通用绿色描边环（几何与显隐由状态机驱动） */
+.ring {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: inherit;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.ring path {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
 }
 
 .rail-btn:hover {
@@ -1407,6 +1437,11 @@ img {
   background: #1d2637;
 }
 
+[data-theme="dark"] .ring path {
+  stroke: #22c55e;
+  filter: drop-shadow(0 0 3px rgba(34, 197, 94, 0.85));
+}
+
 [data-theme="dark"] .notice a:hover {
   background: #1a2230;
 }
@@ -1948,6 +1983,22 @@ code {
 [data-theme="dark"] .btn-ghost {
   background: #131a25;
   border-color: var(--line);
+}
+
+/* 投稿列表项选中态：静态绿色边框，不做绕圈动画 */
+[data-theme="dark"] .post-item.is-active {
+  border-color: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.35);
+}
+
+/* 列表页分类标签 / 提交页底色 / 图案筛选标签选中态：静态绿色边框，不做绕圈动画 */
+[data-theme="dark"] #tagList .tag.is-active,
+[data-theme="dark"] #toneFilters .tag.is-active,
+[data-theme="dark"] #glyphFilters .tag.is-active {
+  border-color: #22c55e;
+  background: #131a25;
+  color: var(--ink);
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.35);
 }
 
 [data-theme="dark"] .field input,

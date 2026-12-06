@@ -3,7 +3,10 @@ import { computed, ref } from 'vue'
 
 import OpensourceNav from './OpensourceNav.vue'
 import { MY_POSTS, POST_STATUS, TL_DOT } from './opensourceData.js'
+import { useRings } from './rings.js'
 import './opensource.css'
+
+useRings()
 
 const railLinks = [
   { label: '投稿流程', to: '/opensource/guide', active: false },

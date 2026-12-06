@@ -69,11 +69,178 @@ const railBtns = document.querySelectorAll(".rail-btn");
 const viewHome = document.getElementById("viewHome");
 const viewRecords = document.getElementById("viewRecords");
 
+// 描边环状态机：匀速顺时针画圈；点击 / 选中后锁定整圈；离开、取消、切换时
+// 从起点端以相同速度、相同方向（顺时针）擦除。可见段为 [start, progress]。
+const RING_DURATION = 350; // 绕一整圈的毫秒数
+const ringStates = new Map();
+
+// 单选组：组内互斥，带 .is-active 的元素锁定整圈，其余擦除
+const RING_SINGLE = [
+  ".rail-nav .rail-btn",
+  ".cat-list .cat-item",
+];
+// 瞬时组：只做悬停画圈 / 离开擦除，不锁定；记录按钮由其专属点击逻辑接管锁定
+const RING_INSTANT = [
+  ".back-btn",
+  ".rail-home",
+  ".rail-btn[data-view]",
+];
+
+function ringGeometry(el, path) {
+  const w = el.clientWidth || 100;
+  const h = el.clientHeight || 32;
+  const r = Math.min(parseFloat(getComputedStyle(el).borderRadius) || 10, w / 2, h / 2);
+  path.setAttribute(
+    "d",
+    [
+      `M0 ${h / 2}`,
+      `L0 ${h - r}`,
+      `Q0 ${h} ${r} ${h}`,
+      `L${w - r} ${h}`,
+      `Q${w} ${h} ${w} ${h - r}`,
+      `L${w} ${r}`,
+      `Q${w} 0 ${w - r} 0`,
+      `L${r} 0`,
+      `Q0 0 0 ${r}`,
+      `L0 ${h / 2} Z`,
+    ].join(" ")
+  );
+  return path.getTotalLength();
+}
+
+function renderRing(inst) {
+  const L = inst.len;
+  const gap0 = inst.start * L;
+  const seg = (inst.progress - inst.start) * L;
+  inst.path.style.strokeDasharray = seg > 0.5 ? `0 ${gap0} ${seg} ${L}` : "none";
+  inst.path.style.opacity = seg > 0.5 ? "1" : "0";
+}
+
+let ringRaf = null;
+let ringLast = null;
+function ringTick(ts) {
+  if (ringLast == null) ringLast = ts;
+  const dt = ts - ringLast;
+  ringLast = ts;
+  const speed = dt / RING_DURATION; // 每帧推进的圈数（匀速）
+  let alive = false;
+  ringStates.forEach((inst) => {
+    if (inst.mode === "drawing") {
+      inst.progress = Math.min(1, inst.progress + speed);
+      if (inst.progress >= 1) inst.mode = inst.active ? "holding" : "shown";
+      alive = true;
+    } else if (inst.mode === "erasing") {
+      inst.start = Math.min(inst.progress, inst.start + speed);
+      if (inst.start >= inst.progress) {
+        inst.mode = "idle";
+        inst.progress = 0;
+        inst.start = 0;
+      }
+      alive = true;
+    }
+    renderRing(inst);
+  });
+  if (alive) {
+    ringRaf = requestAnimationFrame(ringTick);
+  } else {
+    ringRaf = null;
+    ringLast = null;
+  }
+}
+function ringKick() {
+  if (ringRaf == null) ringRaf = requestAnimationFrame(ringTick);
+}
+
+function activateRing(el) {
+  const inst = ringStates.get(el);
+  if (!inst) return;
+  inst.active = true;
+  inst.progress = 1;
+  inst.start = 0;
+  inst.mode = "holding";
+  renderRing(inst);
+}
+
+function deactivateRing(el) {
+  const inst = ringStates.get(el);
+  if (!inst) return;
+  inst.active = false;
+  if (inst.mode !== "idle" && inst.mode !== "erasing") inst.mode = "erasing";
+  ringKick();
+}
+
+function ensureRing(el, group) {
+  let inst = ringStates.get(el);
+  if (!el.querySelector(".ring")) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("class", "ring");
+    svg.setAttribute("preserveAspectRatio", "none");
+    svg.setAttribute("aria-hidden", "true");
+    const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    svg.appendChild(p);
+    el.appendChild(svg);
+  }
+  const svg = el.querySelector(".ring");
+  const path = el.querySelector(".ring path");
+  svg.setAttribute("viewBox", `0 0 ${el.clientWidth || 100} ${el.clientHeight || 32}`);
+
+  if (inst) {
+    inst.group = group || inst.group;
+    inst.len = ringGeometry(el, path);
+    return inst;
+  }
+  inst = {
+    el,
+    path,
+    len: ringGeometry(el, path),
+    progress: 0,
+    start: 0,
+    mode: "idle",
+    active: false,
+    group: group || null,
+  };
+  ringStates.set(el, inst);
+
+  el.addEventListener("mouseenter", () => {
+    if (inst.active) return;
+    if (inst.mode === "erasing") inst.start = 0;
+    inst.mode = "drawing";
+    ringKick();
+  });
+  el.addEventListener("mouseleave", () => {
+    if (inst.active) return;
+    if (inst.mode === "drawing" || inst.mode === "shown") inst.mode = "erasing";
+    ringKick();
+  });
+
+  if (group && el.classList.contains("is-active")) activateRing(el);
+  return inst;
+}
+
+function mountRings(root = document) {
+  RING_INSTANT.forEach((sel) => root.querySelectorAll(sel).forEach((el) => ensureRing(el, null)));
+  RING_SINGLE.forEach((sel) => root.querySelectorAll(sel).forEach((el) => ensureRing(el, sel)));
+}
+
+// 按单选组同步：.is-active 锁定整圈，其余转擦除
+function syncGroup(selector) {
+  document.querySelectorAll(selector).forEach((el) => {
+    if (el.classList.contains("is-active")) activateRing(el);
+    else deactivateRing(el);
+  });
+}
+
+mountRings();
+window.addEventListener("resize", () => mountRings());
+
 if (railBtns.length && viewHome && viewRecords) {
   railBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const wasActive = btn.classList.contains("is-active");
-      railBtns.forEach((b) => b.classList.remove("is-active"));
+      railBtns.forEach((b) => {
+        b.classList.remove("is-active");
+        deactivateRing(b);
+      });
 
       if (wasActive) {
         viewHome.hidden = false;
@@ -82,6 +249,7 @@ if (railBtns.length && viewHome && viewRecords) {
       }
 
       btn.classList.add("is-active");
+      activateRing(btn);
       const isVisit = btn.dataset.view === "visits";
       document.getElementById("recordsTitle").textContent = isVisit ? "访问记录" : "贡献记录";
       viewRecords.querySelector(".crumbs").textContent = isVisit
@@ -95,7 +263,10 @@ if (railBtns.length && viewHome && viewRecords) {
   const backBtn = document.getElementById("recordsBack");
   if (backBtn) {
     backBtn.addEventListener("click", () => {
-      railBtns.forEach((b) => b.classList.remove("is-active"));
+      railBtns.forEach((b) => {
+        b.classList.remove("is-active");
+        deactivateRing(b);
+      });
       viewHome.hidden = false;
       viewRecords.hidden = true;
     });
@@ -156,6 +327,8 @@ if (projCards) {
 
     if (sortSelect) sortSelect.value = state.sort;
     sortDir.classList.toggle("is-desc", state.desc);
+
+    mountRings(catList);
   }
 
   function sortByState(list) {
@@ -345,6 +518,9 @@ if (coverGrid) {
         );
       })
       .join("");
+
+    mountRings(toneFilters);
+    mountRings(glyphFilters);
   }
 
   function renderGrid() {
@@ -399,6 +575,7 @@ if (coverGrid) {
       const isPreset = tab.dataset.cover === "preset";
       panePreset.hidden = !isPreset;
       paneUpload.hidden = isPreset;
+      mountRings(); // 面板显隐后刷新隐藏控件的描边几何
     });
   });
 

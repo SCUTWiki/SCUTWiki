@@ -4,7 +4,10 @@ import { useRoute, useRouter } from 'vue-router'
 
 import OpensourceNav from './OpensourceNav.vue'
 import { PROJECTS, PROJECT_DETAILS, fmt } from './opensourceData.js'
+import { useRings } from './rings.js'
 import './opensource.css'
+
+useRings()
 
 const route = useRoute()
 const router = useRouter()

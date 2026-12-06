@@ -3,7 +3,10 @@ import { ref } from 'vue'
 
 import OpensourceNav from './OpensourceNav.vue'
 import { COVER_TONES, COVER_GLYPHS } from './opensourceData.js'
+import { useRings } from './rings.js'
 import './opensource.css'
+
+useRings()
 
 const railLinks = [
   { label: '投稿流程', to: '/opensource/guide', active: false },

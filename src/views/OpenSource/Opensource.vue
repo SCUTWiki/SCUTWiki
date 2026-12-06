@@ -1,12 +1,14 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, watch, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
 
 import OpensourceNav from './OpensourceNav.vue'
 import { PROJECTS, fmt } from './opensourceData.js'
+import { useRings } from './rings.js'
 import hero from './test/assets/hero.jpg'
 
 const router = useRouter()
+const { activateRing, deactivateRing } = useRings()
 
 /* 主页卡片：星数前三 */
 const projects = [...PROJECTS].sort((a, b) => b.stars - a.stars).slice(0, 3)
@@ -28,6 +30,19 @@ function openRecords(kind) {
 function backHome() {
   view.value = 'home'
 }
+
+/* 记录按钮描边：当前视图对应按钮锁定整圈，其余擦除；回主页全部擦除 */
+watch(view, () => {
+  nextTick(() => {
+    document.querySelectorAll('.rail-btn[data-view]').forEach((el) => {
+      const match =
+        (view.value === 'visits' && el.dataset.view === 'visits') ||
+        (view.value === 'contrib' && el.dataset.view === 'contrib')
+      if (match) activateRing(el)
+      else deactivateRing(el)
+    })
+  })
+})
 
 function goSearch() {
   const q = searchKeyword.value.trim()
@@ -53,8 +68,8 @@ const searchKeyword = ref('')
           </section>
 
           <div class="rail-actions">
-            <button class="rail-btn" :class="{ 'is-active': view === 'visits' }" type="button" @click="openRecords('visits')">访问记录</button>
-            <button class="rail-btn" :class="{ 'is-active': view === 'contrib' }" type="button" @click="openRecords('contrib')">贡献记录</button>
+            <button class="rail-btn" :class="{ 'is-active': view === 'visits' }" type="button" data-view="visits" @click="openRecords('visits')">访问记录</button>
+            <button class="rail-btn" :class="{ 'is-active': view === 'contrib' }" type="button" data-view="contrib" @click="openRecords('contrib')">贡献记录</button>
             <RouterLink class="rail-submit" to="/opensource/guide">我要投稿</RouterLink>
           </div>
         </div>
