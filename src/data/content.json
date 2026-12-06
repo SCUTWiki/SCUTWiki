@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-06T08:28:19.619Z",
+  "generatedAt": "2026-12-06T14:29:06.372Z",
   "counts": {
-    "doc": 32,
+    "doc": 31,
     "file": 8,
     "link": 68
   },
@@ -605,35 +605,18 @@
       "path": "src/content/more/dangers/scams.md",
       "href": "/wiki/scams",
       "html": "<h2>常见套路</h2>\n<ol>\n<li>各种私下直接邀请的新生群，进去就私聊问信息、卖课。</li>\n<li>勤工俭学群（各种群都常见），一般在群里发的不要理。</li>\n<li>单独莫名发邮箱且没看到有其他通知，类似这样：</li>\n</ol>\n<p><img src=\"/files/scamsPhoto.png\" alt=\"QQ 邮箱截图\"></p>\n<ol start=\"4\">\n<li>冒充学校官方人员，在群里直接邀请新生进各种禁言群，然后私信发课程领取。</li>\n</ol>\n"
-    },
-    {
-      "type": "doc",
-      "slug": "scams",
-      "title": "常见诈骗",
-      "section": "其他模块",
-      "module": "more",
-      "submodule": null,
-      "summary": "新生群、勤工俭学群、假邮件、冒充官方人员这几种常见套路。",
-      "updatedAt": "2026-11-10T00:00:00.000Z",
-      "links": [],
-      "files": [
-        "public/files/scamsPhoto.png"
-      ],
-      "path": "src/content/more/scams.md",
-      "href": "/wiki/scams",
-      "html": "<h2>常见套路</h2>\n<ol>\n<li>各种私下直接邀请的新生群，进去就私聊问信息、卖课。</li>\n<li>勤工俭学群（各种群都常见），一般在群里发的不要理。</li>\n<li>单独莫名发邮箱且没看到有其他通知，类似这样：</li>\n</ol>\n<p><img src=\"/files/scamsPhoto.png\" alt=\"QQ 邮箱截图\"></p>\n<ol start=\"4\">\n<li>冒充学校官方人员，在群里直接邀请新生进各种禁言群，然后私信发课程领取。</li>\n</ol>\n"
     }
   ],
   "files": [
     {
       "type": "file",
-      "title": "lkygbpc2027-poster.jpg",
-      "path": "public/files/lkygbpc2027-poster.jpg",
-      "ext": "jpg",
-      "size": 85358,
-      "from": "lkygbpc-2027",
-      "url": "/files/lkygbpc2027-poster.jpg",
-      "updatedAt": "2026-12-06T16:25:00+08:00"
+      "title": "agi-bytedance-1.png",
+      "path": "public/files/agi-bytedance-1.png",
+      "ext": "png",
+      "size": 401727,
+      "from": "agi-bytedance-2026",
+      "url": "/files/agi-bytedance-1.png",
+      "updatedAt": "2026-12-06T16:28:56+08:00"
     },
     {
       "type": "file",
@@ -643,17 +626,17 @@
       "size": 904595,
       "from": "agi-bytedance-2026",
       "url": "/files/agi-bytedance-2.png",
-      "updatedAt": "2026-12-06T08:27:53.850Z"
+      "updatedAt": "2026-12-06T16:28:56+08:00"
     },
     {
       "type": "file",
-      "title": "agi-bytedance-1.png",
-      "path": "public/files/agi-bytedance-1.png",
-      "ext": "png",
-      "size": 401727,
-      "from": "agi-bytedance-2026",
-      "url": "/files/agi-bytedance-1.png",
-      "updatedAt": "2026-12-06T08:27:53.463Z"
+      "title": "lkygbpc2027-poster.jpg",
+      "path": "public/files/lkygbpc2027-poster.jpg",
+      "ext": "jpg",
+      "size": 85358,
+      "from": "lkygbpc-2027",
+      "url": "/files/lkygbpc2027-poster.jpg",
+      "updatedAt": "2026-12-06T16:25:00+08:00"
     },
     {
       "type": "file",
@@ -1323,13 +1306,13 @@
   "recent": [
     {
       "type": "file",
-      "title": "lkygbpc2027-poster.jpg",
-      "path": "public/files/lkygbpc2027-poster.jpg",
-      "ext": "jpg",
-      "size": 85358,
-      "from": "lkygbpc-2027",
-      "url": "/files/lkygbpc2027-poster.jpg",
-      "updatedAt": "2026-12-06T16:25:00+08:00"
+      "title": "agi-bytedance-1.png",
+      "path": "public/files/agi-bytedance-1.png",
+      "ext": "png",
+      "size": 401727,
+      "from": "agi-bytedance-2026",
+      "url": "/files/agi-bytedance-1.png",
+      "updatedAt": "2026-12-06T16:28:56+08:00"
     },
     {
       "type": "file",
@@ -1339,17 +1322,17 @@
       "size": 904595,
       "from": "agi-bytedance-2026",
       "url": "/files/agi-bytedance-2.png",
-      "updatedAt": "2026-12-06T08:27:53.850Z"
+      "updatedAt": "2026-12-06T16:28:56+08:00"
     },
     {
       "type": "file",
-      "title": "agi-bytedance-1.png",
-      "path": "public/files/agi-bytedance-1.png",
-      "ext": "png",
-      "size": 401727,
-      "from": "agi-bytedance-2026",
-      "url": "/files/agi-bytedance-1.png",
-      "updatedAt": "2026-12-06T08:27:53.463Z"
+      "title": "lkygbpc2027-poster.jpg",
+      "path": "public/files/lkygbpc2027-poster.jpg",
+      "ext": "jpg",
+      "size": 85358,
+      "from": "lkygbpc-2027",
+      "url": "/files/lkygbpc2027-poster.jpg",
+      "updatedAt": "2026-12-06T16:25:00+08:00"
     },
     {
       "type": "doc",
