@@ -1,4 +1,4 @@
-﻿import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHistory } from 'vue-router'
 import Home from '../views/Home.vue'
 import College from '../views/College/WikiHome.vue'
 import Faculty from '../views/Faculty/Faculty.vue'
@@ -29,6 +29,7 @@ const routes = [
   { path: '/faculty', name: 'faculty', component: Faculty },
   { path: '/club', name: 'club', component: Club },
   { path: '/club/game', name: 'club-game', component: () => import('../views/Club/ClubGame.vue') },
+  { path: '/club/coming', name: 'club-coming', component: () => import('../views/Club/ClubComing.vue') },
   { path: '/club/:sub', name: 'club-sub', component: Club },
   { path: '/opensource', name: 'opensource', component: Opensource },
   { path: '/opensource/projects', name: 'opensource-projects', component: ProjectsView },

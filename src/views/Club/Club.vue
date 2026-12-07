@@ -10,6 +10,7 @@ import { computed, watch, nextTick } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import Title from '../../components/Title.vue'
 import ClubGameBoard from './ClubGameBoard.vue'
+import ClubDirectory from './ClubDirectory.vue'
 import { useContentStats } from '../../composables/useContentStats'
 import { formatDate } from '../../composables/useContentStats'
 
@@ -77,6 +78,12 @@ function withAnchors(html, prefix) {
 const articles = computed(() =>
   list.value.map((e) => ({ ...e, toc: tocOf(e.html, e.slug), html: withAnchors(e.html, e.slug) })),
 )
+
+// 社团板块：去掉「社团分类与名录」整节（已用卡片网格替代），只保留前后其余内容
+function htmlAfterDirectory(html) {
+  // 从 <h2>社团分类与名录</h2> 到下一个 <h2> 之间整段移除
+  return html.replace(/<h2[^>]*>[^<]*社团分类与名录[^<]*<\/h2>[\s\S]*?(?=<h2|$)/, '')
+}
 
 // 首页用：每个板块带上它的小节列表，点小节直接跳到子页面锚点
 const outline = computed(() =>
@@ -214,7 +221,14 @@ watch(
 
           <article v-for="art in articles" :key="art.slug" :id="art.slug" class="cl-article">
             <p class="cl-meta">更新于 {{ formatDate(art.updatedAt) }} · {{ art.summary }}</p>
-            <div class="cl-doc" v-html="art.html" />
+
+            <!-- 社团板块：名录改成卡片网格，其余正文照旧 -->
+            <template v-if="currentKey === 'clubs'">
+              <ClubDirectory />
+              <div class="cl-doc cl-doc-rest" v-html="htmlAfterDirectory(art.html)" />
+            </template>
+
+            <div v-else class="cl-doc" v-html="art.html" />
           </article>
 
           <p v-if="!articles.length" class="cl-lead">这个板块还没有内容，等待投稿。</p>
@@ -556,6 +570,9 @@ watch(
 .cl-doc {
   font-size: 0.95rem;
   line-height: 1.95;
+}
+.cl-doc-rest {
+  margin-top: 2rem;
 }
 .cl-doc :deep(h2) {
   margin: 2rem 0 0.7rem;
