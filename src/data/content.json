@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-07T03:03:26.713Z",
+  "generatedAt": "2026-12-08T15:04:13.258Z",
   "counts": {
     "doc": 31,
     "file": 8,
-    "link": 68
+    "link": 70
   },
   "fileTypes": {
     "jpg": 4,
@@ -391,12 +391,14 @@
       "summary": "嵌入式协会最近申请的拓竹杯，做开轮方程式遥控车。",
       "updatedAt": "2026-11-30T00:00:00.000Z",
       "links": [
-        "https://dcnmcid6v0ct.feishu.cn/wiki/TdLZwqmkFi4wtlkvb5ScQ6XinCf?from=from_copylink"
+        "https://dcnmcid6v0ct.feishu.cn/wiki/TdLZwqmkFi4wtlkvb5ScQ6XinCf?from=from_copylink",
+        "https://mp.weixin.qq.com/s/VSKNxxG_0_sa32oZx3oZHQ",
+        "https://mp.weixin.qq.com/s/UGeSJHgs111Y-F9hA11Eaw"
       ],
       "files": [],
       "path": "src/content/待放/tuozhu_competition.md",
       "href": "/wiki/tuozhu_competition",
-      "html": "<p>拓竹杯：\n<a href=\"https://dcnmcid6v0ct.feishu.cn/wiki/TdLZwqmkFi4wtlkvb5ScQ6XinCf?from=from_copylink\">拓竹杯12.6</a></p>\n<p>2—4人自由组队，鼓励机械、电子、控制、工业设计等不同专业与年级交叉组队，每队独立完成方案设计、结构建模、打印制作、电控调试与现场答辩全流程。</p>\n<p>2026年12月6日至2027年3月13日</p>\n<h2>特色：</h2>\n<p>（1）全流程工程闭环：从需求定义、结构设计、增材制造、电控开发到实测调校，完整复现一台小型车辆从0到1的研发过程，学生在一个项目周期内可完成多轮迭代。</p>\n<p>（2）以“可打印性”约束设计：限定每队耗材用量与打印工时，促使学生在性能、强度与制造可行性之间做真实工程权衡，理解3D打印在工程研发中的边界与优势。</p>\n<p>（3）成果开源可复用：各队提交设计源文件、BOM、控制代码与技术报告，沉淀为社团开源赛车设计库，为后续届次提供基线方案与教学案例。</p>\n<p>（4）低成本可推广：整车成本控制在较低区间，赛后赛车可作为社团常设教具与展示样机，支撑日常培训、开放日演示与校际交流。</p>\n<p>（5）与产业技术对齐：竞赛所用的切片工艺、材料选型与嵌入式方案均与当前消费级3D打印及开源硬件生态一致，便于学生向产业实践迁移。</p>\n"
+      "html": "<p>拓竹杯：\n<a href=\"https://dcnmcid6v0ct.feishu.cn/wiki/TdLZwqmkFi4wtlkvb5ScQ6XinCf?from=from_copylink\">拓竹杯12.6</a></p>\n<p>12.5最新推文：</p>\n<p><a href=\"https://mp.weixin.qq.com/s/UGeSJHgs111Y-F9hA11Eaw\">拓竹赛题</a></p>\n<p><a href=\"https://mp.weixin.qq.com/s/VSKNxxG_0_sa32oZx3oZHQ\">赛元赛题</a></p>\n<p>2—4人自由组队，鼓励机械、电子、控制、工业设计等不同专业与年级交叉组队，每队独立完成方案设计、结构建模、打印制作、电控调试与现场答辩全流程。</p>\n<p>2026年12月6日至2027年3月13日</p>\n<h2>特色：</h2>\n<p>（1）全流程工程闭环：从需求定义、结构设计、增材制造、电控开发到实测调校，完整复现一台小型车辆从0到1的研发过程，学生在一个项目周期内可完成多轮迭代。</p>\n<p>（2）以“可打印性”约束设计：限定每队耗材用量与打印工时，促使学生在性能、强度与制造可行性之间做真实工程权衡，理解3D打印在工程研发中的边界与优势。</p>\n<p>（3）成果开源可复用：各队提交设计源文件、BOM、控制代码与技术报告，沉淀为社团开源赛车设计库，为后续届次提供基线方案与教学案例。</p>\n<p>（4）低成本可推广：整车成本控制在较低区间，赛后赛车可作为社团常设教具与展示样机，支撑日常培训、开放日演示与校际交流。</p>\n<p>（5）与产业技术对齐：竞赛所用的切片工艺、材料选型与嵌入式方案均与当前消费级3D打印及开源硬件生态一致，便于学生向产业实践迁移。</p>\n"
     },
     {
       "type": "doc",
@@ -610,13 +612,23 @@
   "files": [
     {
       "type": "file",
+      "title": "agi-bytedance-1.png",
+      "path": "public/files/agi-bytedance-1.png",
+      "ext": "png",
+      "size": 401727,
+      "from": "agi-bytedance-2026",
+      "url": "/files/agi-bytedance-1.png",
+      "updatedAt": "2026-12-06T16:28:56+08:00"
+    },
+    {
+      "type": "file",
       "title": "agi-bytedance-2.png",
       "path": "public/files/agi-bytedance-2.png",
       "ext": "png",
       "size": 904595,
       "from": "agi-bytedance-2026",
       "url": "/files/agi-bytedance-2.png",
-      "updatedAt": "2026-12-07T03:00:27.667Z"
+      "updatedAt": "2026-12-06T16:28:56+08:00"
     },
     {
       "type": "file",
@@ -626,17 +638,7 @@
       "size": 85358,
       "from": "lkygbpc-2027",
       "url": "/files/lkygbpc2027-poster.jpg",
-      "updatedAt": "2026-12-07T03:00:27.667Z"
-    },
-    {
-      "type": "file",
-      "title": "agi-bytedance-1.png",
-      "path": "public/files/agi-bytedance-1.png",
-      "ext": "png",
-      "size": 401727,
-      "from": "agi-bytedance-2026",
-      "url": "/files/agi-bytedance-1.png",
-      "updatedAt": "2026-12-07T03:00:27.663Z"
+      "updatedAt": "2026-12-06T16:25:00+08:00"
     },
     {
       "type": "file",
@@ -929,6 +931,24 @@
       "title": "拓竹杯12.6",
       "url": "https://dcnmcid6v0ct.feishu.cn/wiki/TdLZwqmkFi4wtlkvb5ScQ6XinCf?from=from_copylink",
       "host": "dcnmcid6v0ct.feishu.cn",
+      "path": "content:tuozhu_competition",
+      "from": "tuozhu_competition",
+      "updatedAt": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "type": "link",
+      "title": "赛元赛题",
+      "url": "https://mp.weixin.qq.com/s/VSKNxxG_0_sa32oZx3oZHQ",
+      "host": "mp.weixin.qq.com",
+      "path": "content:tuozhu_competition",
+      "from": "tuozhu_competition",
+      "updatedAt": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "type": "link",
+      "title": "拓竹赛题",
+      "url": "https://mp.weixin.qq.com/s/UGeSJHgs111Y-F9hA11Eaw",
+      "host": "mp.weixin.qq.com",
       "path": "content:tuozhu_competition",
       "from": "tuozhu_competition",
       "updatedAt": "2026-11-30T00:00:00.000Z"
@@ -1306,13 +1326,23 @@
   "recent": [
     {
       "type": "file",
+      "title": "agi-bytedance-1.png",
+      "path": "public/files/agi-bytedance-1.png",
+      "ext": "png",
+      "size": 401727,
+      "from": "agi-bytedance-2026",
+      "url": "/files/agi-bytedance-1.png",
+      "updatedAt": "2026-12-06T16:28:56+08:00"
+    },
+    {
+      "type": "file",
       "title": "agi-bytedance-2.png",
       "path": "public/files/agi-bytedance-2.png",
       "ext": "png",
       "size": 904595,
       "from": "agi-bytedance-2026",
       "url": "/files/agi-bytedance-2.png",
-      "updatedAt": "2026-12-07T03:00:27.667Z"
+      "updatedAt": "2026-12-06T16:28:56+08:00"
     },
     {
       "type": "file",
@@ -1322,17 +1352,7 @@
       "size": 85358,
       "from": "lkygbpc-2027",
       "url": "/files/lkygbpc2027-poster.jpg",
-      "updatedAt": "2026-12-07T03:00:27.667Z"
-    },
-    {
-      "type": "file",
-      "title": "agi-bytedance-1.png",
-      "path": "public/files/agi-bytedance-1.png",
-      "ext": "png",
-      "size": 401727,
-      "from": "agi-bytedance-2026",
-      "url": "/files/agi-bytedance-1.png",
-      "updatedAt": "2026-12-07T03:00:27.663Z"
+      "updatedAt": "2026-12-06T16:25:00+08:00"
     },
     {
       "type": "doc",
