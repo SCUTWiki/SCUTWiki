@@ -136,6 +136,34 @@ function goToPush(index) {
   startPushTimer()
 }
 
+// 手机端左右滑动切推送
+let swipeStartX = 0
+
+function nextPush() {
+  if (pushItems.value.length < 2) return
+  pushIndex.value = (pushIndex.value + 1) % pushItems.value.length
+}
+
+function prevPush() {
+  if (pushItems.value.length < 2) return
+  pushIndex.value = (pushIndex.value - 1 + pushItems.value.length) % pushItems.value.length
+}
+
+function onPushTouchStart(event) {
+  swipeStartX = event.changedTouches[0].clientX
+  pushPaused.value = true
+}
+
+function onPushTouchEnd(event) {
+  const dx = event.changedTouches[0].clientX - swipeStartX
+  if (Math.abs(dx) > 40) {
+    if (dx < 0) nextPush()
+    else prevPush()
+  }
+  pushPaused.value = false
+  startPushTimer()
+}
+
 onMounted(startPushTimer)
 onBeforeUnmount(() => {
   stopPushTimer()
@@ -201,6 +229,8 @@ const railItems = [
                 class="hp-push-card"
                 @mouseenter="pushPaused = true"
                 @mouseleave="pushPaused = false"
+                @touchstart.passive="onPushTouchStart"
+                @touchend="onPushTouchEnd"
               >
                 <Transition name="hp-swap" mode="out-in">
                   <RouterLink

@@ -297,3 +297,33 @@ html[data-theme='light'] .pg-doc img { border-color: rgba(19, 34, 27, 0.12); }
   opacity: 0.5;
 }
 .pg-qa-link:hover span { opacity: 0.9; }
+
+/* 阅读字号控制 */
+.pg-reading {
+  display: inline-flex;
+  margin-left: 12px;
+  border: 1px solid rgba(242, 239, 228, 0.18);
+  border-radius: 999px;
+  overflow: hidden;
+  vertical-align: middle;
+}
+html[data-theme='light'] .pg-reading { border-color: rgba(19, 34, 27, 0.18); }
+.pg-reading button {
+  border: 0;
+  background: none;
+  padding: 3px 10px;
+  font-size: 11px;
+  color: inherit;
+  opacity: 0.55;
+  cursor: pointer;
+  transition: background 0.18s, opacity 0.18s;
+}
+.pg-reading button:hover { opacity: 0.9; }
+.pg-reading button.on {
+  background: var(--hp-green);
+  color: #0f1a15;
+  opacity: 1;
+}
+html[data-reading='sm'] .pg-doc { font-size: 13px; }
+html[data-reading='lg'] .pg-doc { font-size: 16.5px; line-height: 2; }
+.pg-note strong { opacity: 0.95; font-weight: 600; }

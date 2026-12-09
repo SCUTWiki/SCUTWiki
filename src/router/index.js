@@ -1,24 +1,26 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import Home from '../views/Home.vue'
-import College from '../views/College/WikiHome.vue'
-import Faculty from '../views/Faculty/Faculty.vue'
-import Club from '../views/Club/Club.vue'
-import Opensource from '../views/OpenSource/Opensource.vue'
-import ProjectsView from '../views/OpenSource/ProjectsView.vue'
-import DetailView from '../views/OpenSource/DetailView.vue'
-import GuideView from '../views/OpenSource/GuideView.vue'
-import SubmitView from '../views/OpenSource/SubmitView.vue'
-import MyPostsView from '../views/OpenSource/MyPostsView.vue'
-import BuildingView from '../views/OpenSource/BuildingView.vue'
-import Contact from '../views/Contact/Contact.vue'
-import More from '../views/More/More.vue'
-import About from '../views/aboutUs/About.vue'
-import TeamContact from '../views/ContactUs/TeamContact.vue'
-import Support from '../views/SupportUs/Support.vue'
-import WikiList from '../views/wiki/WikiList.vue'
-import WikiEntry from '../views/wiki/WikiEntry.vue'
-import FileList from '../views/wiki/FileList.vue'
-import LinkList from '../views/wiki/LinkList.vue'
+
+// 首页直接加载，其余页面按需加载，减小首屏 JS
+const College = () => import('../views/College/WikiHome.vue')
+const Faculty = () => import('../views/Faculty/Faculty.vue')
+const Club = () => import('../views/Club/Club.vue')
+const Opensource = () => import('../views/OpenSource/Opensource.vue')
+const ProjectsView = () => import('../views/OpenSource/ProjectsView.vue')
+const DetailView = () => import('../views/OpenSource/DetailView.vue')
+const GuideView = () => import('../views/OpenSource/GuideView.vue')
+const SubmitView = () => import('../views/OpenSource/SubmitView.vue')
+const MyPostsView = () => import('../views/OpenSource/MyPostsView.vue')
+const BuildingView = () => import('../views/OpenSource/BuildingView.vue')
+const Contact = () => import('../views/Contact/Contact.vue')
+const More = () => import('../views/More/More.vue')
+const About = () => import('../views/aboutUs/About.vue')
+const TeamContact = () => import('../views/ContactUs/TeamContact.vue')
+const Support = () => import('../views/SupportUs/Support.vue')
+const WikiList = () => import('../views/wiki/WikiList.vue')
+const WikiEntry = () => import('../views/wiki/WikiEntry.vue')
+const FileList = () => import('../views/wiki/FileList.vue')
+const LinkList = () => import('../views/wiki/LinkList.vue')
 
 // 限时词斗蛐蛐入口暂时下线，代码保留，恢复时取消下面两行注释即可
 // const CricketGame = () => import('../views/Cricket/CricketGame.vue')

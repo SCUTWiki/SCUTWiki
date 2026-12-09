@@ -203,8 +203,26 @@ for (const abs of mdFiles) {
     files,
     path: relPath,
     href: `/wiki/${slug}`,
-    html: marked.parse(content, { async: false }),
+    // 图片懒加载，减少长文章的初次渲染压力
+    html: marked
+      .parse(content, { async: false })
+      .replace(/<img\s/g, '<img loading="lazy" decoding="async" '),
   })
+}
+
+// slug 重复会导致详情页串篇，直接中止构建
+const slugMap = new Map()
+const duplicates = []
+for (const entry of entries) {
+  const previous = slugMap.get(entry.slug)
+  if (previous) duplicates.push([previous, entry.path, entry.slug])
+  else slugMap.set(entry.slug, entry.path)
+}
+if (duplicates.length) {
+  for (const [first, second, slug] of duplicates) {
+    console.error(`[content] slug 重复：${slug}\n  - ${first}\n  - ${second}`)
+  }
+  throw new Error(`slug 重复 ${duplicates.length} 处，请先改成唯一 slug`)
 }
 
 // src/content 下直接放着的二进制附件也算文件

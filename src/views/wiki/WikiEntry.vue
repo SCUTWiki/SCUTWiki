@@ -5,10 +5,18 @@ import '../../assets/pages.css'
 
 import Title from '../../components/Title.vue'
 import { useContentStats, formatDate } from '../../composables/useContentStats'
+import { useReading } from '../../composables/useReading'
 
 const route = useRoute()
 const router = useRouter()
 const { entries, files } = useContentStats()
+const { size, setSize } = useReading()
+
+const sizeOptions = [
+  { value: 'sm', label: '小' },
+  { value: 'md', label: '标准' },
+  { value: 'lg', label: '大' },
+]
 
 const entry = computed(() => entries.find((item) => item.slug === route.params.slug))
 
@@ -40,6 +48,17 @@ function goBack() {
         <h1>{{ entry?.title || '词条不存在' }}</h1>
         <p v-if="entry" class="pg-meta">
           更新于 {{ formatDate(entry.updatedAt) }} · {{ entry.links.length }} 条链接
+          <span class="pg-reading" role="group" aria-label="正文字号">
+            <button
+              v-for="option in sizeOptions"
+              :key="option.value"
+              type="button"
+              :class="{ on: size === option.value }"
+              @click="setSize(option.value)"
+            >
+              {{ option.label }}
+            </button>
+          </span>
         </p>
       </header>
 
