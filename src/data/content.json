@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-08T15:04:13.258Z",
+  "generatedAt": "2026-12-09T01:17:00.462Z",
   "counts": {
-    "doc": 31,
+    "doc": 32,
     "file": 8,
     "link": 70
   },
@@ -11,6 +11,21 @@
     "pdf": 1
   },
   "entries": [
+    {
+      "type": "doc",
+      "slug": "software",
+      "title": "学院图鉴 · 软件学院",
+      "section": "未分类",
+      "module": "faculty",
+      "submodule": null,
+      "summary": "软件学院是首批国家示范性软件学院之一，聚焦工业软件、基础软件、AI软件与信创+AI，拥有 7 个省部级科研平台和 11 个校企联合实验室。",
+      "updatedAt": "2026-12-07T21:22:45+08:00",
+      "links": [],
+      "files": [],
+      "path": "src/content/faculty/software.md",
+      "href": "/wiki/software",
+      "html": "<h1>学院图鉴 · 软件学院</h1>\n<blockquote>\n<p>标语：Code is Law · 编织未来</p>\n</blockquote>\n<h2>发展历程</h2>\n<table>\n<thead>\n<tr>\n<th>年份</th>\n<th>事件</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>2026年</td>\n<td>广东省工业软件人才培养试点高校</td>\n</tr>\n<tr>\n<td>2025年</td>\n<td>获 ZHGC 首批工业软件人才培养综合改革试点高校项目</td>\n</tr>\n<tr>\n<td>2021年</td>\n<td>通过软件工程教育专业认证</td>\n</tr>\n<tr>\n<td>2019年</td>\n<td>国家一流本科专业建设点</td>\n</tr>\n<tr>\n<td>2011年</td>\n<td>获软件工程一级学科博士点</td>\n</tr>\n<tr>\n<td>2001年</td>\n<td>软件学院成立，首批国家示范性软件学院之一</td>\n</tr>\n</tbody></table>\n<h2>方向 / 特色</h2>\n<blockquote>\n<p>勇担自主软件报国使命</p>\n</blockquote>\n<ol>\n<li><strong>工业软件：纳入国家关键核心技术攻关</strong><br>聚焦工业软件，破解高端依赖问题，推动产业自主可控发展，为新型工业化提供核心支撑。</li>\n<li><strong>基础软件：鸿蒙等国产操作系统从「可用」到「好用」</strong><br>推动国产操作系统从政企落地迈向好用，提升国产桌面系统、数据库等市场份额与生态成熟度。</li>\n<li><strong>AI软件：智能体、大模型、开源成为热点</strong><br>推动 AI 软件规模化商业化应用，强调创新与治理并重，繁荣 AI 软件生态。</li>\n<li><strong>信创+AI：自主可控软件底座+AI融合</strong><br>将自主可控软件底座与 AI 融合，赋能千行百业智能化升级，支撑数字中国建设。</li>\n</ol>\n<h2>科研平台 / 资源</h2>\n<blockquote>\n<p>7个省部级科研平台、11个校企联合实验室</p>\n</blockquote>\n<h3>科研平台</h3>\n<ol>\n<li>大数据与智能机器人教育部重点实验室</li>\n<li>跨媒体大数据与机器智能广东省普通高校重点实验室</li>\n<li>广东省多媒体智能营销工程技术研究中心</li>\n<li>广东省软件开发与服务工程技术研究中心</li>\n<li>广州市机器人软件及复杂信息处理重点实验室</li>\n</ol>\n<h3>校企联合实验室</h3>\n<ol>\n<li>金山办公-华南理工大学联合实验室</li>\n<li>广州思迈特软件-自然语言分析联合实验室</li>\n<li>华南理工大学-广物中南智慧物联联合实验室</li>\n<li>智能无人系统数字协同创新联合实验室</li>\n<li>产业数据创新应用联合实验室</li>\n</ol>\n<h2>院训</h2>\n<blockquote>\n<p>博学、慎思、明辨、笃行</p>\n</blockquote>\n<h2>专业工具与资源推荐</h2>\n<blockquote>\n<p>待补充：按学院/专业填写常用软件、网站、插件、数据库与效率工具。</p>\n</blockquote>\n<ul>\n<li><code>待补充</code></li>\n</ul>\n<h2>专业内容与经验分享</h2>\n<blockquote>\n<p>待补充：专业笔记、案例复盘、校友有约录音概要、新老生交流笔记等。</p>\n</blockquote>\n<ul>\n<li><code>待补充</code></li>\n</ul>\n"
+    },
     {
       "type": "doc",
       "slug": "lkygbpc-2027",
@@ -612,13 +627,13 @@
   "files": [
     {
       "type": "file",
-      "title": "agi-bytedance-1.png",
-      "path": "public/files/agi-bytedance-1.png",
-      "ext": "png",
-      "size": 401727,
-      "from": "agi-bytedance-2026",
-      "url": "/files/agi-bytedance-1.png",
-      "updatedAt": "2026-12-06T16:28:56+08:00"
+      "title": "lkygbpc2027-poster.jpg",
+      "path": "public/files/lkygbpc2027-poster.jpg",
+      "ext": "jpg",
+      "size": 85358,
+      "from": "lkygbpc-2027",
+      "url": "/files/lkygbpc2027-poster.jpg",
+      "updatedAt": "2026-12-09T01:16:58.799Z"
     },
     {
       "type": "file",
@@ -628,17 +643,17 @@
       "size": 904595,
       "from": "agi-bytedance-2026",
       "url": "/files/agi-bytedance-2.png",
-      "updatedAt": "2026-12-06T16:28:56+08:00"
+      "updatedAt": "2026-12-09T01:16:58.797Z"
     },
     {
       "type": "file",
-      "title": "lkygbpc2027-poster.jpg",
-      "path": "public/files/lkygbpc2027-poster.jpg",
-      "ext": "jpg",
-      "size": 85358,
-      "from": "lkygbpc-2027",
-      "url": "/files/lkygbpc2027-poster.jpg",
-      "updatedAt": "2026-12-06T16:25:00+08:00"
+      "title": "agi-bytedance-1.png",
+      "path": "public/files/agi-bytedance-1.png",
+      "ext": "png",
+      "size": 401727,
+      "from": "agi-bytedance-2026",
+      "url": "/files/agi-bytedance-1.png",
+      "updatedAt": "2026-12-09T01:16:58.790Z"
     },
     {
       "type": "file",
@@ -1326,13 +1341,13 @@
   "recent": [
     {
       "type": "file",
-      "title": "agi-bytedance-1.png",
-      "path": "public/files/agi-bytedance-1.png",
-      "ext": "png",
-      "size": 401727,
-      "from": "agi-bytedance-2026",
-      "url": "/files/agi-bytedance-1.png",
-      "updatedAt": "2026-12-06T16:28:56+08:00"
+      "title": "lkygbpc2027-poster.jpg",
+      "path": "public/files/lkygbpc2027-poster.jpg",
+      "ext": "jpg",
+      "size": 85358,
+      "from": "lkygbpc-2027",
+      "url": "/files/lkygbpc2027-poster.jpg",
+      "updatedAt": "2026-12-09T01:16:58.799Z"
     },
     {
       "type": "file",
@@ -1342,17 +1357,32 @@
       "size": 904595,
       "from": "agi-bytedance-2026",
       "url": "/files/agi-bytedance-2.png",
-      "updatedAt": "2026-12-06T16:28:56+08:00"
+      "updatedAt": "2026-12-09T01:16:58.797Z"
     },
     {
       "type": "file",
-      "title": "lkygbpc2027-poster.jpg",
-      "path": "public/files/lkygbpc2027-poster.jpg",
-      "ext": "jpg",
-      "size": 85358,
-      "from": "lkygbpc-2027",
-      "url": "/files/lkygbpc2027-poster.jpg",
-      "updatedAt": "2026-12-06T16:25:00+08:00"
+      "title": "agi-bytedance-1.png",
+      "path": "public/files/agi-bytedance-1.png",
+      "ext": "png",
+      "size": 401727,
+      "from": "agi-bytedance-2026",
+      "url": "/files/agi-bytedance-1.png",
+      "updatedAt": "2026-12-09T01:16:58.790Z"
+    },
+    {
+      "type": "doc",
+      "slug": "software",
+      "title": "学院图鉴 · 软件学院",
+      "section": "未分类",
+      "module": "faculty",
+      "submodule": null,
+      "summary": "软件学院是首批国家示范性软件学院之一，聚焦工业软件、基础软件、AI软件与信创+AI，拥有 7 个省部级科研平台和 11 个校企联合实验室。",
+      "updatedAt": "2026-12-07T21:22:45+08:00",
+      "links": [],
+      "files": [],
+      "path": "src/content/faculty/software.md",
+      "href": "/wiki/software",
+      "html": "<h1>学院图鉴 · 软件学院</h1>\n<blockquote>\n<p>标语：Code is Law · 编织未来</p>\n</blockquote>\n<h2>发展历程</h2>\n<table>\n<thead>\n<tr>\n<th>年份</th>\n<th>事件</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>2026年</td>\n<td>广东省工业软件人才培养试点高校</td>\n</tr>\n<tr>\n<td>2025年</td>\n<td>获 ZHGC 首批工业软件人才培养综合改革试点高校项目</td>\n</tr>\n<tr>\n<td>2021年</td>\n<td>通过软件工程教育专业认证</td>\n</tr>\n<tr>\n<td>2019年</td>\n<td>国家一流本科专业建设点</td>\n</tr>\n<tr>\n<td>2011年</td>\n<td>获软件工程一级学科博士点</td>\n</tr>\n<tr>\n<td>2001年</td>\n<td>软件学院成立，首批国家示范性软件学院之一</td>\n</tr>\n</tbody></table>\n<h2>方向 / 特色</h2>\n<blockquote>\n<p>勇担自主软件报国使命</p>\n</blockquote>\n<ol>\n<li><strong>工业软件：纳入国家关键核心技术攻关</strong><br>聚焦工业软件，破解高端依赖问题，推动产业自主可控发展，为新型工业化提供核心支撑。</li>\n<li><strong>基础软件：鸿蒙等国产操作系统从「可用」到「好用」</strong><br>推动国产操作系统从政企落地迈向好用，提升国产桌面系统、数据库等市场份额与生态成熟度。</li>\n<li><strong>AI软件：智能体、大模型、开源成为热点</strong><br>推动 AI 软件规模化商业化应用，强调创新与治理并重，繁荣 AI 软件生态。</li>\n<li><strong>信创+AI：自主可控软件底座+AI融合</strong><br>将自主可控软件底座与 AI 融合，赋能千行百业智能化升级，支撑数字中国建设。</li>\n</ol>\n<h2>科研平台 / 资源</h2>\n<blockquote>\n<p>7个省部级科研平台、11个校企联合实验室</p>\n</blockquote>\n<h3>科研平台</h3>\n<ol>\n<li>大数据与智能机器人教育部重点实验室</li>\n<li>跨媒体大数据与机器智能广东省普通高校重点实验室</li>\n<li>广东省多媒体智能营销工程技术研究中心</li>\n<li>广东省软件开发与服务工程技术研究中心</li>\n<li>广州市机器人软件及复杂信息处理重点实验室</li>\n</ol>\n<h3>校企联合实验室</h3>\n<ol>\n<li>金山办公-华南理工大学联合实验室</li>\n<li>广州思迈特软件-自然语言分析联合实验室</li>\n<li>华南理工大学-广物中南智慧物联联合实验室</li>\n<li>智能无人系统数字协同创新联合实验室</li>\n<li>产业数据创新应用联合实验室</li>\n</ol>\n<h2>院训</h2>\n<blockquote>\n<p>博学、慎思、明辨、笃行</p>\n</blockquote>\n<h2>专业工具与资源推荐</h2>\n<blockquote>\n<p>待补充：按学院/专业填写常用软件、网站、插件、数据库与效率工具。</p>\n</blockquote>\n<ul>\n<li><code>待补充</code></li>\n</ul>\n<h2>专业内容与经验分享</h2>\n<blockquote>\n<p>待补充：专业笔记、案例复盘、校友有约录音概要、新老生交流笔记等。</p>\n</blockquote>\n<ul>\n<li><code>待补充</code></li>\n</ul>\n"
     },
     {
       "type": "doc",
@@ -1440,25 +1470,6 @@
       "path": "src/content/college/campus/campus-corners.md",
       "href": "/wiki/campus-corners",
       "html": "<h2>图书馆</h2>\n<p>图书馆馆藏、空间与开放通知见<a href=\"https://www.lib.scut.edu.cn/\">图书馆官网</a>；</p>\n<h2>体育场馆</h2>\n<ul>\n<li>五山体育场馆可通过<a href=\"http://www.scut.edu.cn/ecard/sports\">五山体育场馆预定系统</a></li>\n<li>国际校区通过微信“GZIC 智慧服务”预约。</li>\n<li>大学城室内体育馆需要提前一到两天到现场工作人员窗口预约，报名字和电话号码，约定当天到场付款</li>\n</ul>\n<h2>大学城创新创业空间</h2>\n<p>位于教学区A1负一层，也是个自习的好去处</p>\n<blockquote>\n<p>凡涉及营业安排与临时开放时间，优先看学校、校区、后勤和书院的<strong>当期公告</strong>。</p>\n</blockquote>\n"
-    },
-    {
-      "type": "doc",
-      "slug": "campus-enroll",
-      "title": "入学准备与办理",
-      "section": "大学主模块",
-      "module": "college",
-      "submodule": "campus",
-      "summary": "新生注册邮箱、校园网与一卡通、常用办事入口。",
-      "updatedAt": "2026-11-30T00:00:00.000Z",
-      "links": [
-        "https://stuemail.scut.edu.cn",
-        "https://my.scut.edu.cn/up/",
-        "https://scut.wiki/study/"
-      ],
-      "files": [],
-      "path": "src/content/college/campus/campus-enroll.md",
-      "href": "/wiki/campus-enroll",
-      "html": "<h2>新生必办</h2>\n<ol>\n<li><strong>学生邮箱</strong>：edu 后缀邮箱可证明学生身份并享教育优惠。门户中若邮箱未注册，到 <a href=\"https://stuemail.scut.edu.cn\">https://stuemail.scut.edu.cn</a> 注册。</li>\n<li><strong>校园网</strong>：教学/办公/图书馆无线一般为 <code>scut</code>，宿舍为 <code>scut-student</code>；统一认证登录，未弹认证页可访问 <code>s.scut.edu.cn</code>。</li>\n<li><strong>一卡通</strong>：挂失、补办、圈存走网络与信息化办公室热线 <code>020-87110228</code>。</li>\n<li><strong>统一门户</strong>：办事大厅、教务、信息化服务入口 <a href=\"https://my.scut.edu.cn/up/\">https://my.scut.edu.cn/up/</a>。</li>\n</ol>\n<h2>办事窗口</h2>\n<p>三校区均有师生服务中心：五山（1 号楼 1–2 层中庭）、大学城（B1 栋二层南侧）、国际校区（C3b 二层北侧）。</p>\n<blockquote>\n<p>内容整理自<a href=\"https://scut.wiki/study/\">华工手册学习篇</a>与生活篇；具体办理时间以官方通知为准。</p>\n</blockquote>\n"
     }
   ]
 }

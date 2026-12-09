@@ -1,5 +1,4 @@
 <template>
-  <!-- 根据是否进入详情页，动态绑定类名以切换滚动模式 -->
   <div class="college-module" :class="{ 'is-detail': currentCollege }">
     <div class="paper-texture"></div>
 
@@ -11,6 +10,8 @@
         <p>探索华工顶尖学术殿堂</p>
       </header>
 
+      <!-- 大学城校区 -->
+      <h3 class="campus-group-title">大学城校区</h3>
       <div class="card-grid">
         <div
           v-for="(college, index) in colleges"
@@ -24,20 +25,34 @@
           <p>{{ college.slogan }}</p>
         </div>
       </div>
+
+      <!-- 五山校区 -->
+      <h3 class="campus-group-title" style="margin-top: 60px;">五山校区</h3>
+      <div class="card-grid">
+        <div
+          v-for="(college, index) in wushanColleges"
+          :key="'ws-'+index"
+          class="college-card"
+          @click="goToCollege(college)"
+        >
+          <div class="card-corner"></div>
+          <div class="card-icon">{{ college.icon }}</div>
+          <h2>{{ college.name }}</h2>
+          <p>{{ college.slogan }}</p>
+        </div>
+      </div>
     </div>
 
-    <!-- 详情页：左侧导航 + 右侧内容 -->
+    <!-- 详情页 -->
     <div v-else class="detail-page-wrapper">
       <header class="page-header">
         <div class="breadcrumb">
           <span class="back-link" @click="currentCollege = null">← 返回学院图鉴</span>
-          <span class="divider"></span>
         </div>
         <h2 class="page-title">{{ collegeDetail.name }}</h2>
       </header>
 
       <div class="layout-container">
-        <!-- 左侧导航栏 -->
         <aside class="sidebar">
           <ul class="nav-list">
             <li 
@@ -51,7 +66,6 @@
           </ul>
         </aside>
 
-        <!-- 右侧内容区 -->
         <main class="main-content" ref="scrollContainer" @scroll="handleScroll">
           <div class="content-inner">
             <div 
@@ -62,10 +76,8 @@
             >
               <h3 class="section-title">{{ section.title }}</h3>
               
-              <!-- 普通 Markdown 内容 -->
               <div v-if="section.type === 'markdown'" class="markdown-body" v-html="renderMarkdown(section.content)"></div>
 
-              <!-- 科研平台双栏特殊布局 -->
               <div v-else-if="section.type === 'platform'">
                 <p class="mission-lead">{{ section.lead }}</p>
                 <div class="platform-grid">
@@ -91,7 +103,6 @@
               </div>
             </div>
 
-            <!-- 底部提示 -->
             <div class="footer-nav">
               <p class="more-hint">更多内容敬请期待</p>
             </div>
@@ -111,32 +122,194 @@ const currentCollege = ref(null)
 const activeSection = ref('')
 const scrollContainer = ref(null)
 
+// ============ 大学城校区 13 个院系 ============
 const colleges = ref([
   { id: "software", name: "软件学院", icon: "💻", slogan: "Code is Law · 编织未来" },
-  { id: "mech", name: "机械与汽车", icon: "⚙️", slogan: "Precision & Power · 驱动世界" },
-  { id: "arch", name: "建筑学院", icon: "🏛️", slogan: "Form Follows Function · 构筑空间" },
-  { id: "ee", name: "电子与信息", icon: "⚡", slogan: "Connecting the World · 敏捷触达" },
-  { id: "chem", name: "化学与化工", icon: "⚗️", slogan: "Transmutation of Matter · 探索本质" },
-  { id: "bbt", name: "百步梯学院", icon: "🎓", slogan: "Step by Step · 拾级而上" }
+  { id: "cs", name: "计算机科学与工程学院", icon: "🖥️", slogan: "Compute the World · 智算未来" },
+  { id: "econ", name: "经济与金融学院", icon: "💹", slogan: "Finance the Future · 经世济民" },
+  { id: "law", name: "法学院（知识产权学院）", icon: "⚖️", slogan: "Justice & Knowledge · 法安天下" },
+  { id: "bio", name: "生物科学与工程学院", icon: "🧬", slogan: "Life Science · 探索生命" },
+  { id: "env", name: "环境与能源学院", icon: "🌱", slogan: "Green & Sustainable · 环能共生" },
+  { id: "news", name: "新闻与传播学院", icon: "📡", slogan: "Media & Communication · 传播真相" },
+  { id: "design", name: "设计学院", icon: "🎨", slogan: "Design Thinking · 设计赋能" },
+  { id: "art", name: "艺术学院", icon: "🎭", slogan: "Art & Expression · 艺以载道" },
+  { id: "medicine", name: "医学院", icon: "🏥", slogan: "Healing Science · 医者仁心" },
+  { id: "tourism", name: "旅游管理系", icon: "🗺️", slogan: "Explore & Manage · 游知天下" },
+  { id: "ebusiness", name: "电子商务系", icon: "🛒", slogan: "Digital Commerce · 商联万物" },
+  { id: "intl", name: "国际教育学院", icon: "🌐", slogan: "Global Learning · 融通中外" }
 ])
 
+// ============ 五山校区 17 个院系 ============
+const wushanColleges = ref([
+  { id: "mech", name: "机械与汽车工程学院", icon: "⚙️", slogan: "Precision & Power · 驱动世界" },
+  { id: "arch", name: "建筑学院", icon: "🏛️", slogan: "Form Follows Function · 构筑空间" },
+  { id: "civil", name: "土木与交通学院", icon: "🌉", slogan: "Build the Future · 筑基通达" },
+  { id: "ee", name: "电子与信息学院", icon: "⚡", slogan: "Connecting the World · 敏捷触达" },
+  { id: "mse", name: "材料科学与工程学院", icon: "🔬", slogan: "Materials Matter · 塑造可能" },
+  { id: "chem", name: "化学与化工学院", icon: "⚗️", slogan: "Transmutation of Matter · 探索本质" },
+  { id: "light", name: "轻工科学与工程学院", icon: "📄", slogan: "From Fiber to Future · 轻工智造" },
+  { id: "food", name: "食品科学与工程学院", icon: "🍎", slogan: "Science of Sustenance · 食安天下" },
+  { id: "math", name: "数学学院", icon: "📐", slogan: "Logic & Abstraction · 数往知来" },
+  { id: "physics", name: "物理与光电学院", icon: "🔭", slogan: "Light & Matter · 格物致知" },
+  { id: "automation", name: "自动化科学与工程学院", icon: "🤖", slogan: "Sense & Control · 自动赋能" },
+  { id: "power", name: "电力学院", icon: "🔌", slogan: "Power the World · 电亮未来" },
+  { id: "business", name: "工商管理学院", icon: "📊", slogan: "Business & Beyond · 商以载道" },
+  { id: "public", name: "公共管理学院", icon: "🏛️", slogan: "Public Service · 公为天下" },
+  { id: "marx", name: "马克思主义学院", icon: "📕", slogan: "Theory & Practice · 真理之光" },
+  { id: "foreign", name: "外国语学院", icon: "🌐", slogan: "Language Connects · 语通世界" },
+  { id: "sport", name: "体育学院", icon: "🏃", slogan: "Sport & Health · 健体铸魂" }
+])
+
+// ============ 通用空模板 ============
+const createEmptySections = (sectionTitle = "学科实力") => [
+  { id: "history", title: "发展历程", type: "markdown", content: "> 待填充" },
+  { id: "strength", title: sectionTitle, type: "markdown", content: "> 待填充" },
+  { id: "platform", title: "科研平台", type: "platform", lead: "待填充", leftTitle: "国家级/省部级平台", rightTitle: "校企/产业合作", platformsLeft: ["待填充"], platformsRight: ["待填充"] },
+  { id: "recommend", title: "专业好用东西推荐", type: "markdown", content: "> 待填充" },
+  { id: "share", title: "专业内容分享", type: "markdown", content: "> 待填充" }
+]
+
+// ============ 学院详情数据 ============
 const collegeData = {
+  // ==================== 大学城校区 ====================
   software: {
     name: "软件学院",
     sections: [
-      { id: "history", title: "发展历程", type: "markdown", content: "- **2026年**：广东省工业软件人才培养试点高校\n- **2025年**：获ZHGC首批工业软件人才培养综合改革试点高校项目\n- **2021年**：通过软件工程教育专业认证\n- **2019年**：国家一流本科专业建设点\n- **2011年**：获软件工程一级学科博士点\n- **2001年**：软件学院成立，首批国家示范性软件学院之一" },
-      { id: "direction", title: "方向", type: "markdown", content: "勇担自主软件报国使命\n\n- **工业软件：纳入国家关键核心技术攻关**  \n  聚焦工业软件，破解高端依赖问题，推动产业自主可控发展，为新型工业化提供核心支撑。\n- **基础软件：鸿蒙等国产操作系统从“可用”到“好用”**  \n  推动国产操作系统从政企落地迈向好用，提升国产桌面系统、数据库等市场份额与生态成熟度。\n- **AI软件：智能体、大模型、开源成为热点**  \n  推动AI软件规模化商业化应用，强调创新与治理并重，繁荣AI软件生态。\n- **信创+AI：自主可控软件底座+AI融合**  \n  将自主可控软件底座与AI融合，赋能千行百业智能化升级，支撑数字中国建设。" },
+      { id: "history", title: "发展历程", type: "markdown", content: "- **2001年**：软件学院成立，首批国家示范性软件学院之一\n- **2011年**：获软件工程一级学科博士点\n- **2019年**：国家一流本科专业建设点\n- **2021年**：通过软件工程教育专业认证\n- **2025年**：获ZHGC首批工业软件人才培养综合改革试点高校项目\n- **2026年**：广东省工业软件人才培养试点高校" },
+      { id: "strength", title: "方向", type: "markdown", content: "勇担自主软件报国使命\n\n- **工业软件**：聚焦工业软件，破解高端依赖问题，推动产业自主可控发展。\n- **基础软件**：推动国产操作系统从“可用”到“好用”，提升市场份额与生态成熟度。\n- **AI软件**：推动AI软件规模化商业化应用，繁荣AI软件生态。\n- **信创+AI**：自主可控软件底座与AI融合，赋能千行百业智能化升级。" },
       { id: "platform", title: "科研平台", type: "platform", lead: "7个省部级科研平台、11个校企联合实验室", leftTitle: "科研平台", rightTitle: "校企联合实验室", platformsLeft: ["大数据与智能机器人教育部重点实验室", "跨媒体大数据与机器智能广东省普通高校重点实验室", "广东省多媒体智能营销工程技术研究中心", "广东省软件开发与服务工程技术研究中心", "广州市机器人软件及复杂信息处理重点实验室"], platformsRight: ["金山办公-华南理工大学联合实验室", "广州思迈特软件-自然语言分析联合实验室", "华南理工大学-广物中南智慧物联联合实验室", "智能无人系统数字协同创新联合实验室", "产业数据创新应用联合实验室"] },
       { id: "recommend", title: "专业好用东西推荐", type: "markdown", content: "> 待填充" },
       { id: "share", title: "专业内容分享", type: "markdown", content: "> 待填充" }
     ]
   },
+  cs: {
+    name: "计算机科学与工程学院",
+    sections: [
+      { id: "history", title: "发展历程", type: "markdown", content: "- **1958年**：开始计算机科学研究工作，研制华南地区第一台模拟式电子计算机\n- **1960年**：设立计算机专业\n- **1981年**：成立计算机科学与工程系\n- **2001年**：成立计算机科学与工程学院\n- **2019年**：计算机科学与技术专业入选国家一流专业\n- **2026年**：计算机学科进入全球ESI前0.34‰" },
+      { id: "strength", title: "学科实力", type: "markdown", content: "- **计算机科学与技术**：国家一流专业、国家特色专业、广东省重点学科\n- **网络工程**：国家特色专业、广东省一流专业\n- **信息安全**：广东省一流专业\n- 拥有计算机科学与技术一级学科博士学位授权点及博士后流动站" },
+      { id: "platform", title: "科研平台", type: "platform", lead: "教育部工程研究中心1个、省级重点实验室2个、省级工程中心4个", leftTitle: "部省级平台", rightTitle: "科研团队与成果", platformsLeft: ["教育部工程研究中心", "广东省重点实验室（2个）", "广东省工程中心（4个）"], platformsRight: ["科技部重点领域创新团队1个", "10个学术科研团队", "近三年合同经费1.17亿元"] },
+      { id: "recommend", title: "专业好用东西推荐", type: "markdown", content: "> 待填充" },
+      { id: "share", title: "专业内容分享", type: "markdown", content: "> 待填充" }
+    ]
+  },
+  econ: {
+    name: "经济与金融学院",
+    sections: [
+      { id: "history", title: "发展历程", type: "markdown", content: "- **1982年**：前身管理工程系成立\n- **2004年**：原工商管理学院应用经济学系、金融系组建经济与贸易学院\n- 后调整为经济与金融学院" },
+      { id: "strength", title: "学科特色", type: "markdown", content: "- 以应用经济学为核心，涵盖经济学、金融学、金融科技、国际经济与贸易等本科专业\n- 依托华工工科优势，注重金融工程与数量经济分析\n- 与区域经济发展紧密结合，服务粤港澳大湾区金融产业" },
+      { id: "platform", title: "科研平台", type: "platform", lead: "金融工程研究中心等研究平台", leftTitle: "省级研究基地", rightTitle: "特色平台", platformsLeft: ["金融工程研究中心（广东省人文社科重点研究基地）"], platformsRight: ["跨境金融创新研究中心（广东省普通高校特色新型智库）"] },
+      { id: "recommend", title: "专业好用东西推荐", type: "markdown", content: "> 待填充" },
+      { id: "share", title: "专业内容分享", type: "markdown", content: "> 待填充" }
+    ]
+  },
+  law: {
+    name: "法学院（知识产权学院）",
+    sections: [
+      { id: "history", title: "发展历程", type: "markdown", content: "- **2004年**：华南理工大学法学院正式成立\n- 与知识产权学院合署办公，实行“两个牌子、一套人马”管理\n- 设法学和知识产权两个本科专业" },
+      { id: "strength", title: "学科特色", type: "markdown", content: "- **法学**与**知识产权**双专业并行，突出理工科背景下的知识产权法特色\n- 依托华工工科优势，在专利法、科技法等领域形成差异化竞争力\n- 广东地方法制研究中心为省级研究基地" },
+      { id: "platform", title: "科研平台", type: "platform", lead: "省级人文社科研究基地", leftTitle: "省级基地", rightTitle: "特色方向", platformsLeft: ["广东地方法制研究中心"], platformsRight: ["知识产权法与科技法", "地方法治与区域治理"] },
+      { id: "recommend", title: "专业好用东西推荐", type: "markdown", content: "> 待填充" },
+      { id: "share", title: "专业内容分享", type: "markdown", content: "> 待填充" }
+    ]
+  },
+  bio: {
+    name: "生物科学与工程学院",
+    sections: [
+      { id: "history", title: "发展历程", type: "markdown", content: "- **2004年**：生物科学与工程学院成立，坐落于大学城校区\n- 由原食品与生物工程学院生物与制药工程系及相关学科组建而成\n- 设生物技术、生物工程、生物制药等本科专业" },
+      { id: "strength", title: "学科实力", type: "markdown", content: "- 依托华工工科优势，聚焦生物工程与生物制药应用方向\n- 广东省发酵与酶工程重点实验室为省级重点平台\n- 工业生物技术广东省教育厅重点实验室" },
+      { id: "platform", title: "科研平台", type: "platform", lead: "省级重点实验室及教育厅平台", leftTitle: "省级平台", rightTitle: "教育厅平台", platformsLeft: ["广东省发酵与酶工程重点实验室"], platformsRight: ["工业生物技术广东省教育厅重点实验室"] },
+      { id: "recommend", title: "专业好用东西推荐", type: "markdown", content: "> 待填充" },
+      { id: "share", title: "专业内容分享", type: "markdown", content: "> 待填充" }
+    ]
+  },
+  env: {
+    name: "环境与能源学院",
+    sections: [
+      { id: "history", title: "发展历程", type: "markdown", content: "- 由全国首批环境化工博士学位授予点基础上发展而来\n- 后由原环境科学与工程学院与化学与化工学院新能源研究中心组建而成\n- 经过近四十年发展，处于华南领先、国内一流地位" },
+      { id: "strength", title: "学科特色", type: "markdown", content: "- **环境科学与工程**：第四轮学科评估A-档\n- 设环境科学与工程、环境工程（全英班）等本科专业\n- 在工业聚集区污染控制、生态修复等方向特色突出" },
+      { id: "platform", title: "科研平台", type: "platform", lead: "教育部重点实验室及省级平台", leftTitle: "教育部平台", rightTitle: "省级平台", platformsLeft: ["工业聚集区污染控制与生态修复教育部重点实验室"], platformsRight: ["广东省能源高效清洁利用重点实验室", "污染控制与生态修复广东省教育厅重点实验室", "大气污染控制广东高校工程技术研究中心"] },
+      { id: "recommend", title: "专业好用东西推荐", type: "markdown", content: "> 待填充" },
+      { id: "share", title: "专业内容分享", type: "markdown", content: "> 待填充" }
+    ]
+  },
+  news: {
+    name: "新闻与传播学院",
+    sections: [
+      { id: "history", title: "发展历程", type: "markdown", content: "- **2004年**：新闻与传播学院成立\n- 由原人文社会科学学院相关学科组建而成\n- 设新闻学、广告学、传播学等本科专业" },
+      { id: "strength", title: "学科特色", type: "markdown", content: "- 建设“文科中的工科”，融合华工信息技术优势\n- 聚焦融合新闻、计算广告与品牌传播、视听传播等方向\n- 广东省公众健康风险监测与信息传播中心为省级特色智库" },
+      { id: "platform", title: "科研平台", type: "platform", lead: "省级特色新型智库", leftTitle: "省级平台", rightTitle: "研究方向", platformsLeft: ["广东省公众健康风险监测与信息传播中心"], platformsRight: ["融合新闻与数据新闻", "计算广告与品牌传播", "视听传播与新媒体"] },
+      { id: "recommend", title: "专业好用东西推荐", type: "markdown", content: "> 待填充" },
+      { id: "share", title: "专业内容分享", type: "markdown", content: "> 待填充" }
+    ]
+  },
+  design: {
+    name: "设计学院",
+    sections: [
+      { id: "history", title: "发展历程", type: "markdown", content: "- 由原机械与汽车工程学院工业设计与图学研究所、原艺术学院艺术设计系、原材料学院新型建筑材料与装饰设计专业组建而成\n- 设工业设计、环境设计、产品设计、服装与服饰设计等本科专业" },
+      { id: "strength", title: "学科特色", type: "markdown", content: "- **产品设计**：软科2026 A+专业，全国排名第8\n- 依托华工工科背景，突出设计与工程融合\n- 涵盖工业设计、环境设计、服装设计等多方向" },
+      { id: "platform", title: "科研平台", type: "platform", lead: "设计学科研与实践平台", leftTitle: "研究方向", rightTitle: "特色优势", platformsLeft: ["工业设计与图学", "艺术设计", "新型建筑材料与装饰设计"], platformsRight: ["产品设计全国A+", "设计与工程交叉融合", "粤港澳大湾区产业对接"] },
+      { id: "recommend", title: "专业好用东西推荐", type: "markdown", content: "> 待填充" },
+      { id: "share", title: "专业内容分享", type: "markdown", content: "> 待填充" }
+    ]
+  },
+  art: {
+    name: "艺术学院",
+    sections: [
+      { id: "history", title: "发展历程", type: "markdown", content: "- **2004年**：艺术学院成立\n- 前身为华南工大人文社会科学学院艺术系\n- 由原艺术学院音乐系、器乐系、声乐系、舞蹈系组成" },
+      { id: "strength", title: "学科特色", type: "markdown", content: "- 设音乐表演、音乐学、舞蹈表演、舞蹈学等本科专业\n- 依托理工科大学背景，注重艺术与科技融合\n- 广东省体育产业研究基地（艺术与体育交叉方向）" },
+      { id: "platform", title: "科研平台", type: "platform", lead: "艺术实践与研究平台", leftTitle: "省级基地", rightTitle: "实践平台", platformsLeft: ["广东省体育产业研究基地"], platformsRight: ["音乐表演实践中心", "舞蹈创作与展演平台"] },
+      { id: "recommend", title: "专业好用东西推荐", type: "markdown", content: "> 待填充" },
+      { id: "share", title: "专业内容分享", type: "markdown", content: "> 待填充" }
+    ]
+  },
+  medicine: {
+    name: "医学院",
+    sections: [
+      { id: "history", title: "发展历程", type: "markdown", content: "- **2015年**：医学院成立\n- 以本科教育为基础，以研究生教育为重点\n- 设临床医学、医学影像学等本科专业\n- 华南理工大学附属珠海妇儿医院为合作平台" },
+      { id: "strength", title: "学科实力", type: "markdown", content: "- 依托华工工科优势，发展医工交叉特色\n- 广东省生物医学工程重点实验室支撑\n- 母婴健康研究院为省级平台" },
+      { id: "platform", title: "科研平台", type: "platform", lead: "省级重点实验室及研究院", leftTitle: "省级平台", rightTitle: "附属医院", platformsLeft: ["广东省生物医学工程重点实验室", "母婴健康研究院"], platformsRight: ["华南理工大学附属珠海妇儿医院"] },
+      { id: "recommend", title: "专业好用东西推荐", type: "markdown", content: "> 待填充" },
+      { id: "share", title: "专业内容分享", type: "markdown", content: "> 待填充" }
+    ]
+  },
+  tourism: {
+    name: "旅游管理系",
+    sections: [
+      { id: "history", title: "发展历程", type: "markdown", content: "- **2004年**：新建旅游管理本科专业，后设立旅游管理系\n- 设旅游管理、会展经济与管理等本科专业" },
+      { id: "strength", title: "学科特色", type: "markdown", content: "- **旅游管理**：软科2026 A+专业，全国排名第5\n- 依托粤港澳大湾区文旅产业优势\n- 注重会展经济与旅游数字化方向" },
+      { id: "platform", title: "科研平台", type: "platform", lead: "文旅研究与实践平台", leftTitle: "研究方向", rightTitle: "产业对接", platformsLeft: ["旅游管理与规划", "会展经济与管理"], platformsRight: ["粤港澳大湾区文旅产业", "旅游数字化与智慧旅游"] },
+      { id: "recommend", title: "专业好用东西推荐", type: "markdown", content: "> 待填充" },
+      { id: "share", title: "专业内容分享", type: "markdown", content: "> 待填充" }
+    ]
+  },
+  ebusiness: {
+    name: "电子商务系",
+    sections: [
+      { id: "history", title: "发展历程", type: "markdown", content: "- 原电子商务学院，后并入经济与贸易学院，现为电子商务系\n- 设电子商务、物流工程、大数据管理与应用等本科专业" },
+      { id: "strength", title: "学科特色", type: "markdown", content: "- 融合计算机技术与管理科学，突出电商运营与数据分析\n- 依托华工工科背景，强化技术驱动的电商解决方案\n- 物流工程方向对接粤港澳大湾区供应链产业" },
+      { id: "platform", title: "科研平台", type: "platform", lead: "电商与物流研究平台", leftTitle: "研究方向", rightTitle: "实践平台", platformsLeft: ["电子商务运营与管理", "物流与供应链优化", "大数据管理与应用"], platformsRight: ["电商校企合作基地", "物流系统仿真实验室"] },
+      { id: "recommend", title: "专业好用东西推荐", type: "markdown", content: "> 待填充" },
+      { id: "share", title: "专业内容分享", type: "markdown", content: "> 待填充" }
+    ]
+  },
+  intl: {
+    name: "国际教育学院",
+    sections: [
+      { id: "history", title: "发展历程", type: "markdown", content: "- **2004年**：国际教育学院成立，集留学生招生、管理、汉语教学、中外合作办学于一体\n- 设汉语国际教育本科专业" },
+      { id: "strength", title: "培养特色", type: "markdown", content: "- 来华留学生教育与管理\n- 中外合作办学项目运营\n- 汉语国际教育与跨文化传播" },
+      { id: "platform", title: "科研平台", type: "platform", lead: "国际化教育平台", leftTitle: "教学平台", rightTitle: "合作项目", platformsLeft: ["汉语国际教育中心", "留学生管理服务平台"], platformsRight: ["中外合作办学项目", "国际交流交换项目"] },
+      { id: "recommend", title: "专业好用东西推荐", type: "markdown", content: "> 待填充" },
+      { id: "share", title: "专业内容分享", type: "markdown", content: "> 待填充" }
+    ]
+  },
+
+  // ==================== 五山校区 ====================
   mech: {
     name: "机械与汽车工程学院",
     sections: [
       { id: "history", title: "发展历程", type: "markdown", content: "- **2008年**：由原机械工程学院、工业装备与控制工程学院、汽车工程学院合并组建\n- **1972年**：车辆工程专业开始招生，国内最早涉足汽车人才培养的院校之一\n- **1952年**：全国院系调整，机械学科汇聚中南地区优质资源\n- **1918年**：办学渊源可追溯至广东省立第一甲种工业学校机械科" },
-      { id: "strength", title: "学科实力", type: "markdown", content: "全校规模最大的学院之一，机械工程学科评估A-\n\n- **机械工程：A-学科，国家级一流本科专业**  \n  全国第四轮学科评估机械工程获评A-，拥有机械工程一级学科博士点及博士后流动站，是华南地区智能制造高层次人才培养重镇。\n- **新能源汽车：行业“黄埔军校”**  \n  车辆工程专业深耕智能网联新能源汽车领域，与广汽、比亚迪、小鹏等龙头企业紧密合作，被誉为“新能源汽车的黄埔军校”。\n- **智能制造与机器人：九个创新研究中心**  \n  设有精密装备与智能机器人、智能电动汽车、工业人工智能、激光与增材制造等九个创新研究中心，覆盖智能制造全链条。" },
-      { id: "platform", title: "科研与教学平台", type: "platform", lead: "2个国家工程研究中心、22个省部级科研基地", leftTitle: "国家级平台", rightTitle: "省部级及教学平台", platformsLeft: ["国家工程研究中心（2个）", "国家工程实验室", "国家地方联合工程实验室（2个）", "国家级实验教学示范中心（3个）"], platformsRight: ["教育部创新团队（2个）", "广东省重点实验室", "广东省工程技术研究中心", "国家级一流本科课程（4门）"] },
+      { id: "strength", title: "学科实力", type: "markdown", content: "- **机械工程**：第四轮学科评估A-档，全校规模最大的学院之一\n- **机械电子工程**：软科2026 A+专业，全国排名第6\n- 拥有机械工程一级学科博士点及博士后流动站\n- 新能源汽车领域被誉为行业“黄埔军校”" },
+      { id: "platform", title: "科研平台", type: "platform", lead: "2个国家工程研究中心、22个省部级科研基地", leftTitle: "国家级平台", rightTitle: "省部级及教学平台", platformsLeft: ["国家工程研究中心（2个）", "国家工程实验室", "国家地方联合工程实验室（2个）", "国家级实验教学示范中心（3个）"], platformsRight: ["教育部创新团队（2个）", "广东省重点实验室（含广东省汽车工程重点实验室）", "广东省工程技术研究中心", "国家级一流本科课程（4门）"] },
       { id: "recommend", title: "专业好用东西推荐", type: "markdown", content: "> 待填充" },
       { id: "share", title: "专业内容分享", type: "markdown", content: "> 待填充" }
     ]
@@ -144,9 +317,19 @@ const collegeData = {
   arch: {
     name: "建筑学院",
     sections: [
-      { id: "history", title: "发展历程", type: "markdown", content: "- **1932年**：始于勷勤大学，为中国最早建立的建筑学科之一，建筑教育从未间断\n- **1981年**：成为第一批建筑学博士点\n- **至今**：中国建筑“老八校”之一，岭南建筑学派发源地与中坚力量" },
-      { id: "feature", title: "学科特色", type: "markdown", content: "立足岭南，突出亚热带地域特色\n\n- **岭南建筑学派：六位院士、十五位设计大师**  \n  培养了莫伯治、容柏生、何镜堂等六位院士及十五位全国工程勘察设计大师，设计作品包括上海世博会中国馆、侵华日军南京大屠杀遇难同胞纪念馆扩建工程等国家级标志项目。\n- **亚热带建筑科学：全国重点实验室**  \n  拥有亚热带建筑与城市科学全国重点实验室，在亚热带建筑设计、城市规划、岭南风景园林与古建筑保护等方面特色突出，蜚声中外。\n- **学研产一体化：设计院深度联动**  \n  依托华南理工大学建筑设计研究院等平台，构建从理论到实践的全方位培养体系，学生在国际太阳能十项全能竞赛中获总冠军。" },
-      { id: "platform", title: "学科平台", type: "platform", lead: "建筑学、城乡规划、风景园林三个国家级一流本科专业", leftTitle: "国家级平台", rightTitle: "学科与人才", platformsLeft: ["亚热带建筑与城市科学全国重点实验室", "国家级虚拟仿真实验教学中心", "建筑学科首个“111”创新引智基地", "《南方建筑》编辑部"], platformsRight: ["中国科学院院士1人、中国工程院院士1人", "全国工程勘察设计大师3人", "国家级教学团队", "国家卓越工程师团队"] },
+      { id: "history", title: "发展历程", type: "markdown", content: "- **1932年**：始于勷勤大学，为中国最早建立的建筑学科之一，建筑教育从未间断\n- **1981年**：成为第一批建筑学博士点\n- 中国建筑“老八校”之一，岭南建筑学派发源地与中坚力量" },
+      { id: "strength", title: "学科特色", type: "markdown", content: "- **建筑学**：第四轮学科评估A-档，软科2026 A+专业全国第5\n- 设建筑学、城乡规划、风景园林三个本科专业\n- 岭南建筑学派：培养了莫伯治、容柏生、何镜堂等院士及设计大师" },
+      { id: "platform", title: "科研平台", type: "platform", lead: "全国重点实验室及国家级平台", leftTitle: "国家级平台", rightTitle: "学科与人才", platformsLeft: ["亚热带建筑科学国家重点实验室", "国家级虚拟仿真实验教学中心", "建筑学科首个“111”创新引智基地", "《南方建筑》编辑部"], platformsRight: ["中国科学院院士1人、中国工程院院士1人", "全国工程勘察设计大师3人", "国家级教学团队", "国家卓越工程师团队"] },
+      { id: "recommend", title: "专业好用东西推荐", type: "markdown", content: "> 待填充" },
+      { id: "share", title: "专业内容分享", type: "markdown", content: "> 待填充" }
+    ]
+  },
+  civil: {
+    name: "土木与交通学院",
+    sections: [
+      { id: "history", title: "发展历程", type: "markdown", content: "- 华南理工大学土木与交通学院为企业家、工程师的摇篮\n- 为我国土木工程、交通运输、航空航天、船舶工业、水利等行业培养大批人才\n- 设土木工程、智能建造、水务工程、交通运输、交通工程、船舶与海洋工程等本科专业" },
+      { id: "strength", title: "学科实力", type: "markdown", content: "- **水务工程**：软科2026 A+专业，全国排名第2\n- 涵盖土木、交通、水利、船舶多学科方向\n- 现代道路工程广东高校工程技术研究中心为省级平台" },
+      { id: "platform", title: "科研平台", type: "platform", lead: "省级工程技术研究中心", leftTitle: "省级平台", rightTitle: "研究方向", platformsLeft: ["现代道路工程广东高校工程技术研究中心", "广东省船舶与海洋工程技术研究开发中心"], platformsRight: ["土木工程与智能建造", "交通运输与智慧交通", "船舶与海洋工程"] },
       { id: "recommend", title: "专业好用东西推荐", type: "markdown", content: "> 待填充" },
       { id: "share", title: "专业内容分享", type: "markdown", content: "> 待填充" }
     ]
@@ -154,9 +337,19 @@ const collegeData = {
   ee: {
     name: "电子与信息学院",
     sections: [
-      { id: "history", title: "发展历程", type: "markdown", content: "- **2002年**：由原无线电系、无线电与自动控制研究所等组建新的电子与信息学院\n- **1988年**：通信与电子系统获首批国家重点学科（华南地区唯一）\n- **1952年**：前身华南工学院无线电系创建，奠基人为著名电子学专家冯秉铨教授" },
-      { id: "direction", title: "研究方向", type: "markdown", content: "围绕信息探测、传输、处理与服务，聚焦国家重大战略\n\n- **移动超声探测：国家级工程技术研究中心**  \n  拥有国家移动超声探测工程技术研究中心，在移动超声传感与探测、声电融合网络等方向形成鲜明特色，成果应用于多个行业。\n- **空天地海一体化网络**  \n  在无线通信、水声通信、空天地海一体化网络等方向深入研究，与华为等龙头企业深度合作，成果实现大规模应用。\n- **人工智能与人体数据科学**  \n  涵盖机器学习、模式识别、人体感知与跨媒体智能、人工智能医疗等交叉领域，拥有广东省人体数据科学工程技术研究中心。" },
-      { id: "platform", title: "科研与产业平台", type: "platform", lead: "1个国家级工程中心、7个省部级重点实验室", leftTitle: "国家级及省部级平台", rightTitle: "产业合作", platformsLeft: ["国家移动超声探测工程技术研究中心", "近距离无线通信与网络教育部工程研究中心", "短距离无线探测与通信广东省重点实验室", "毫米波与太赫兹广东省重点实验室"], platformsRight: ["华为、TCL、中兴通讯联合实习基地", "中国移动、中国电信、中国联通合作", "国家集成电路人才培养基地", "中法菁英班（3+2信息工程）"] },
+      { id: "history", title: "发展历程", type: "markdown", content: "- **1952年**：前身华南工学院无线电系创建，奠基人为著名电子学专家冯秉铨教授\n- **1988年**：通信与电子系统获首批国家重点学科（华南地区唯一）\n- **2002年**：由原无线电系、无线电与自动控制研究所等组建新的电子与信息学院" },
+      { id: "strength", title: "研究方向", type: "markdown", content: "- 拥有信息与通信工程、电子科学与技术2个一级学科博士点\n- 国家级人才培养基地3个、国家级科研基地1个\n- 与华为、TCL、中兴通讯等龙头企业深度合作" },
+      { id: "platform", title: "科研与产业平台", type: "platform", lead: "1个国家级科研基地、7个省部级科研基地", leftTitle: "国家级及省部级平台", rightTitle: "产业合作", platformsLeft: ["国家移动超声探测工程技术研究中心", "近距离无线通信与网络教育部工程研究中心", "广东省短距离无线探测与通信重点实验室", "广东省无线通信网络与终端教育厅重点实验室"], platformsRight: ["华为、TCL、中兴通讯联合实习基地", "中国移动、中国电信、中国联通合作", "国家集成电路人才培养基地", "中法菁英班（3+2信息工程）"] },
+      { id: "recommend", title: "专业好用东西推荐", type: "markdown", content: "> 待填充" },
+      { id: "share", title: "专业内容分享", type: "markdown", content: "> 待填充" }
+    ]
+  },
+  mse: {
+    name: "材料科学与工程学院",
+    sections: [
+      { id: "history", title: "发展历程", type: "markdown", content: "- 历史可追溯至二十世纪五十年代原华南工学院相关传统优势专业\n- 致力成为“具有一定国际影响的材料领域教育与研究机构”\n- 材料学科ESI全球排名曾进入前0.79‰（2017年）" },
+      { id: "strength", title: "学科实力", type: "markdown", content: "- **材料科学与工程**：第四轮学科评估A-档，ESI全球前1‰\n- **生物材料**：软科2026 A+专业，全国排名第1\n- **功能材料**：软科2026 A+专业，全国排名第2\n- 拥有材料科学与工程、生物医学工程2个一级学科博士点及2个博士后流动站" },
+      { id: "platform", title: "科研平台", type: "platform", lead: "国家级及省部级科研平台", leftTitle: "国家级平台", rightTitle: "省部级平台", platformsLeft: ["发光材料与器件国家重点实验室", "国家金属材料近净成形工程技术研究中心", "国家人体组织功能重建工程技术研究中心", "国家工程实验室（植入医疗器械等）"], platformsRight: ["教育部重点实验室（特种功能材料等）", "广东省金属新材料制备与成形重点实验室", "广东省高性能与功能高分子材料重点实验室", "广东省功能材料工程技术研究开发中心"] },
       { id: "recommend", title: "专业好用东西推荐", type: "markdown", content: "> 待填充" },
       { id: "share", title: "专业内容分享", type: "markdown", content: "> 待填充" }
     ]
@@ -164,25 +357,126 @@ const collegeData = {
   chem: {
     name: "化学与化工学院",
     sections: [
-      { id: "history", title: "发展历程", type: "markdown", content: "- **2008年**：学校学科调整，成立化学与化工学院\n- **1952年**：全国院系调整，中南地区多所大学化工系合并组建华南工学院化工系\n- **1918年**：化学专业源头可追溯至广东省立第一甲种工业学校" },
-      { id: "advantage", title: "学科优势", type: "markdown", content: "化学ESI全球万分之一，两度入选“双一流”\n\n- **化学：ESI全球万分之一，双一流学科**  \n  化学学科ESI排名进入全球万分之一，为国际顶尖学科，2017年和2022年两度入选“双一流”建设学科。\n- **化学工程与技术：教育部A-学科**  \n  化学工程与技术是学校工程学ESI全球万分之一的主要贡献者，教育部学科评估A-，拥有两个一级学科博士点及博士后流动站。\n- **顶刊突破：Science主刊论文**  \n  2018年以第一作者单位在《SCIENCE》主刊发表论文（学校首篇），近三年在Science、Nature、Cell子刊发表论文18篇。" },
-      { id: "platform", title: "科研平台", type: "platform", lead: "12个省部级重点科研平台", leftTitle: "重点实验室", rightTitle: "工程中心", platformsLeft: ["教育部传热强化与过程节能重点实验室", "广东省绿色化学产品技术重点实验室", "广东省燃料电池技术重点实验室", "广东省功能分子工程重点实验室"], platformsRight: ["广东省热能高效储存与利用工程技术研究中心", "广东省生物医学传热工程技术研究中心", "广东省电化学能源工程技术研究中心", "广东省先进绝缘涂料工程技术研究中心"] },
+      { id: "history", title: "发展历程", type: "markdown", content: "- **1952年**：全国院系调整，中南地区多所大学化工系合并组建华南工学院化工系\n- **2008年**：学校学科调整，成立化学与化工学院\n- **1918年**：化学专业源头可追溯至广东省立第一甲种工业学校" },
+      { id: "strength", title: "学科优势", type: "markdown", content: "- **化学**：ESI全球前1‰，双一流建设学科\n- **化学工程与技术**：第四轮学科评估A-档，双一流支撑学科\n- **应用化学**：软科2026 A+专业，全国排名第6\n- 拥有化学和化学工程与技术两个一级学科博士点" },
+      { id: "platform", title: "科研平台", type: "platform", lead: "教育部重点实验室及省级平台", leftTitle: "教育部/省级重点实验室", rightTitle: "工程中心", platformsLeft: ["传热强化与过程节能教育部重点实验室", "广东省绿色化学产品技术重点实验室", "广东省燃料电池技术重点实验室", "广东省功能分子工程重点实验室"], platformsRight: ["广东省绿色精细化学产品工程技术研究开发中心", "广东省生物医学传热工程技术研究中心", "广东省电化学能源工程技术研究中心", "广东省先进绝缘涂料工程技术研究中心"] },
       { id: "recommend", title: "专业好用东西推荐", type: "markdown", content: "> 待填充" },
       { id: "share", title: "专业内容分享", type: "markdown", content: "> 待填充" }
     ]
   },
-  bbt: {
-    name: "百步梯创新学院",
+  light: {
+    name: "轻工科学与工程学院",
     sections: [
-      { id: "history", title: "发展历程", type: "markdown", content: "- **2026年**：增设拔尖创新人才培养新班型“骐骥班”\n- **2025年**：进入实体化运行阶段，设立工科试验班（院士特色班）等4个班型\n- **2021年**：入选教育部基础学科拔尖学生培养基地\n- **2020年**：百步梯创新学院成立" },
-      { id: "feature", title: "培养特色", type: "markdown", content: "汇聚优质资源，培养“三力”卓越的“三创型”拔尖人才\n\n- **顶尖师资聚合：院士、杰青担任班主任**  \n  遴选院士、长江学者、国家杰青等高层次人才担任班主任，定期举办“百咖争鸣”“百川讲坛”系列讲座，强化科学家精神感召与学术引领。\n- **一生一导师，自由分流**  \n  实施“未来学者养成计划”，打造“璞玉-琢玉-未来学者”进阶式科研项目体系，专业分流按学生意愿自由选择，第四、第六学期进行阶段考核。\n- **高深知识进阶：重数理、重思维、重交叉**  \n  构建具有“三重”特色的人才培养方案，开设新生先导课、研讨课、训练营，实现思政教育、科研训练、国际化“四年不断线”。" },
-      { id: "platform", title: "培养体系", type: "platform", lead: "“百步梯攀登者”一体化培养体系", leftTitle: "核心计划", rightTitle: "班型与荣誉", platformsLeft: ["顶尖师资聚合计划", "高深知识进阶计划", "未来学者养成计划", "培根铸魂引领计划"], platformsRight: ["工科试验班（院士特色班）", "化学类拔尖基地班", "计算机科学与技术拔尖基地班", "骐骥班（2026年新增）", "百步梯荣誉学位项目"] },
+      { id: "history", title: "发展历程", type: "markdown", content: "- **2015年底**：从原轻工与食品学院分离组建，是全校最年轻的学院之一\n- 下设轻化工程专业\n- 办学历史可追溯至1952年" },
+      { id: "strength", title: "学科实力", type: "markdown", content: "- **轻工技术与工程**：第四轮学科评估A+档（全国排名第一）\n- **轻化工程**：软科2026 A+专业，全国排名第1\n- 拥有制浆造纸工程国家重点实验室支撑" },
+      { id: "platform", title: "科研平台", type: "platform", lead: "国家重点实验室及省级工程中心", leftTitle: "国家级平台", rightTitle: "省部级平台", platformsLeft: ["制浆造纸工程国家重点实验室", "造纸与污染控制国家工程研究中心"], platformsRight: ["广东省造纸技术与装备公共实验室", "广东省植物纤维材料重点实验室"] },
+      { id: "recommend", title: "专业好用东西推荐", type: "markdown", content: "> 待填充" },
+      { id: "share", title: "专业内容分享", type: "markdown", content: "> 待填充" }
+    ]
+  },
+  food: {
+    name: "食品科学与工程学院",
+    sections: [
+      { id: "history", title: "发展历程", type: "markdown", content: "- **2015年底**：从原轻工与食品学院分离组建\n- 办学历史可追溯至1952年，是我国食品科学与工程领域的重要人才培养基地" },
+      { id: "strength", title: "学科实力", type: "markdown", content: "- **食品科学与工程**：第四轮学科评估A-档\n- **食品科学与工程**：软科2026 A+专业，全国排名第4\n- 建有食品科学与工程一级学科博士点及博士后流动站" },
+      { id: "platform", title: "科研平台", type: "platform", lead: "国家级及省部级科研平台", leftTitle: "国家级平台", rightTitle: "省部级平台", platformsLeft: ["小麦和玉米深加工国家工程实验室（分中心）", "国家农产品加工技术研发专业中心"], platformsRight: ["广东省天然产物绿色加工与产品安全重点实验室", "广东省食品绿色加工与营养调控工程技术研究中心"] },
+      { id: "recommend", title: "专业好用东西推荐", type: "markdown", content: "> 待填充" },
+      { id: "share", title: "专业内容分享", type: "markdown", content: "> 待填充" }
+    ]
+  },
+  math: {
+    name: "数学学院",
+    sections: [
+      { id: "history", title: "发展历程", type: "markdown", content: "- **2004年**：数学科学学院成立\n- 其历史可追溯至1952年建校初期的数学教研组\n- 2016年正式更名为数学学院" },
+      { id: "strength", title: "学科实力", type: "markdown", content: "- **数学与应用数学**：国家级一流本科专业建设点\n- **信息与计算科学**：广东省一流本科专业\n- 拥有数学一级学科博士点及博士后流动站\n- 数学学科ESI全球排名前1%" },
+      { id: "platform", title: "科研平台", type: "platform", lead: "省级重点实验室及研究基地", leftTitle: "省级平台", rightTitle: "研究基地", platformsLeft: ["广东省大数据与计算重点实验室"], platformsRight: ["广东省普通高校工程技术研究中心", "统计与大数据研究中心"] },
+      { id: "recommend", title: "专业好用东西推荐", type: "markdown", content: "> 待填充" },
+      { id: "share", title: "专业内容分享", type: "markdown", content: "> 待填充" }
+    ]
+  },
+  physics: {
+    name: "物理与光电学院",
+    sections: [
+      { id: "history", title: "发展历程", type: "markdown", content: "- **2014年**：由原理学院物理系、光电系等组建物理与光电学院\n- 办学历史可追溯至1952年建校初期\n- 设应用物理学、光电信息科学与工程等本科专业" },
+      { id: "strength", title: "学科实力", type: "markdown", content: "- **光电信息科学与工程**：国家级一流本科专业、软科2026 A专业\n- **应用物理学**：广东省一流本科专业\n- 物理学进入ESI全球排名前1%" },
+      { id: "platform", title: "科研平台", type: "platform", lead: "省级重点实验室及工程中心", leftTitle: "省级平台", rightTitle: "研究基地", platformsLeft: ["广东省光电技术重点实验室", "广东省光纤激光器工程技术研究中心"], platformsRight: ["广州市光电技术重点实验室", "光学与光电子研究中心"] },
+      { id: "recommend", title: "专业好用东西推荐", type: "markdown", content: "> 待填充" },
+      { id: "share", title: "专业内容分享", type: "markdown", content: "> 待填充" }
+    ]
+  },
+  automation: {
+    name: "自动化科学与工程学院",
+    sections: [
+      { id: "history", title: "发展历程", type: "markdown", content: "- **2002年**：自动化科学与工程学院成立\n- 由原自动控制工程系及相关学科组建\n- 设自动化、智能科学与技术等本科专业" },
+      { id: "strength", title: "学科实力", type: "markdown", content: "- **控制科学与工程**：第四轮学科评估B+档，广东省重点学科\n- **自动化**：国家级一流本科专业、国家特色专业\n- 拥有控制科学与工程一级学科博士点及博士后流动站" },
+      { id: "platform", title: "科研平台", type: "platform", lead: "省级重点实验室及工程中心", leftTitle: "省级平台", rightTitle: "研究基地", platformsLeft: ["广东省智能控制与优化重点实验室", "广东省自动化工程技术研究中心"], platformsRight: ["广州市自动化重点实验室", "机器人及自动化研究中心"] },
+      { id: "recommend", title: "专业好用东西推荐", type: "markdown", content: "> 待填充" },
+      { id: "share", title: "专业内容分享", type: "markdown", content: "> 待填充" }
+    ]
+  },
+  power: {
+    name: "电力学院",
+    sections: [
+      { id: "history", title: "发展历程", type: "markdown", content: "- **2004年**：电力学院成立\n- 由原电力工程系及相关学科组建\n- 设电气工程及其自动化、能源与动力工程等本科专业" },
+      { id: "strength", title: "学科实力", type: "markdown", content: "- **电气工程**：第四轮学科评估B档，广东省重点学科\n- **电气工程及其自动化**：国家级一流本科专业、国家特色专业\n- 拥有电气工程一级学科博士点及博士后流动站" },
+      { id: "platform", title: "科研平台", type: "platform", lead: "省级重点实验室及工程中心", leftTitle: "省级平台", rightTitle: "研究基地", platformsLeft: ["广东省智能电网重点实验室", "广东省电力工程技术研究中心"], platformsRight: ["广州市电力系统重点实验室", "新能源与智能电网研究中心"] },
+      { id: "recommend", title: "专业好用东西推荐", type: "markdown", content: "> 待填充" },
+      { id: "share", title: "专业内容分享", type: "markdown", content: "> 待填充" }
+    ]
+  },
+  business: {
+    name: "工商管理学院",
+    sections: [
+      { id: "history", title: "发展历程", type: "markdown", content: "- **1982年**：管理工程系成立\n- **2004年**：组建工商管理学院\n- 设工商管理、会计学、市场营销等本科专业" },
+      { id: "strength", title: "学科实力", type: "markdown", content: "- **工商管理**：第四轮学科评估A-档，广东省重点学科\n- **工商管理**：国家级一流本科专业\n- 拥有工商管理一级学科博士点及博士后流动站\n- 获得AACSB、EQUIS等国际商学院认证" },
+      { id: "platform", title: "科研平台", type: "platform", lead: "省级研究基地及国际认证", leftTitle: "省级平台", rightTitle: "国际认证与合作", platformsLeft: ["广东省普通高校人文社科重点研究基地", "华南理工大学中国企业战略管理研究中心"], platformsRight: ["AACSB国际认证", "EQUIS国际认证", "与多所国际知名商学院合作"] },
+      { id: "recommend", title: "专业好用东西推荐", type: "markdown", content: "> 待填充" },
+      { id: "share", title: "专业内容分享", type: "markdown", content: "> 待填充" }
+    ]
+  },
+  public: {
+    name: "公共管理学院",
+    sections: [
+      { id: "history", title: "发展历程", type: "markdown", content: "- **2004年**：公共管理学院成立\n- 由原人文社会科学学院相关学科组建\n- 设行政管理、土地资源管理、社会保障等本科专业" },
+      { id: "strength", title: "学科实力", type: "markdown", content: "- **公共管理**：第四轮学科评估B档\n- **行政管理**：广东省一流本科专业\n- 拥有公共管理一级学科博士点及博士后流动站" },
+      { id: "platform", title: "科研平台", type: "platform", lead: "省级研究基地及智库", leftTitle: "省级平台", rightTitle: "智库建设", platformsLeft: ["广东省普通高校人文社科重点研究基地", "广东社会治理研究中心"], platformsRight: ["广东省特色新型智库", "粤港澳大湾区社会治理研究中心"] },
+      { id: "recommend", title: "专业好用东西推荐", type: "markdown", content: "> 待填充" },
+      { id: "share", title: "专业内容分享", type: "markdown", content: "> 待填充" }
+    ]
+  },
+  marx: {
+    name: "马克思主义学院",
+    sections: [
+      { id: "history", title: "发展历程", type: "markdown", content: "- **2004年**：马克思主义学院成立\n- 由原社会科学系及相关学科组建\n- 承担全校思想政治理论课教学任务" },
+      { id: "strength", title: "学科实力", type: "markdown", content: "- **马克思主义理论**：广东省重点学科\n- 拥有马克思主义理论一级学科博士点\n- 广东省重点马克思主义学院" },
+      { id: "platform", title: "科研平台", type: "platform", lead: "省级研究基地", leftTitle: "省级平台", rightTitle: "研究中心", platformsLeft: ["广东省中国特色社会主义理论体系研究中心华工基地"], platformsRight: ["马克思主义理论与思想政治教育研究中心"] },
+      { id: "recommend", title: "专业好用东西推荐", type: "markdown", content: "> 待填充" },
+      { id: "share", title: "专业内容分享", type: "markdown", content: "> 待填充" }
+    ]
+  },
+  foreign: {
+    name: "外国语学院",
+    sections: [
+      { id: "history", title: "发展历程", type: "markdown", content: "- **2004年**：外国语学院成立\n- 由原外语系及相关学科组建\n- 设英语、日语、商务英语等本科专业" },
+      { id: "strength", title: "学科实力", type: "markdown", content: "- **商务英语**：软科2026 A专业\n- **英语**：广东省一流本科专业\n- 拥有外国语言文学一级学科硕士点" },
+      { id: "platform", title: "科研平台", type: "platform", lead: "省级研究基地", leftTitle: "省级平台", rightTitle: "研究中心", platformsLeft: ["广东省普通高校人文社科重点研究基地（外国语言学及应用语言学）"], platformsRight: ["跨文化交际研究中心", "翻译研究中心"] },
+      { id: "recommend", title: "专业好用东西推荐", type: "markdown", content: "> 待填充" },
+      { id: "share", title: "专业内容分享", type: "markdown", content: "> 待填充" }
+    ]
+  },
+  sport: {
+    name: "体育学院",
+    sections: [
+      { id: "history", title: "发展历程", type: "markdown", content: "- **2004年**：体育学院成立\n- 由原体育部及相关学科组建\n- 设运动训练、体育教育等本科专业" },
+      { id: "strength", title: "学科实力", type: "markdown", content: "- **运动训练**：广东省一流本科专业\n- 依托华工高水平运动队建设\n- 体育学科在广东省内具有较高影响力" },
+      { id: "platform", title: "科研平台", type: "platform", lead: "省级研究基地", leftTitle: "省级平台", rightTitle: "实践平台", platformsLeft: ["广东省体育产业研究基地"], platformsRight: ["高水平运动队训练基地", "体育与健康研究中心"] },
       { id: "recommend", title: "专业好用东西推荐", type: "markdown", content: "> 待填充" },
       { id: "share", title: "专业内容分享", type: "markdown", content: "> 待填充" }
     ]
   }
 }
 
+// ============ 以下逻辑保持不变 ============
 const collegeDetail = computed(() => {
   return collegeData[currentCollege.value] || collegeData.software
 })
@@ -277,12 +571,10 @@ const renderMarkdown = (md) => {
   position: relative;
 }
 
-/* 列表页：高度由内容撑开，允许页面滚动 */
 .college-module:not(.is-detail) {
   min-height: 100vh;
 }
 
-/* 详情页：高度锁定视口，禁止外部滚动，内部独立滚动 */
 .college-module.is-detail {
   height: 100vh;
   overflow: hidden;
@@ -305,6 +597,16 @@ const renderMarkdown = (md) => {
   box-sizing: border-box;
   position: relative;
   z-index: 2;
+}
+
+.campus-group-title {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: #5D7B6F;
+  margin-bottom: 24px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #D1CDC4;
 }
 
 .page-header {
@@ -413,7 +715,7 @@ const renderMarkdown = (md) => {
   margin: 0;
   flex: 1;
   text-align: center;
-  padding-right: 120px; /* 平衡左侧返回按钮 */
+  padding-right: 120px;
 }
 .breadcrumb {
   font-family: sans-serif;
