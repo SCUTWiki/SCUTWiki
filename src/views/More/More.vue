@@ -15,6 +15,7 @@ const submodules = [
   { key: 'dangers', label: '常见风险', desc: '诈骗、安全等新生最容易踩的坑' },
   { key: 'maxims', label: '箴言', desc: '一句话经验，短平快' },
   { key: 'misc', label: '杂文', desc: '杂谈、随笔和测试内容' },
+  { key: 'speechNotes', label: '讲座记录', desc: '听讲座时的笔记，主要是一些有趣的观点和思路' },
 ]
 
 const moreEntries = computed(() => entries.filter((entry) => entry.module === 'more'))
