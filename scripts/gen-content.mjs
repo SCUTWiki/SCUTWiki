@@ -19,6 +19,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import matter from 'gray-matter'
 import { marked } from 'marked'
+import { categoryOfEntry } from '../src/search/categories.js'
 
 const ROOT = process.cwd()
 const CONTENT_DIR = path.join(ROOT, 'src/content')
@@ -84,6 +85,20 @@ function excerptOf(md, max = 80) {
     .replace(/\s+/g, ' ')
     .trim()
   return text.length > max ? text.slice(0, max) + '…' : text
+}
+
+/** 把 Markdown 剥成纯文本（不截断），供站内搜索做片段切片与高亮 */
+function plainText(md) {
+  return md
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/`[^`]*`/g, ' ')
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/^#+\s*/gm, '')
+    .replace(/[*_>`~]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
 }
 
 /** front-matter 里的 links 可能是数组、单个字符串，或逗号/换行分隔的字符串 */
@@ -190,6 +205,14 @@ for (const abs of mdFiles) {
   const moduleName = parts[0] || 'root'
   const submoduleName = parts.length > 2 ? parts[1] : null
 
+  // 搜索分类：front-matter 的 category 优先，其次按目录，认不出来归「其他」
+  const { id: category, warn: categoryWarn } = categoryOfEntry({
+    module: moduleName,
+    submodule: submoduleName,
+    declared: data.category,
+  })
+  if (categoryWarn) console.warn(`[content] ${relPath}：${categoryWarn}`)
+
   entries.push({
     type: 'doc',
     slug,
@@ -197,7 +220,9 @@ for (const abs of mdFiles) {
     section,
     module: moduleName,
     submodule: submoduleName,
+    category,
     summary: String(data.summary || excerptOf(content)),
+    text: plainText(content),
     updatedAt,
     links,
     files,
@@ -292,4 +317,14 @@ fs.writeFileSync(OUT_FILE, JSON.stringify(payload, null, 2) + '\n', 'utf8')
 
 console.log(
   `[content] docs=${payload.counts.doc} files=${payload.counts.file} links=${payload.counts.link} -> src/data/content.json`,
+)
+
+// 分类分布：跑一次就能看出有没有漏归类或归错类
+const byCategory = {}
+for (const entry of entries) byCategory[entry.category] = (byCategory[entry.category] || 0) + 1
+console.log(
+  '[content] 分类：' +
+    Object.entries(byCategory)
+      .map(([id, n]) => `${id}=${n}`)
+      .join(' '),
 )

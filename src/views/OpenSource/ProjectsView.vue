@@ -1,12 +1,14 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, ref, watch, nextTick } from 'vue'
 import { useRoute } from 'vue-router'
 
 import OpensourceNav from './OpensourceNav.vue'
 import { PROJECTS, CATS, fmt, normText, scoreProject } from './opensourceData.js'
+import { useRings } from './rings.js'
 import './opensource.css'
 
 const route = useRoute()
+const { syncGroup } = useRings()
 
 const categories = ['全部', ...CATS]
 const cat = ref('全部')
@@ -42,6 +44,10 @@ const list = computed(() => {
 function selectCat(name) {
   cat.value = name
 }
+
+watch(cat, () => {
+  nextTick(() => syncGroup('.cat-list .cat-item'))
+})
 
 function toggleCollapse() {
   collapsed.value = !collapsed.value

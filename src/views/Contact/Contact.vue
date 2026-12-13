@@ -128,15 +128,16 @@ const filteredCounselors = computed(() =>
   ),
 )
 
-const currentGroups = computed(
-  () => {
-    const groups = groupCategories.find((category) => category.id === activeGroupCategory.value)?.groups ?? []
-    if (!normalizedSearch.value) return groups
-    return groups.filter((group) =>
-      [group.name, group.number].some((value) => value.toLocaleLowerCase().includes(normalizedSearch.value)),
-    )
-  },
+const activeGroupCategoryData = computed(() =>
+  groupCategories.find((category) => category.id === activeGroupCategory.value),
 )
+const currentGroups = computed(() => {
+  const groups = activeGroupCategoryData.value?.groups ?? []
+  if (!normalizedSearch.value) return groups
+  return groups.filter((group) =>
+    [group.name, group.number].some((value) => value.toLocaleLowerCase().includes(normalizedSearch.value)),
+  )
+})
 
 const favoriteContacts = computed(() => {
   const collegeContacts = collegeContactCampuses.flatMap((campus) =>
@@ -284,6 +285,7 @@ async function copyText(value, label) {
 }
 
 const officialSource = facultyDirectorySource
+const counselorSourceNote = counselorSource.replace('用户提供的图片：', '信息来源：')
 </script>
 
 <template>
@@ -560,13 +562,23 @@ const officialSource = facultyDirectorySource
           <span class="empty-icon" aria-hidden="true">＋</span>
           <h3>
             {{
-              normalizedSearch
+              normalizedSearch && activeGroupCategoryData?.groups.length
                 ? '没有找到匹配的交流群'
-                : `${groupCategories.find((category) => category.id === activeGroupCategory)?.label}待补充`
+                : `${activeGroupCategoryData?.label}待补充`
             }}
           </h3>
-          <p>{{ normalizedSearch ? '请尝试其他群名称或群号。' : '目前没有已核实并公开的群号。' }}</p>
+          <p>
+            {{
+              normalizedSearch && activeGroupCategoryData?.groups.length
+                ? '请尝试其他群名称或群号。'
+                : '目前没有已核实并公开的群号。'
+            }}
+          </p>
         </div>
+        <p class="source-note">
+          内容持续更新中，欢迎投稿。<br />
+          投稿 QQ 群：1131296704（凭邮箱作密码进群，适合提问、短内容补充和临时讨论。）
+        </p>
       </section>
 
       <section v-else-if="activeBoard?.id === 'colleges'" class="content-section">
@@ -615,19 +627,11 @@ const officialSource = facultyDirectorySource
             <article v-for="campus in visibleCollegeContacts" :key="campus.campus" class="info-card campus-card">
               <div class="info-card-heading">
                 <h3>{{ campus.campus }}</h3>
-                <span class="status-pill">截图资料待核验</span>
               </div>
               <template v-if="campus.colleges.length">
                 <div v-for="college in campus.colleges" :key="college.id" class="details-row">
                     <div class="college-row-heading">
                       <h4>{{ college.college }}</h4>
-                      <span class="status-pill">
-                        {{
-                          college.qqGroups.length && college.website
-                            ? '已录入，待核验'
-                            : '已录入，部分字段暂无公开信息，待核验'
-                        }}
-                      </span>
                       <button
                         class="favorite-toggle"
                         type="button"
@@ -658,16 +662,16 @@ const officialSource = facultyDirectorySource
                     </template>
                     <span v-else>暂无公开信息</span>
                   </p>
-                  <p v-if="college.website">
+                  <p v-if="college.website && college.website !== '无'">
                     官方网站：
                     <a :href="college.website" target="_blank" rel="noopener noreferrer">{{ college.website }}</a>
                     <button class="copy-inline" type="button" @click="copyText(college.website, '网址')">复制</button>
                   </p>
-                  <p v-else>官方网站：暂无公开信息</p>
+                  <p v-else>官方网站：{{ college.website || '暂无公开信息' }}</p>
                 </div>
               </template>
               <p v-else>该校区学院资料待补充。</p>
-              <p class="source-note">{{ campus.source }}</p>
+              <p class="source-note">信息来源：{{ campus.source }}</p>
             </article>
           </div>
           <div v-if="!visibleCollegeContacts.length" class="empty-state compact">
@@ -709,7 +713,7 @@ const officialSource = facultyDirectorySource
               复制来源网址
             </button>
           </div>
-          <p class="source-note">{{ counselorSource }}</p>
+          <p class="source-note">{{ counselorSourceNote }}</p>
         </template>
       </section>
 

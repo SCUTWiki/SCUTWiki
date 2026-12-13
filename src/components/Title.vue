@@ -14,8 +14,6 @@ defineProps({
 const router = useRouter()
 const { theme, toggle: toggleTheme } = useTheme()
 
-const keyword = ref('')
-const searchOpen = ref(false)
 const { open: panelOpen, toggle: togglePanel } = useInteractive()
 const pulling = ref(false)
 
@@ -44,11 +42,6 @@ function goHome() {
   router.push('/')
 }
 
-function submitSearch() {
-  // 搜索页还没做，先留一个入口
-  if (!keyword.value.trim()) return
-  router.push({ path: '/more', query: { q: keyword.value.trim() } })
-}
 </script>
 
 <template>
@@ -111,33 +104,11 @@ function submitSearch() {
       <span class="hp-txt">{{ updateText }}</span>
     </RouterLink>
 
-    <!-- 搜索（手机端收成按钮） -->
-    <form
-      class="hp-tool hp-search"
-      :class="{ 'is-open': searchOpen }"
-      role="search"
-      @submit.prevent="submitSearch"
-    >
-      <input
-        v-model="keyword"
-        class="hp-search-input"
-        type="search"
-        placeholder="搜索课程、老师、词条…"
-        aria-label="搜索"
-      />
+    <!-- 搜索：跳转到独立搜索页 -->
+    <RouterLink class="hp-tool hp-search hp-search-link" to="/search" aria-label="搜索">
+      <span class="hp-ph">搜索课程、老师、词条…</span>
       <span class="hp-key">⌘K</span>
-      <button
-        class="hp-search-toggle"
-        type="button"
-        aria-label="展开搜索"
-        @click="searchOpen = !searchOpen"
-      >
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-          <circle cx="11" cy="11" r="6.5" />
-          <path d="M16 16l5 5" />
-        </svg>
-      </button>
-    </form>
+    </RouterLink>
 
     <!-- 仓库 + 主题 -->
     <div class="hp-tool hp-tools">
@@ -179,6 +150,8 @@ function submitSearch() {
         <path d="M25 15a9 9 0 1 0 0 18 11.5 11.5 0 0 1 0-18z" fill="#1d5b45" />
       </svg>
     </button>
+
+    <SearchEngine :open="searchOpen" @close="searchOpen = false" />
   </header>
 
   <!-- 其它页面：保持原来的标题样式 -->
@@ -192,6 +165,18 @@ function submitSearch() {
 </template>
 
 <style scoped>
+.hp-search-link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.hp-search-link:hover {
+  border-color: rgba(67, 181, 129, 0.6);
+}
+
 .hero {
   padding: 3rem 0 2.5rem;
 }

@@ -1,10 +1,11 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, nextTick, onMounted, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import '../../assets/pages.css'
 
 import Title from '../../components/Title.vue'
 import { useContentStats, formatDate } from '../../composables/useContentStats'
+import { parseUnits, highlightElement } from '../../components/searchEngine.js'
 import { useReading } from '../../composables/useReading'
 
 const route = useRoute()
@@ -19,6 +20,22 @@ const sizeOptions = [
 ]
 
 const entry = computed(() => entries.find((item) => item.slug === route.params.slug))
+
+// 从搜索结果跳转带来的关键词：在正文里高光并定位到首个命中
+const searchQuery = computed(() => String(route.query.q || ''))
+
+async function applyHighlight() {
+  await nextTick()
+  const root = document.querySelector('.pg-doc')
+  if (!root || !entry.value) return
+  const units = parseUnits(searchQuery.value)
+  if (!units.phrases.length) return
+  const first = highlightElement(root, units)
+  if (first) first.scrollIntoView({ behavior: 'instant', block: 'center' })
+}
+
+onMounted(applyHighlight)
+watch(() => [route.params.slug, route.query.q], applyHighlight)
 
 // 找不到词条时，列出最新几篇做兜底
 const latest = computed(() => entries.slice(0, 4))

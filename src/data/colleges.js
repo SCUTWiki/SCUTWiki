@@ -1,4 +1,4 @@
-const source = '用户提供的学院联系方式截图（未标注发布日期）。'
+const source = '学院联系方式截图（未标注发布日期）。'
 
 function collegeContact(id, campus, college, phones, qqGroups, website) {
   return {
@@ -21,12 +21,12 @@ export const collegeContactCampuses = [
     lastVerified: null,
     validity: '按用户提供的截图录入。',
     colleges: [
-      collegeContact('wushan-baibuti', '五山校区', '百步梯创新学院', ['020-81182784'], ['1092061410'], null),
+      collegeContact('wushan-baibuti', '五山校区', '百步梯创新学院', ['020-81182784'], ['1092061410'], '无'),
       collegeContact('wushan-mechanical', '五山校区', '机械与汽车工程学院', ['020-87111038', '020-87111039'], ['619539253'], 'http://www2.scut.edu.cn/smae/'),
       collegeContact('wushan-architecture', '五山校区', '建筑学院', ['020-87112365', '020-87111335'], ['716744077'], 'http://www.scut.edu.cn/architecture/'),
       collegeContact('wushan-civil', '五山校区', '土木与交通学院', ['020-87112742'], ['866237213'], 'http://www2.scut.edu.cn/jtxy/'),
       collegeContact('wushan-electric-power', '五山校区', '电力学院', ['020-87111025', '020-87110613'], ['554788696'], 'http://www2.scut.edu.cn/ep/'),
-      collegeContact('wushan-energy', '五山校区', '能源学院', ['020-87110877'], ['170857713'], null),
+      collegeContact('wushan-energy', '五山校区', '能源学院', ['020-87110877'], ['170857713'], 'https://www2.scut.edu.cn/cese/'),
       collegeContact('wushan-electronic-information', '五山校区', '电子与信息学院', ['020-87110163'], ['797642107'], 'http://www.scut.edu.cn/ee/'),
       collegeContact('wushan-automation', '五山校区', '自动化科学与工程学院', ['020-87114612', '020-87114018'], ['532175810'], 'http://www2.scut.edu.cn/automation/'),
       collegeContact('wushan-materials', '五山校区', '材料科学与工程学院', ['020-87111907'], ['772613642'], 'http://www2.scut.edu.cn/materials/'),

@@ -1,6 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import Home from '../views/Home.vue'
-
 // 首页直接加载，其余页面按需加载，减小首屏 JS
 const College = () => import('../views/College/WikiHome.vue')
 const Faculty = () => import('../views/Faculty/Faculty.vue')
@@ -21,7 +20,7 @@ const WikiList = () => import('../views/wiki/WikiList.vue')
 const WikiEntry = () => import('../views/wiki/WikiEntry.vue')
 const FileList = () => import('../views/wiki/FileList.vue')
 const LinkList = () => import('../views/wiki/LinkList.vue')
-
+const SearchView = () => import('../views/Search/SearchView.vue')
 // 限时词斗蛐蛐入口暂时下线，代码保留，恢复时取消下面两行注释即可
 // const CricketGame = () => import('../views/Cricket/CricketGame.vue')
 
@@ -50,6 +49,7 @@ const routes = [
   { path: '/wiki/:slug', name: 'wiki-entry', component: WikiEntry },
   { path: '/files', name: 'files', component: FileList },
   { path: '/links', name: 'links', component: LinkList },
+  { path: '/search', name: 'search', component: SearchView },
   // { path: '/cricket', name: 'cricket', component: CricketGame },
 ]
 
@@ -60,6 +60,15 @@ export default createRouter({
   scrollBehavior(to, from, savedPosition) {
     if (savedPosition) return savedPosition
     if (to.hash) return false
+    // 搜索页翻页（只有 page 变，关键词和分类不变）保持当前视角，不回到顶部
+    if (
+      to.path === '/search' &&
+      from.path === '/search' &&
+      to.query.q === from.query.q &&
+      (to.query.cat || '') === (from.query.cat || '')
+    ) {
+      return false
+    }
     return { top: 0 }
   },
 })

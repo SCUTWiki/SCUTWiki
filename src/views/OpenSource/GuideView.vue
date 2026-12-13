@@ -1,6 +1,9 @@
 <script setup>
 import OpensourceNav from './OpensourceNav.vue'
+import { useRings } from './rings.js'
 import './opensource.css'
+
+useRings()
 
 const railLinks = [
   { label: '投稿流程', to: '/opensource/guide', active: true },
