@@ -61,3 +61,6 @@ Thumbs.db
 # Cloudflare / Wrangler
 .wrangler/
 .dev.vars
+
+# AI skill 本地安装
+.agents/

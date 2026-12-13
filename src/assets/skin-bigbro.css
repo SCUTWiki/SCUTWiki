@@ -1,0 +1,714 @@
+/*
+  Codex 风格皮肤（design-bigbro）
+  仅在 html[data-skin='bigbro'] 时生效，方便与原风格并存对比
+  令牌来自 SCUT-ESA/bigbro-design-skill 的 tokens.css
+*/
+
+html[data-skin='bigbro'] {
+  color-scheme: dark;
+
+  --cw-surface-panel: #18181a;
+  --cw-surface: #202022;
+  --cw-surface-hover: #ffffff12;
+  --cw-input: #ffffff0d;
+  --cw-field: #ffffff08;
+  --cw-text: #f2f2f3;
+  --cw-text-muted: #a8abb3;
+  --cw-text-subtle: #ffffff59;
+  --cw-border: #ffffff1a;
+  --cw-border-strong: #ffffff33;
+  --cw-divider: #ffffff0f;
+  --cw-accent: #d4af37;
+  --cw-accent-hover: #e4c458;
+  --cw-accent-soft: #d4af3724;
+  --cw-on-accent: #18181a;
+  --cw-control-bg: #ffffff12;
+  --cw-control-hover: #ffffff1f;
+  --cw-button-bg: #ffffff14;
+  --cw-button-hover: #ffffff21;
+  --cw-strong: #f2f2f2;
+  --cw-on-strong: #161616;
+  --cw-hover: #ffffff0d;
+  --cw-focus: #ffffff59;
+  --cw-selection: #3b82f647;
+  --cw-menu-bg: #262626;
+  --cw-menu-border: #ffffff1a;
+  --cw-shadow-popover: 0 8px 24px #00000080;
+  --cw-radius-sm: 6px;
+  --cw-radius-md: 8px;
+  --cw-radius-lg: 12px;
+}
+
+html[data-skin='bigbro'][data-theme='light'] {
+  color-scheme: light;
+
+  --cw-surface-panel: #f7f9fc;
+  --cw-surface: #ffffff;
+  --cw-surface-hover: #e5ecf4;
+  --cw-input: #edf2f7;
+  --cw-field: #ffffff;
+  --cw-text: #1c2b3b;
+  --cw-text-muted: #4b5d70;
+  --cw-text-subtle: #4b5d70;
+  --cw-border: #d3dde8;
+  --cw-border-strong: #a2b2c5;
+  --cw-divider: #0000000d;
+  --cw-accent: #245794;
+  --cw-accent-hover: #174575;
+  --cw-accent-soft: #e1ecf9;
+  --cw-on-accent: #ffffff;
+  --cw-control-bg: #f1f1f1;
+  --cw-control-hover: #e8e8e8;
+  --cw-button-bg: #ededed;
+  --cw-button-hover: #e2e2e2;
+  --cw-strong: #1f1f1f;
+  --cw-on-strong: #ffffff;
+  --cw-hover: #0000000a;
+  --cw-focus: #00000040;
+  --cw-selection: #0074f21c;
+  --cw-menu-bg: #ffffff;
+  --cw-menu-border: #00000012;
+  --cw-shadow-popover: 0 8px 24px #223a521f;
+}
+
+/* ---------- 基础 ---------- */
+html[data-skin='bigbro'] body {
+  background: var(--cw-surface-panel);
+  color: var(--cw-text);
+  font-family: Inter, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+html[data-skin='bigbro'] ::selection { background: var(--cw-selection); color: inherit; }
+html[data-skin='bigbro'] :is(button, input, select, textarea, a):focus-visible {
+  outline: 2px solid var(--cw-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- 首页外壳 ---------- */
+html[data-skin='bigbro'] .hp {
+  background: var(--cw-surface-panel);
+  color: var(--cw-text);
+}
+html[data-skin='bigbro'] .hp-head {
+  background: var(--cw-surface-panel);
+  border-bottom: 1px solid var(--cw-border);
+}
+html[data-skin='bigbro'] .hp-band,
+html[data-skin='bigbro'] .hp-head::before,
+html[data-skin='bigbro'] .hp-head::after {
+  display: none;
+}
+html[data-skin='bigbro'] .hp-brand h1,
+html[data-skin='bigbro'] .hp-brand p { color: var(--cw-text); }
+html[data-skin='bigbro'] .hp-brand p { color: var(--cw-text-muted); }
+html[data-skin='bigbro'] .hp-logo-mark {
+  border: 1px solid var(--cw-border);
+  background: var(--cw-surface);
+  box-shadow: none;
+}
+
+/* 顶部工具：胶囊按钮 + 玻璃容器 */
+html[data-skin='bigbro'] .hp-tools {
+  background: var(--cw-surface);
+  border: 1px solid var(--cw-border);
+  border-radius: var(--cw-radius-pill);
+  box-shadow: none;
+}
+html[data-skin='bigbro'] .hp-tool {
+  background: transparent;
+  border: 0;
+  border-radius: var(--cw-radius-pill);
+  color: var(--cw-text-muted);
+  font-size: 12px;
+}
+html[data-skin='bigbro'] .hp-tool:hover {
+  background: var(--cw-button-bg);
+  color: var(--cw-text);
+}
+html[data-skin='bigbro'] .hp-tool::before { display: none; }
+html[data-skin='bigbro'] .hp-search {
+  background: var(--cw-surface);
+  border: 1px solid var(--cw-border);
+  border-radius: var(--cw-radius-pill);
+  box-shadow: none;
+}
+html[data-skin='bigbro'] .hp-search-input { color: var(--cw-text); }
+html[data-skin='bigbro'] .hp-search .hp-ph { color: var(--cw-text-subtle); }
+html[data-skin='bigbro'] .hp-search .hp-key {
+  background: var(--cw-control-bg);
+  color: var(--cw-text-muted);
+  border-radius: 4px;
+}
+
+/* 旗子：去手作感，变成普通图标按钮 */
+html[data-skin='bigbro'] .hp-flag {
+  background: var(--cw-surface);
+  border: 1px solid var(--cw-border);
+  border-radius: var(--cw-radius-pill);
+  box-shadow: none;
+}
+html[data-skin='bigbro'] .hp-flag-pin { display: none; }
+html[data-skin='bigbro'] .hp-flag-cloth { display: none; }
+html[data-skin='bigbro'] .hp-flag small { color: var(--cw-text-muted); }
+
+/* 左侧互动区 */
+html[data-skin='bigbro'] .hp-gutter-line {
+  background: var(--cw-border);
+}
+html[data-skin='bigbro'] .hp-gutter-label,
+html[data-skin='bigbro'] .hp-gutter-box {
+  color: var(--cw-text-subtle);
+}
+html[data-skin='bigbro'] .hp-gutter-box {
+  border-color: var(--cw-border);
+  background: var(--cw-surface);
+}
+html[data-skin='bigbro'] .hp-panel {
+  background: var(--cw-surface);
+  border: 1px solid var(--cw-border);
+  border-radius: var(--cw-radius-lg);
+  color: var(--cw-text);
+}
+html[data-skin='bigbro'] .hp-panel-title { color: var(--cw-text-subtle); }
+html[data-skin='bigbro'] .hp-panel-close { color: var(--cw-text-subtle); }
+html[data-skin='bigbro'] .hp-panel-btn {
+  border: 0;
+  background: var(--cw-button-bg);
+  color: var(--cw-text);
+  border-radius: var(--cw-radius-pill);
+  font-weight: 500;
+}
+html[data-skin='bigbro'] .hp-panel-btn:hover {
+  background: var(--cw-button-hover);
+  color: var(--cw-text);
+  transform: none;
+}
+html[data-skin='bigbro'] .hp-panel-foot { color: var(--cw-text-subtle); }
+
+/* 模块卡片：平面化 */
+html[data-skin='bigbro'] .hp-mod-face,
+html[data-skin='bigbro'] .hp-mod-back {
+  background: var(--cw-surface);
+  border: 1px solid var(--cw-border);
+  border-radius: var(--cw-radius-lg);
+  box-shadow: none;
+  filter: none;
+}
+html[data-skin='bigbro'] .hp-mod-back {
+  background: linear-gradient(180deg, var(--cw-accent-soft), var(--cw-surface));
+}
+html[data-skin='bigbro'] .hp-mod .hp-icon { color: var(--cw-accent); }
+html[data-skin='bigbro'] .hp-mod .hp-name { color: var(--cw-text); font-family: inherit; }
+html[data-skin='bigbro'] .hp-mod .hp-desc { color: var(--cw-text-muted); }
+html[data-skin='bigbro'] .hp-mod .hp-idx { color: var(--cw-text-subtle); }
+html[data-skin='bigbro'] .hp-toc li { color: var(--cw-text-muted); }
+html[data-skin='bigbro'] .hp-toc li::before { background: var(--cw-accent); }
+html[data-skin='bigbro'] .hp-mod:hover .hp-mod-face { box-shadow: 0 8px 24px #00000033; }
+
+/* 文件夹卡：改成普通面板 */
+html[data-skin='bigbro'] .hp-folder {
+  filter: none;
+  background: var(--cw-surface);
+  border: 1px solid var(--cw-border);
+  border-radius: var(--cw-radius-lg);
+}
+html[data-skin='bigbro'] .hp-folder::before { display: none; }
+html[data-skin='bigbro'] .hp-folder-tab,
+html[data-skin='bigbro'] .hp-folder-cover,
+html[data-skin='bigbro'] .hp-folder-body,
+html[data-skin='bigbro'] .hp-folder-paper,
+html[data-skin='bigbro'] .hp-folder-face {
+  background: transparent;
+  border: 0;
+}
+html[data-skin='bigbro'] .hp-folder-cover h4,
+html[data-skin='bigbro'] .hp-folder-body h4 { color: var(--cw-text); }
+html[data-skin='bigbro'] .hp-folder-cover p { color: var(--cw-text-muted); }
+html[data-skin='bigbro'] .hp-folder-tab {
+  background: var(--cw-accent-soft);
+  color: var(--cw-accent);
+  border-radius: var(--cw-radius-pill);
+}
+html[data-skin='bigbro'] .hp-quick a {
+  background: var(--cw-surface);
+  border: 1px solid var(--cw-border);
+  border-radius: var(--cw-radius-md);
+  color: var(--cw-text);
+}
+html[data-skin='bigbro'] .hp-quick a:hover {
+  background: var(--cw-surface-hover);
+  color: var(--cw-text);
+}
+
+/* 底部横带 */
+html[data-skin='bigbro'] .hp-foot-band {
+  background: var(--cw-surface);
+  border-top: 1px solid var(--cw-border);
+}
+html[data-skin='bigbro'] .hp-foot-band::before { display: none; }
+html[data-skin='bigbro'] .hp-links a,
+html[data-skin='bigbro'] .hp-foot p { color: var(--cw-text-muted); }
+html[data-skin='bigbro'] .hp-links a:hover { color: var(--cw-text); }
+
+/* ---------- 内页 ---------- */
+html[data-skin='bigbro'] .pg {
+  background: var(--cw-surface-panel);
+  color: var(--cw-text);
+}
+html[data-skin='bigbro'] .pg-eyebrow {
+  color: var(--cw-accent);
+  letter-spacing: 2px;
+}
+html[data-skin='bigbro'] .pg h1,
+html[data-skin='bigbro'] .pg h2,
+html[data-skin='bigbro'] .pg h3 {
+  font-family: inherit;
+  color: var(--cw-text);
+}
+html[data-skin='bigbro'] .pg-lead,
+html[data-skin='bigbro'] .pg p,
+html[data-skin='bigbro'] .pg li { color: var(--cw-text-muted); }
+html[data-skin='bigbro'] .pg-doc { color: var(--cw-text); }
+html[data-skin='bigbro'] .pg-card {
+  background: var(--cw-surface);
+  border: 1px solid var(--cw-border);
+  border-radius: var(--cw-radius-lg);
+  box-shadow: none;
+}
+html[data-skin='bigbro'] .pg-card h3 { color: var(--cw-text); }
+html[data-skin='bigbro'] .pg-tag {
+  color: var(--cw-text-subtle);
+  letter-spacing: 2px;
+}
+html[data-skin='bigbro'] .pg-btn {
+  background: var(--cw-button-bg);
+  color: var(--cw-text);
+  border: 0;
+  border-radius: var(--cw-radius-pill);
+  font-weight: 500;
+}
+html[data-skin='bigbro'] .pg-btn:hover {
+  background: var(--cw-button-hover);
+  color: var(--cw-text);
+}
+html[data-skin='bigbro'] .pg-back { color: var(--cw-text-muted); }
+html[data-skin='bigbro'] .pg-back:hover { color: var(--cw-text); }
+html[data-skin='bigbro'] .pg-meta { color: var(--cw-text-subtle); }
+html[data-skin='bigbro'] .pg-note { color: var(--cw-text-subtle); }
+
+/* 文档内元素 */
+html[data-skin='bigbro'] .pg-doc h2 {
+  border-bottom: 1px solid var(--cw-border);
+  padding-bottom: 8px;
+}
+html[data-skin='bigbro'] .pg-doc a { color: var(--cw-accent); }
+html[data-skin='bigbro'] .pg-doc code {
+  background: var(--cw-control-bg);
+  color: var(--cw-text);
+  border-radius: 4px;
+}
+html[data-skin='bigbro'] .pg-doc pre {
+  background: var(--cw-surface);
+  border: 1px solid var(--cw-border);
+  border-radius: var(--cw-radius-md);
+}
+html[data-skin='bigbro'] .pg-doc blockquote {
+  border-left: 2px solid var(--cw-accent);
+  background: var(--cw-accent-soft);
+  border-radius: 0 var(--cw-radius-md) var(--cw-radius-md) 0;
+  color: var(--cw-text-muted);
+}
+html[data-skin='bigbro'] .pg-doc table {
+  border-color: var(--cw-border);
+}
+html[data-skin='bigbro'] .pg-doc th {
+  background: var(--cw-surface);
+  color: var(--cw-text);
+}
+html[data-skin='bigbro'] .pg-doc td { border-color: var(--cw-border); }
+
+/* 阅读字号控件 */
+html[data-skin='bigbro'] .pg-reading {
+  background: var(--cw-control-bg);
+  border: 0;
+  padding: 2px;
+  border-radius: var(--cw-radius-pill);
+}
+html[data-skin='bigbro'] .pg-reading button {
+  border-radius: var(--cw-radius-pill);
+  color: var(--cw-text-muted);
+}
+html[data-skin='bigbro'] .pg-reading button.on {
+  background: var(--cw-surface);
+  color: var(--cw-text);
+  box-shadow: 0 1px 3px #00000040;
+}
+
+/* 页签 */
+html[data-skin='bigbro'] .pg-tabs,
+html[data-skin='bigbro'] .team-tabs {
+  border-color: var(--cw-border);
+}
+html[data-skin='bigbro'] .pg-tabs a,
+html[data-skin='bigbro'] .team-tabs a {
+  border-radius: var(--cw-radius-pill);
+  color: var(--cw-text-muted);
+}
+html[data-skin='bigbro'] .pg-tabs a.active,
+html[data-skin='bigbro'] .team-tabs a.active {
+  background: var(--cw-strong);
+  color: var(--cw-on-strong);
+}
+
+/* 反馈按钮 */
+html[data-skin='bigbro'] .fb-btn {
+  background: var(--cw-surface);
+  color: var(--cw-text);
+  border: 1px solid var(--cw-border);
+  box-shadow: var(--cw-shadow-popover);
+}
+
+/* ---------- 头部压缩成工具条 ---------- */
+html[data-skin='bigbro'] .hp-head {
+  min-height: 76px;
+  width: auto;
+  margin-left: 0;
+  padding: 0;
+}
+html[data-skin='bigbro'] .hp-brand { top: 16px; left: 0; }
+html[data-skin='bigbro'] .hp-brand h1 { color: var(--cw-text); font-weight: 650; letter-spacing: 0; }
+html[data-skin='bigbro'] .hp-brand h1 em { color: var(--cw-accent); font-style: normal; }
+html[data-skin='bigbro'] .hp-brand p { color: var(--cw-text-subtle); }
+html[data-skin='bigbro'] .hp-logo-mark { background: var(--cw-surface); color: var(--cw-text); }
+
+html[data-skin='bigbro'] .hp-update {
+  top: 16px;
+  left: auto;
+  right: 400px;
+  transform: none;
+  width: 300px;
+  height: 40px;
+  background: var(--cw-surface);
+  border: 1px solid var(--cw-border);
+  border-radius: var(--cw-radius-pill);
+  box-shadow: none;
+  color: var(--cw-text-muted);
+}
+html[data-skin='bigbro'] .hp-update .hp-tag {
+  color: var(--cw-accent);
+  border-color: transparent;
+  background: var(--cw-accent-soft);
+  letter-spacing: 1px;
+}
+html[data-skin='bigbro'] .hp-update .hp-dot { background: var(--cw-accent); box-shadow: none; }
+html[data-skin='bigbro'] .hp-update .hp-txt { color: var(--cw-text-muted); }
+html[data-skin='bigbro'] .hp-update .hp-txt b { color: var(--cw-text); }
+
+html[data-skin='bigbro'] .hp-search {
+  top: 16px;
+  right: 190px;
+  height: 40px;
+  width: 200px;
+}
+html[data-skin='bigbro'] .hp-tools { top: 16px; right: 0; height: 40px; padding: 0 4px; }
+html[data-skin='bigbro'] .hp-tools .hp-ic { color: var(--cw-text-muted); border-radius: var(--cw-radius-pill); }
+html[data-skin='bigbro'] .hp-tools .hp-ic:hover { background: var(--cw-button-bg); color: var(--cw-text); }
+html[data-skin='bigbro'] .hp-tools .hp-div { background: var(--cw-border); }
+
+html[data-skin='bigbro'] .hp-flag {
+  left: auto;
+  right: 296px;
+  top: 16px;
+  width: 54px;
+  height: 40px;
+  border-radius: var(--cw-radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+html[data-skin='bigbro'] .hp-flag::after {
+  content: "互动";
+  font-size: 11px;
+  color: var(--cw-text-muted);
+}
+html[data-skin='bigbro'] .hp-flag small { display: none; }
+
+/* ---------- TOTAL 卡 ---------- */
+html[data-skin='bigbro'] .hp-total {
+  background: var(--cw-surface);
+  color: var(--cw-text);
+  clip-path: none;
+  border: 1px solid var(--cw-border);
+  border-radius: var(--cw-radius-lg);
+  box-shadow: none;
+  padding: 18px 20px;
+}
+html[data-skin='bigbro'] .hp-total:hover { transform: none; box-shadow: none; }
+html[data-skin='bigbro'] .hp-total h3 {
+  font-family: inherit;
+  color: var(--cw-text-subtle);
+  letter-spacing: 3px;
+  font-size: 11px;
+}
+html[data-skin='bigbro'] .hp-sums li { border-bottom: 1px solid var(--cw-divider); }
+html[data-skin='bigbro'] .hp-sums a { padding: 16px 0; }
+html[data-skin='bigbro'] .hp-sums .hp-k { color: var(--cw-text-muted); }
+html[data-skin='bigbro'] .hp-sums .hp-n { font-family: inherit; color: var(--cw-text); font-size: 22px; }
+html[data-skin='bigbro'] .hp-sums .hp-a { color: var(--cw-text-subtle); }
+html[data-skin='bigbro'] .hp-sums .hp-sub { color: var(--cw-text-subtle); }
+html[data-skin='bigbro'] .hp-sums a:hover .hp-k { color: var(--cw-accent); }
+
+/* ---------- 文件夹与快捷格 ---------- */
+html[data-skin='bigbro'] .hp-folder-cover {
+  background: var(--cw-surface);
+  border-radius: var(--cw-radius-lg);
+}
+html[data-skin='bigbro'] .hp-folder-cover::before { display: none; }
+html[data-skin='bigbro'] .hp-folder-tab {
+  background: var(--cw-accent-soft);
+  color: var(--cw-accent);
+}
+html[data-skin='bigbro'] .hp-quick a,
+html[data-skin='bigbro'] .hp-quick-empty {
+  background: var(--cw-surface);
+  border: 1px solid var(--cw-border);
+  border-style: solid;
+  border-radius: var(--cw-radius-md);
+  color: var(--cw-text);
+}
+html[data-skin='bigbro'] .hp-quick-empty { opacity: 1; color: var(--cw-text-subtle); }
+
+/* ---------- 推送 ---------- */
+html[data-skin='bigbro'] .hp-push-head h2 { color: var(--cw-text-subtle); letter-spacing: 3px; }
+html[data-skin='bigbro'] .hp-push-head .hp-line { background: var(--cw-border); }
+html[data-skin='bigbro'] .hp-push-card {
+  background: var(--cw-surface);
+  border: 1px solid var(--cw-border);
+  border-radius: var(--cw-radius-lg);
+}
+html[data-skin='bigbro'] .hp-thumb {
+  background: var(--cw-surface-panel);
+  border: 1px solid var(--cw-border);
+  border-radius: var(--cw-radius-md);
+  color: var(--cw-text-subtle);
+}
+html[data-skin='bigbro'] .hp-thumb-num { color: var(--cw-text); }
+
+/* ---------- 底部 ---------- */
+html[data-skin='bigbro'] .hp-foot { margin-top: 36px; }
+
+/* ---------- 位置修正 ---------- */
+html[data-skin='bigbro'] .hp-update { right: 460px; width: 260px; }
+html[data-skin='bigbro'] .hp-flag { right: 396px; width: 54px; }
+html[data-skin='bigbro'] .hp-search { right: 190px; width: 200px; }
+
+/* ---------- 去手作装饰 ---------- */
+html[data-skin='bigbro'] .hp-mod { transform: none; }
+html[data-skin='bigbro'] .hp-mod:hover { transform: translateY(-3px); }
+html[data-skin='bigbro'] .hp-mod-front::after { display: none; }
+html[data-skin='bigbro'] .hp-mod-face { border-radius: var(--cw-radius-lg); }
+
+/* 文件夹：完全平面化 */
+html[data-skin='bigbro'] .hp-folder-tab,
+html[data-skin='bigbro'] .hp-pull { display: none; }
+html[data-skin='bigbro'] .hp-folder-inner,
+html[data-skin='bigbro'] .hp-folder-body,
+html[data-skin='bigbro'] .hp-folder-paper { background: transparent; }
+html[data-skin='bigbro'] .hp-folder-body::before,
+html[data-skin='bigbro'] .hp-folder-paper::after { display: none; }
+html[data-skin='bigbro'] .hp-folder-cover {
+  border: 1px solid var(--cw-border);
+  border-radius: var(--cw-radius-lg);
+}
+
+/* 游戏区：从点阵草稿纸改成面板 */
+html[data-skin='bigbro'] .hp-game {
+  border: 1px solid var(--cw-border);
+  border-radius: var(--cw-radius-lg);
+  background: var(--cw-surface);
+  background-image: none;
+}
+html[data-skin='bigbro'] .hp-game .hp-label {
+  font-family: inherit;
+  color: var(--cw-text-subtle);
+  font-size: 18px;
+  letter-spacing: 3px;
+}
+html[data-skin='bigbro'] .hp-game .hp-tag { color: var(--cw-text-subtle); }
+html[data-skin='bigbro'] .hp-sep { background: var(--cw-border); }
+html[data-skin='bigbro'] .hp-sep::before,
+html[data-skin='bigbro'] .hp-sep::after { background: var(--cw-border-strong); }
+html[data-skin='bigbro'] .hp-sep i { background: var(--cw-text-subtle); box-shadow: none; }
+
+/* 推送圆点 */
+html[data-skin='bigbro'] .hp-dots i { background: var(--cw-border-strong); }
+html[data-skin='bigbro'] .hp-dots i.on { background: var(--cw-accent); box-shadow: none; }
+html[data-skin='bigbro'] .hp-push-dots button { border-color: var(--cw-border); background: transparent; }
+html[data-skin='bigbro'] .hp-push-dots button.on { background: var(--cw-accent); border-color: var(--cw-accent); }
+
+/* ---------- 覆盖 pages.css 的浅色主题规则 ---------- */
+html[data-skin='bigbro'] .hp-flag {
+  left: auto !important;
+  right: 396px !important;
+  top: 16px !important;
+}
+html[data-skin='bigbro'] .hp-update { right: 460px !important; }
+html[data-skin='bigbro'] .hp-search { right: 190px !important; }
+html[data-skin='bigbro'] .hp-tools { right: 0 !important; }
+
+html[data-skin='bigbro'][data-theme='light'] body .pg {
+  background: var(--cw-surface-panel);
+  color: var(--cw-text);
+}
+html[data-skin='bigbro'][data-theme='light'] body .pg h1,
+html[data-skin='bigbro'][data-theme='light'] body .pg h2,
+html[data-skin='bigbro'][data-theme='light'] body .pg h3 {
+  font-family: Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  color: var(--cw-text);
+}
+html[data-skin='bigbro'][data-theme='light'] body .pg-lead,
+html[data-skin='bigbro'][data-theme='light'] body .pg p,
+html[data-skin='bigbro'][data-theme='light'] body .pg li,
+html[data-skin='bigbro'][data-theme='light'] body .pg-doc { color: var(--cw-text-muted); }
+html[data-skin='bigbro'][data-theme='light'] body .pg-doc h2,
+html[data-skin='bigbro'][data-theme='light'] body .pg-doc h3 { color: var(--cw-text); }
+html[data-skin='bigbro'][data-theme='light'] body .pg-card {
+  background: var(--cw-surface);
+  border-color: var(--cw-border);
+}
+html[data-skin='bigbro'][data-theme='light'] body .pg-btn {
+  background: var(--cw-button-bg);
+  color: var(--cw-text);
+}
+html[data-skin='bigbro'][data-theme='light'] body .pg-back,
+html[data-skin='bigbro'][data-theme='light'] body .pg-meta,
+html[data-skin='bigbro'][data-theme='light'] body .pg-note { color: var(--cw-text-subtle); }
+html[data-skin='bigbro'][data-theme='light'] body .pg-tag { color: var(--cw-text-subtle); }
+html[data-skin='bigbro'][data-theme='light'] body .pg-doc a { color: var(--cw-accent); }
+html[data-skin='bigbro'][data-theme='light'] body .pg-reading {
+  background: var(--cw-control-bg);
+  border-color: transparent;
+}
+html[data-skin='bigbro'][data-theme='light'] body .pg-reading button { color: var(--cw-text-muted); }
+html[data-skin='bigbro'][data-theme='light'] body .pg-reading button.on {
+  background: var(--cw-surface);
+  color: var(--cw-text);
+}
+html[data-skin='bigbro'][data-theme='light'] body .hp-total,
+html[data-skin='bigbro'][data-theme='light'] body .hp-push-card,
+html[data-skin='bigbro'][data-theme='light'] body .hp-mod-face,
+html[data-skin='bigbro'][data-theme='light'] body .hp-mod-back,
+html[data-skin='bigbro'][data-theme='light'] body .hp-quick a {
+  background: var(--cw-surface);
+  border-color: var(--cw-border);
+}
+html[data-skin='bigbro'][data-theme='light'] body .hp-mod .hp-name { color: var(--cw-text); }
+html[data-skin='bigbro'][data-theme='light'] body .hp-mod .hp-desc { color: var(--cw-text-muted); }
+html[data-skin='bigbro'][data-theme='light'] body .hp-mod .hp-icon { color: var(--cw-accent); }
+html[data-skin='bigbro'][data-theme='light'] body .hp-total h3,
+html[data-skin='bigbro'][data-theme='light'] body .hp-sums .hp-k,
+html[data-skin='bigbro'][data-theme='light'] body .hp-sums .hp-sub { color: var(--cw-text-subtle); }
+html[data-skin='bigbro'][data-theme='light'] body .hp-sums .hp-n { color: var(--cw-text); }
+
+/* ---------- 头部坐标回到视口基准 ---------- */
+html[data-skin='bigbro'] .hp-head {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  min-height: 76px;
+}
+html[data-skin='bigbro'] .hp-brand { left: 48px !important; top: 16px !important; }
+html[data-skin='bigbro'] .hp-update {
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  top: 16px !important;
+  width: 420px !important;
+}
+html[data-skin='bigbro'] .hp-flag {
+  left: 300px !important;
+  right: auto !important;
+  top: 16px !important;
+}
+html[data-skin='bigbro'] .hp-search { right: 186px !important; left: auto !important; top: 16px !important; }
+html[data-skin='bigbro'] .hp-tools { right: 48px !important; top: 16px !important; }
+
+@media (max-width: 1180px) {
+  html[data-skin='bigbro'] .hp-update { display: none !important; }
+}
+@media (max-width: 900px) {
+  html[data-skin='bigbro'] .hp-flag { display: none !important; }
+}
+
+/* ---------- 头部改为相对内容容器定位 ---------- */
+html[data-skin='bigbro'] .hp-head {
+  position: static !important;
+  width: auto !important;
+  margin: 0 !important;
+  min-height: 76px;
+}
+html[data-skin='bigbro'] .hp-brand { left: 0 !important; top: 16px !important; }
+html[data-skin='bigbro'] .hp-flag { left: 250px !important; top: 16px !important; }
+html[data-skin='bigbro'] .hp-update {
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  top: 16px !important;
+  width: 360px !important;
+}
+html[data-skin='bigbro'] .hp-search { right: 160px !important; top: 16px !important; }
+html[data-skin='bigbro'] .hp-tools { right: 0 !important; top: 16px !important; }
+
+@media (max-width: 1180px) {
+  html[data-skin='bigbro'] .hp-update { display: none !important; }
+}
+@media (max-width: 900px) {
+  html[data-skin='bigbro'] .hp-flag { display: none !important; }
+}
+
+/* ---------- 输入框占位符 ---------- */
+html[data-skin='bigbro'] .hp-search-input::placeholder { color: var(--cw-text-subtle); }
+html[data-skin='bigbro'] .hp-search-input { background: transparent; }
+
+/* ---------- 移动端头部 ---------- */
+@media (max-width: 820px) {
+  html[data-skin='bigbro'] .hp-head {
+    background: var(--cw-surface-panel) !important;
+    border-bottom: 1px solid var(--cw-border);
+    padding: 0 !important;
+  }
+  html[data-skin='bigbro'] .hp-brand {
+    position: static !important;
+    padding: 18px 0 4px;
+  }
+  html[data-skin='bigbro'] .hp-brand h1 { color: var(--cw-text) !important; }
+  html[data-skin='bigbro'] .hp-brand p { color: var(--cw-text-subtle) !important; }
+  html[data-skin='bigbro'] .hp-search {
+    position: static !important;
+    width: 100% !important;
+    margin: 10px 0 6px;
+    display: flex;
+  }
+  html[data-skin='bigbro'] .hp-tools {
+    position: static !important;
+    width: auto !important;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 0 !important;
+    margin: 6px 0 14px;
+    border: 0;
+    background: transparent;
+  }
+  html[data-skin='bigbro'] .hp-gutter { display: none; }
+}
+
+@media (max-width: 820px) {
+  html[data-skin='bigbro'] .hp-brand {
+    background: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
+  html[data-skin='bigbro'] .hp-brand p { display: block; }
+  html[data-skin='bigbro'] .hp-head { border-radius: 0 !important; }
+}

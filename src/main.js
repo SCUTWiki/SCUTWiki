@@ -1,7 +1,8 @@
-﻿import './assets/main.css'
+import './assets/main.css'
 import './assets/theme.css'
 import './assets/home.css'
 import './assets/transition.css'
+import './assets/skin-bigbro.css'
 
 import { createApp } from 'vue'
 import router from './router'
@@ -11,6 +12,17 @@ import './composables/useTheme'
 import './composables/useReading'
 import { installPageTransition } from './composables/usePageTransition'
 import { installSeo } from './composables/useSeo'
+
+// Codex 风格皮肤：?skin=bigbro 开启，?skin=off 关闭（记在 localStorage）
+const SKIN_KEY = 'scutwiki-skin'
+{
+  const param = new URLSearchParams(window.location.search).get('skin')
+  if (param === 'bigbro') window.localStorage.setItem(SKIN_KEY, 'bigbro')
+  if (param === 'off' || param === 'default') window.localStorage.removeItem(SKIN_KEY)
+  if (window.localStorage.getItem(SKIN_KEY) === 'bigbro') {
+    document.documentElement.dataset.skin = 'bigbro'
+  }
+}
 
 const app = createApp(App)
 app.use(router)
