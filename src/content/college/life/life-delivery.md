@@ -4,6 +4,7 @@ slug: life-delivery
 section: 大学主模块
 updatedAt: 2026-11-30
 summary: 收货地址与驿站信息的填写建议。
+category: 服务
 links:
   - https://scut.wiki/life/
 files: []
