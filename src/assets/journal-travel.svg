@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 240" fill="none">
+  <defs>
+    <filter id="wob" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.015 0.04" numOctaves="2" seed="11" result="n" />
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+    <filter id="paper">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="5" result="n" />
+      <feColorMatrix in="n" type="saturate" values="0" />
+      <feComponentTransfer><feFuncA type="linear" slope="0.05" /></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <g filter="url(#wob)" stroke="#6b543a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity=".62">
+    <!-- 明信片 -->
+    <path d="M96 66l292-10 6 132-292 8z" />
+    <path d="M102 60l286-9" opacity=".5" />
+    <!-- 邮票 -->
+    <path d="M330 74l44-2 4 46-45 2z" />
+    <path d="M336 80l32-2M335 90l33-2M334 100l34-2" opacity=".55" />
+    <path d="M352 88l2 20M346 96l14-1" opacity=".5" />
+    <!-- 邮戳 -->
+    <circle cx="300" cy="122" r="22" opacity=".55" />
+    <circle cx="300" cy="122" r="16" opacity=".4" />
+    <path d="M288 118c8-3 16-3 24 0M288 128c7 2 15 2 22 0" opacity=".45" />
+    <!-- 地址线 -->
+    <path d="M128 108c46-4 92-5 138-4M128 130c40-3 80-4 120-3M128 152c44-3 88-4 132-3" opacity=".5" />
+    <!-- 航线和飞机 -->
+    <path d="M470 168c46-44 108-58 168-40" stroke-dasharray="6 9" opacity=".6" />
+    <path d="M632 124l30-12-14 22 6 16-10-12-12 8 4-14z" />
+    <!-- 罗盘 -->
+    <circle cx="512" cy="72" r="26" opacity=".5" />
+    <path d="M512 52v6M512 86v6M492 72h6M526 72h6" opacity=".5" />
+    <path d="M512 58l7 20-7-5-7 5z" opacity=".7" />
+    <!-- 胶带 -->
+    <path d="M168 196c34-6 70-8 106-6l2 14c-35-2-70 1-104 6z" opacity=".8" />
+    <!-- 小图钉 -->
+    <circle cx="676" cy="176" r="5" opacity=".7" />
+    <path d="M676 181v14" opacity=".5" />
+    <!-- 咖啡渍 -->
+    <path d="M420 196c-12 3-22-4-21-14 1-9 12-14 22-10 8 4 10 14 2 21" opacity=".35" />
+  </g>
+
+  <rect width="760" height="240" filter="url(#paper)" opacity=".6" />
+</svg>
