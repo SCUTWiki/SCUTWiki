@@ -459,3 +459,25 @@ html[data-skin='ink'] .hp-update .hp-txt b { color: var(--ik-ink); }
 /* 图标稍大一点，线稿细节更清楚 */
 html[data-skin='ink'] .hp-mod .hp-icon { width: 42px; height: 42px; }
 html[data-skin='ink'] .hp-mod .hp-icon { width: 46px; height: 46px; }
+
+/* 顶部：去掉「最新」，搜索居中 */
+html[data-skin='ink'] .hp-update { display: none !important; }
+html[data-skin='ink'] .hp-head { min-height: 76px; }
+html[data-skin='ink'] .hp-head.is-home .hp-search {
+  display: flex;
+  left: 50%;
+  right: auto;
+  top: 18px;
+  width: 360px;
+  height: 40px;
+  transform: translateX(-50%);
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+}
+html[data-skin='ink'] .hp-head.is-home .hp-search .hp-ph { flex: 1; color: var(--ik-muted); }
+html[data-skin='ink'] .hp-brand { top: 16px; }
+html[data-skin='ink'] .hp-more,
+html[data-skin='ink'] .hp-flag,
+html[data-skin='ink'] .hp-tools { top: 18px; }
+html[data-skin='ink'] .hp-bottom-search { display: none !important; }

@@ -13,13 +13,6 @@ import { useContentStats, fileTypeSummary, formatDate, typeLabel } from '../comp
 import { useInteractive } from '../composables/useInteractive'
 
 // 六个模块的固定信息；目录与代表内容优先取实际词条，没有词条时用页面里真实存在的结构
-const router = useRouter()
-const bottomQuery = ref('')
-
-function submitBottomSearch() {
-  const q = bottomQuery.value.trim()
-  if (q) router.push({ path: '/search', query: { q } })
-}
 
 const moduleDefs = [
   {
