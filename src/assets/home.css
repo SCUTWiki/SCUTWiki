@@ -388,7 +388,7 @@ body { overflow-x: hidden; }
   background: var(--hp-green-soft);
 }
 
-.hp-mod .hp-icon { width: 52px; height: 52px; color: var(--hp-cream); fill: currentColor; transition: color 0.25s; }
+.hp-mod .hp-icon { width: 52px; height: 52px; color: var(--hp-cream); fill: none; stroke: currentColor; stroke-width: 1.8; transition: color 0.25s; }
 .hp-mod:hover .hp-icon { color: var(--hp-green-soft); }
 .hp-mod .hp-name { font-size: 14px; font-weight: 600; letter-spacing: 1.5px; }
 .hp-mod .hp-desc {
@@ -1672,3 +1672,40 @@ html[data-theme='light'] .hp-panel-foot { color: rgba(18, 34, 26, 0.35); }
 .hp-desk { display: none; }
 .hp-head.is-compact .hp-more { left: auto; right: 380px; top: 42px; }
 .hp-head.is-compact .hp-more-btn { height: 34px; }
+
+/* 首页底部居中搜索 */
+.hp-bottom-search {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  width: min(560px, calc(100% - 96px));
+  margin: 8px auto 30px;
+  padding: 8px 8px 8px 16px;
+  border-radius: 999px;
+  background: var(--hp-cream);
+  color: var(--hp-ink);
+}
+html[data-skin='ink'] .hp-bottom-search { display: flex; }
+.hp-bottom-search-icon { flex: none; opacity: 0.55; }
+.hp-bottom-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 13px;
+  outline: none;
+}
+.hp-bottom-search input::placeholder { color: inherit; opacity: 0.5; }
+.hp-bottom-search button {
+  flex: none;
+  height: 34px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--hp-ink, #161616);
+  color: var(--hp-bg, #f5f5f2);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}

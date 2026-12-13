@@ -1,5 +1,6 @@
-<script setup>
+﻿<script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { useRouter } from 'vue-router'
 
 import Title from '../components/Title.vue'
 import ModuleCard from '../components/home/ModuleCard.vue'
@@ -12,6 +13,14 @@ import { useContentStats, fileTypeSummary, formatDate, typeLabel } from '../comp
 import { useInteractive } from '../composables/useInteractive'
 
 // 六个模块的固定信息；目录与代表内容优先取实际词条，没有词条时用页面里真实存在的结构
+const router = useRouter()
+const bottomQuery = ref('')
+
+function submitBottomSearch() {
+  const q = bottomQuery.value.trim()
+  if (q) router.push({ path: '/search', query: { q } })
+}
+
 const moduleDefs = [
   {
     module: 'college',
@@ -195,6 +204,57 @@ const railItems = [
               <span class="hp-gutter-label">页面索引</span>
               <div class="hp-gutter-line" />
               <HomeRail :items="railItems" />
+
+              <!-- 最新推送：移到左侧栏 -->
+              <section id="home-push" class="hp-push" aria-label="最新推送">
+                <div class="hp-push-head">
+                  <h2>推送</h2>
+                  <span class="hp-line" />
+                </div>
+                <div
+                  class="hp-push-card"
+                  @mouseenter="pushPaused = true"
+                  @mouseleave="pushPaused = false"
+                  @touchstart.passive="onPushTouchStart"
+                  @touchend="onPushTouchEnd"
+                >
+                  <Transition name="hp-swap" mode="out-in">
+                    <RouterLink
+                      v-if="currentPush"
+                      :key="currentPush.slug"
+                      class="hp-push-link"
+                      :to="currentPush.href"
+                    >
+                      <div class="hp-thumb">
+                        <span class="hp-thumb-num">{{ String(pushIndex + 1).padStart(2, '0') }}</span>
+                        <span class="hp-thumb-total">/ {{ String(pushItems.length).padStart(2, '0') }}</span>
+                      </div>
+                      <div class="hp-push-text">
+                        <h3>{{ currentPush.title }}</h3>
+                        <p>{{ currentPush.summary }}</p>
+                        <p class="hp-push-meta">
+                          更新于 {{ formatDate(currentPush.updatedAt) }} · {{ currentPush.section }}
+                        </p>
+                      </div>
+                    </RouterLink>
+                    <div v-else key="empty" class="hp-push-link">
+                      <div class="hp-thumb">暂无</div>
+                      <div class="hp-push-text"><h3>还没有可展示的内容</h3></div>
+                    </div>
+                  </Transition>
+
+                  <div v-if="pushItems.length > 1" class="hp-push-dots">
+                    <button
+                      v-for="(item, i) in pushItems"
+                      :key="item.slug"
+                      type="button"
+                      :class="{ on: i === pushIndex }"
+                      :aria-label="`第 ${i + 1} 篇：${item.title}`"
+                      @click="goToPush(i)"
+                    />
+                  </div>
+                </div>
+              </section>
             </template>
           </div>
 
@@ -212,56 +272,6 @@ const railItems = [
                 :featured="item.featured"
               />
             </section>
-
-            <section id="home-push" class="hp-push" aria-label="最新推送">
-              <div class="hp-push-head">
-                <h2>推送</h2>
-                <span class="hp-line" />
-              </div>
-              <div
-                class="hp-push-card"
-                @mouseenter="pushPaused = true"
-                @mouseleave="pushPaused = false"
-                @touchstart.passive="onPushTouchStart"
-                @touchend="onPushTouchEnd"
-              >
-                <Transition name="hp-swap" mode="out-in">
-                  <RouterLink
-                    v-if="currentPush"
-                    :key="currentPush.slug"
-                    class="hp-push-link"
-                    :to="currentPush.href"
-                  >
-                    <div class="hp-thumb">
-                      <span class="hp-thumb-num">{{ String(pushIndex + 1).padStart(2, '0') }}</span>
-                      <span class="hp-thumb-total">/ {{ String(pushItems.length).padStart(2, '0') }}</span>
-                    </div>
-                    <div class="hp-push-text">
-                      <h3>{{ currentPush.title }}</h3>
-                      <p>{{ currentPush.summary }}</p>
-                      <p class="hp-push-meta">
-                        更新于 {{ formatDate(currentPush.updatedAt) }} · {{ currentPush.section }}
-                      </p>
-                    </div>
-                  </RouterLink>
-                  <div v-else key="empty" class="hp-push-link">
-                    <div class="hp-thumb">暂无</div>
-                    <div class="hp-push-text"><h3>还没有可展示的内容</h3></div>
-                  </div>
-                </Transition>
-
-                <div v-if="pushItems.length > 1" class="hp-push-dots">
-                  <button
-                    v-for="(item, i) in pushItems"
-                    :key="item.slug"
-                    type="button"
-                    :class="{ on: i === pushIndex }"
-                    :aria-label="`第 ${i + 1} 篇：${item.title}`"
-                    @click="goToPush(i)"
-                  />
-                </div>
-              </div>
-            </section>
           </div>
 
           <aside class="hp-side">
@@ -271,6 +281,21 @@ const railItems = [
         </div>
       </div>
     </main>
+
+    <!-- 底部居中搜索 -->
+    <form class="hp-bottom-search" role="search" @submit.prevent="submitBottomSearch">
+      <svg class="hp-bottom-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="6.5" />
+        <path d="M16 16l4 4" stroke-linecap="round" />
+      </svg>
+      <input
+        v-model="bottomQuery"
+        type="search"
+        placeholder="搜索课程、老师、词条…"
+        aria-label="站内搜索"
+      />
+      <button type="submit">搜索</button>
+    </form>
 
     <div class="hp-desk" aria-hidden="true" />
     <BottomBand id="home-foot" />

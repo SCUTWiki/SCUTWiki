@@ -64,7 +64,7 @@ function goHome() {
 
 <template>
   <!-- 首页：整条绿色带 + 工具条 + 旗子 -->
-  <header v-if="variant === 'home'" class="hp-head" :class="{ 'is-compact': compact }">
+  <header v-if="variant === 'home'" class="hp-head" :class="{ 'is-compact': compact, 'is-home': variant === 'home' }">
     <div class="hp-band" aria-hidden="true">
       <svg viewBox="0 0 1512 240" preserveAspectRatio="none">
         <defs>
