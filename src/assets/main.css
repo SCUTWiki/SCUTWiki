@@ -30,3 +30,36 @@ html {
     scroll-behavior: auto;
   }
 }
+
+/* 全站「内容有误」反馈按钮 */
+.fb-btn {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: #f7f2e4;
+  color: #3a2a17;
+  border: 1px solid rgba(58, 42, 23, 0.2);
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  opacity: 0.9;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.fb-btn:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+@media (max-width: 560px) {
+  .fb-btn { right: 14px; bottom: 14px; padding: 10px; }
+  .fb-btn span { display: none; }
+}
+@media print {
+  .fb-btn { display: none; }
+}

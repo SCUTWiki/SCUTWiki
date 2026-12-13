@@ -34,6 +34,11 @@ const MODULE_CATEGORY = {
   待放: 'post',
 }
 
+/** 目录 + 子目录 → 分类，用于同一模块里内容性质不同的情况（优先级高于 MODULE_CATEGORY） */
+const SUBMODULE_CATEGORY = {
+  'more/speechNotes': 'post', // 学长分享、讲座笔记属于推文
+}
+
 /** 规范化分类写法，认不出来返回 null */
 export function normalizeCategory(value) {
   const key = String(value ?? '').trim()
@@ -43,12 +48,17 @@ export function normalizeCategory(value) {
 
 /**
  * 判断一篇 Markdown 词条归到哪个分类
- * @param {{ module: string, declared?: string }} input
+ * @param {{ module: string, submodule?: string|null, declared?: string }} input
  * @returns {{ id: string, warn?: string }}
  */
-export function categoryOfEntry({ module, declared }) {
+export function categoryOfEntry({ module, submodule, declared }) {
   const declaredId = normalizeCategory(declared)
   if (declaredId) return { id: declaredId }
+
+  if (submodule) {
+    const bySubmodule = SUBMODULE_CATEGORY[`${module}/${submodule}`]
+    if (bySubmodule) return { id: bySubmodule }
+  }
 
   const byModule = MODULE_CATEGORY[module]
   if (byModule) return { id: byModule }

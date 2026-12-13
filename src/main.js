@@ -1,4 +1,4 @@
-import './assets/main.css'
+﻿import './assets/main.css'
 import './assets/theme.css'
 import './assets/home.css'
 import './assets/transition.css'
@@ -8,6 +8,7 @@ import router from './router'
 import App from './App.vue'
 // 提前应用已保存的主题，避免刷新时闪一下
 import './composables/useTheme'
+import './composables/useReading'
 import { installPageTransition } from './composables/usePageTransition'
 import { installSeo } from './composables/useSeo'
 

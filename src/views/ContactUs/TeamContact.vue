@@ -20,6 +20,11 @@ import TeamTabs from '../../components/TeamTabs.vue'
 
       <TeamTabs />
 
+      <p class="pg-note">
+        分工一下：<strong>投稿</strong>（长文、附件）走邮件或群聊；<strong>零散问题</strong>用下面的「提问处」；
+        <strong>发现内容有误</strong>，点右下角「内容有误？」即可。
+      </p>
+
       <section class="pg-section">
         <h2>入口</h2>
         <div class="pg-grid three">
