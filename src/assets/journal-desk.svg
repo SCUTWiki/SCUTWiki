@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 240" fill="none">
+  <defs>
+    <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02 0.05" numOctaves="2" seed="7" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="3" result="n" />
+      <feColorMatrix in="n" type="saturate" values="0" />
+      <feComponentTransfer><feFuncA type="linear" slope="0.06" /></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <g filter="url(#rough)" stroke="#2f5f9e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".55">
+    <!-- 摊开的本子 -->
+    <path d="M120 74c46-12 92-14 138-6 44-10 90-10 136-1 6 1 9 5 8 11l-10 104c-1 6-5 9-11 8-42-7-85-6-127 3-44-10-87-11-130-3-7 1-11-3-11-10l5-99c1-6 3-8 9-9z" />
+    <path d="M258 68l1 110" stroke-dasharray="2 7" opacity=".55" />
+    <!-- 左页横线 -->
+    <path d="M146 98c30-5 62-6 92-2M144 118c30-4 62-5 93-1M143 138c30-4 62-5 93-1M142 158c26-3 54-4 80-1" opacity=".5" />
+    <!-- 右页便签 -->
+    <path d="M300 96l96-4 4 66-95 5z" />
+    <path d="M300 96l22-6 6 20-20 7z" opacity=".7" />
+    <path d="M318 118c22-2 46-3 68-1M318 134c20-2 42-3 64-1M318 150c14-1 30-2 44-1" opacity=".45" />
+    <!-- 铅笔 -->
+    <path d="M470 150l74-44c5-3 9-2 11 3l3 6c2 5 0 8-5 11l-76 42z" />
+    <path d="M470 150l14 8-8 6-9-6z" />
+    <path d="M547 106l7 12" opacity=".7" />
+    <!-- 胶带 -->
+    <path d="M398 176c26-6 54-9 82-8l4 16c-27-2-54 1-80 7z" opacity=".75" />
+    <path d="M398 176l-4 15M480 168l4 16" opacity=".45" />
+    <!-- 回形针 -->
+    <path d="M560 178c-8-10-4-22 6-26 9-4 17 2 16 11-1 8-8 11-14 9" />
+    <!-- 咖啡渍 -->
+    <path d="M196 190c-14 4-26-4-24-16 2-11 15-16 26-11 10 5 12 17 3 23" opacity=".4" />
+    <path d="M188 186c-7 1-12-3-11-9" opacity=".3" />
+    <!-- 虚线路标 -->
+    <path d="M604 70c22 8 24 34 6 46-12 8-12 20 2 28" stroke-dasharray="5 8" opacity=".5" />
+    <path d="M606 60l8 10-12 2" opacity=".6" />
+    <!-- 星星 -->
+    <path d="M636 150l3 8 8 1-6 6 2 8-7-4-7 4 2-8-6-6 8-1z" opacity=".45" />
+  </g>
+
+  <rect width="720" height="240" filter="url(#grain)" opacity=".5" />
+</svg>

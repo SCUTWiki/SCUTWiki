@@ -1,9 +1,10 @@
-import './assets/main.css'
+﻿import './assets/main.css'
 import './assets/theme.css'
 import './assets/home.css'
 import './assets/transition.css'
 import './assets/skin-bigbro.css'
 import './assets/skin-play.css'
+import './assets/skin-journal.css'
 
 import { createApp } from 'vue'
 import router from './router'
@@ -18,10 +19,10 @@ import { installSeo } from './composables/useSeo'
 const SKIN_KEY = 'scutwiki-skin'
 {
   const param = new URLSearchParams(window.location.search).get('skin')
-  if (param === 'bigbro' || param === 'play') window.localStorage.setItem(SKIN_KEY, param)
+  if (['bigbro', 'play', 'journal'].includes(param)) window.localStorage.setItem(SKIN_KEY, param)
   if (param === 'off' || param === 'default') window.localStorage.removeItem(SKIN_KEY)
   const savedSkin = window.localStorage.getItem(SKIN_KEY)
-  if (savedSkin === 'bigbro' || savedSkin === 'play') {
+  if (['bigbro', 'play', 'journal'].includes(savedSkin)) {
     document.documentElement.dataset.skin = savedSkin
   }
 }

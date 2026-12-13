@@ -170,18 +170,11 @@ onBeforeUnmount(() => {
   closePanel()
 })
 
-const footerLinks = [
-  { label: '关于我们', index: '01', href: '/about' },
-  { label: '联系我们 / 投稿', index: '02', href: '/contact-us' },
-  { label: '支持 / 赞助我们', index: '03', href: '/support' },
-]
-
 const railItems = [
   { id: 'home-mods', label: '模块' },
   { id: 'home-quick', label: '学生常用' },
   { id: 'home-total', label: '汇总' },
   { id: 'home-push', label: '推送' },
-  { id: 'home-foot', label: '底栏' },
 ]
 </script>
 
@@ -279,6 +272,7 @@ const railItems = [
       </div>
     </main>
 
-    <BottomBand id="home-foot" :links="footerLinks" />
+    <div class="hp-desk" aria-hidden="true" />
+    <BottomBand id="home-foot" />
   </div>
 </template>

@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useTheme } from '../composables/useTheme'
 import { useContentStats, formatDate } from '../composables/useContentStats'
@@ -16,6 +16,24 @@ const { theme, toggle: toggleTheme } = useTheme()
 
 const { open: panelOpen, toggle: togglePanel } = useInteractive()
 const pulling = ref(false)
+
+// 顶部「更多」菜单：把关于/联系/赞助收进一个按钮
+const moreOpen = ref(false)
+const moreRef = ref(null)
+const moreLinks = [
+  { label: '关于我们', index: '01', href: '/about' },
+  { label: '联系我们 / 投稿', index: '02', href: '/contact-us' },
+  { label: '支持 / 赞助我们', index: '03', href: '/support' },
+  { label: '全部词条', index: '04', href: '/wiki' },
+]
+
+function onDocumentClick(event) {
+  if (!moreRef.value?.contains(event.target)) moreOpen.value = false
+}
+
+onMounted(() => document.addEventListener('click', onDocumentClick))
+onBeforeUnmount(() => document.removeEventListener('click', onDocumentClick))
+watch(() => router.currentRoute.value.fullPath, () => { moreOpen.value = false })
 
 function onFlagClick() {
   pulling.value = false
@@ -133,6 +151,37 @@ function goHome() {
           <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" />
         </svg>
       </button>
+    </div>
+
+    <!-- 更多：关于 / 联系 / 赞助 收进一个按钮 -->
+    <div ref="moreRef" class="hp-more" :class="{ 'is-open': moreOpen }">
+      <button
+        class="hp-more-btn"
+        type="button"
+        :aria-expanded="moreOpen"
+        aria-haspopup="menu"
+        @click.stop="moreOpen = !moreOpen"
+      >
+        更多
+        <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+          <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+
+      <Transition name="hp-more-fade">
+        <nav v-if="moreOpen" class="hp-more-menu" role="menu">
+          <RouterLink
+            v-for="link in moreLinks"
+            :key="link.href"
+            :to="link.href"
+            role="menuitem"
+            @click="moreOpen = false"
+          >
+            <span>{{ link.label }}</span>
+            <em>{{ link.index }}</em>
+          </RouterLink>
+        </nav>
+      </Transition>
     </div>
 
     <!-- 倒挂三角旗：点开拉出一条目录 -->
