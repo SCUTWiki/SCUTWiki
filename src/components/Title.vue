@@ -104,15 +104,9 @@ function goHome() {
       </svg>
     </div>
 
-    <!-- Logo（沿用 assets/logo.svg） -->
+    <!-- Logo：锦鲤 + SCUTWiki -->
     <a class="hp-brand" href="/" @click.prevent="goHome">
-      <span class="hp-logo-mark">
-        <img src="../assets/logo.svg" alt="SCUTWiki" />
-      </span>
-      <span class="hp-brand-text">
-        <h1>SCUT<em>Wiki</em></h1>
-        <p>welcome, students of SCUT!</p>
-      </span>
+      <img class="hp-brand-koi" src="../assets/logo-koi.png" alt="SCUTWiki" />
     </a>
 
     <!-- 最新更新：取词条里最近更新的一篇 -->

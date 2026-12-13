@@ -481,3 +481,33 @@ html[data-skin='ink'] .hp-more,
 html[data-skin='ink'] .hp-flag,
 html[data-skin='ink'] .hp-tools { top: 18px; }
 html[data-skin='ink'] .hp-bottom-search { display: none !important; }
+
+/* 搜索回到页面底部居中；输入框聚焦和按钮悬停变蓝 */
+html[data-skin='ink'] .hp-head.is-home .hp-search { display: none !important; }
+html[data-skin='ink'] .hp-bottom-search { display: flex !important; }
+html[data-skin='ink'] .hp-bottom-search input { caret-color: var(--ik-blue); }
+html[data-skin='ink'] .hp-bottom-search:focus-within {
+  border-color: var(--ik-blue);
+  box-shadow: 0 0 0 3px var(--ik-blue-soft);
+}
+html[data-skin='ink'] .hp-bottom-search:focus-within .hp-bottom-search-icon { color: var(--ik-blue); opacity: 1; }
+html[data-skin='ink'] .hp-bottom-search:focus-within button,
+html[data-skin='ink'] .hp-bottom-search button:hover {
+  background: var(--ik-blue);
+  color: #fff;
+}
+html[data-skin='ink'] .hp-brand-koi { height: 54px; }
+html[data-skin='ink'] .hp-head { min-height: 82px; }
+html[data-skin='ink'] .hp-brand-koi { height: 62px; }
+html[data-skin='ink'] .hp-head { min-height: 86px; }
+
+/* 深色下给彩色标志一个浅色底，保证字标可读 */
+html[data-skin='ink'][data-theme='dark'] .hp-brand {
+  background: rgba(250, 250, 248, 0.94);
+  padding: 6px 12px 6px 10px;
+  border-radius: 10px;
+}
+@media (max-width: 560px) {
+  html[data-skin='ink'] .hp-brand-koi { height: 44px; }
+  html[data-skin='ink'][data-theme='dark'] .hp-brand { padding: 4px 8px; }
+}
