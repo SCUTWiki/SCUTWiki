@@ -200,10 +200,12 @@ onBeforeUnmount(() => {
       </RouterLink>
 
       <form class="se-box" role="search" @submit.prevent="submitNow">
-        <svg class="se-box-icon" viewBox="0 0 20 20" aria-hidden="true">
-          <circle cx="8.6" cy="8.6" r="5.6" fill="none" stroke="currentColor" stroke-width="1.8" />
-          <path d="M12.9 12.9L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-        </svg>
+        <button class="se-box-icon" type="submit" aria-label="搜索" title="搜索">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <circle cx="8.6" cy="8.6" r="5.6" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <path d="M12.9 12.9L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
         <input
           ref="inputRef"
           v-model="keyword"
@@ -221,7 +223,6 @@ onBeforeUnmount(() => {
         >
           ×
         </button>
-        <button class="se-box-go" type="submit">搜索</button>
       </form>
 
       <button
@@ -445,23 +446,17 @@ body:has(.se-page) #app {
   min-height: 196px;
   height: 196px;
   display: block;
-  /* 全局 .hp-head 是 width:100vw + 负外边距（为首页铺满设计），这里回到容器宽度，
-     再由 .hp-band 自己铺满整屏，避免 #app 居中后绿带整体右移 */
-  width: auto;
+  /* 和首页一致：整条头部从视口左边缘开始铺满，
+     这样 left:48px 的品牌就是「距视口左边缘 48px」，跟首页同一个位置；
+     内容区仍由 #app 居中 */
+  width: 100vw;
   margin-left: 0;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
 .se-head .hp-band {
   height: 196px;
-  /* #app 居中后绿带要重新铺满整屏，否则两侧会露出底色 */
-  width: 100vw;
-  left: 50%;
-  right: auto;
-  transform: translateX(-50%);
-}
-
-.se-head .hp-brand {
-  top: 24px;
 }
 
 /* 全局样式给窄屏品牌文字设了深色 text-fill，这条绿带上要用当前色 */
@@ -479,10 +474,10 @@ body:has(.se-page) #app {
   z-index: 2;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   width: min(720px, calc(100% - 420px));
   height: 56px;
-  padding: 0 8px 0 20px;
+  padding: 0 12px 0 6px;
   border-radius: 999px;
   border: 1px solid rgba(242, 239, 228, 0.22);
   background: rgba(15, 26, 21, 0.55);
@@ -495,11 +490,30 @@ body:has(.se-page) #app {
   box-shadow: 0 0 0 3px rgba(67, 181, 129, 0.18);
 }
 
+/* 放大镜本身就是提交按钮：点了等于按回车 */
 .se-box-icon {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: rgba(242, 239, 228, 0.7);
+  cursor: pointer;
+  transition: color 0.16s ease, background 0.16s ease;
+}
+
+.se-box-icon svg {
   width: 19px;
   height: 19px;
-  flex: none;
-  color: rgba(242, 239, 228, 0.7);
+}
+
+.se-box-icon:hover {
+  color: var(--hp-green);
+  background: rgba(242, 239, 228, 0.09);
 }
 
 .se-box-input {
@@ -532,25 +546,6 @@ body:has(.se-page) #app {
   font-size: 15px;
   line-height: 1;
   cursor: pointer;
-}
-
-.se-box-go {
-  flex: none;
-  height: 40px;
-  padding: 0 20px;
-  border: none;
-  border-radius: 999px;
-  background: var(--hp-green);
-  color: #0f1a15;
-  font-size: 14px;
-  font-weight: 700;
-  font-family: inherit;
-  cursor: pointer;
-  transition: background 0.2s ease;
-}
-
-.se-box-go:hover {
-  background: #52cca0;
 }
 
 .se-theme {
@@ -1078,15 +1073,6 @@ html[data-theme='light'] .se-box-clear {
   color: #13221b;
 }
 
-html[data-theme='light'] .se-box-go {
-  background: #1e8a60;
-  color: #f6f3ea;
-}
-
-html[data-theme='light'] .se-box-go:hover {
-  background: #19714f;
-}
-
 html[data-theme='light'] .se-summary,
 html[data-theme='light'] .se-group-hint,
 html[data-theme='light'] .se-empty,
@@ -1224,6 +1210,16 @@ html[data-theme='light'] .se-kind-inline {
 html[data-theme='light'] .se-cap {
   color: #13221b;
   opacity: 0.55;
+}
+
+@media (max-width: 1100px) {
+  /* 窄一点时 #app 就是整屏宽，直接吃掉左侧内边距对齐视口左边缘，
+     避免 .se-head 靠 50% 居中时被左右不等内边距推偏几像素、左边露一条底色 */
+  .se-head {
+    left: 0;
+    transform: none;
+    margin-left: -2rem;
+  }
 }
 
 @media (max-width: 1080px) {
