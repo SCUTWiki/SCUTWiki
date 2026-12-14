@@ -388,7 +388,7 @@ body { overflow-x: hidden; }
   background: var(--hp-green-soft);
 }
 
-.hp-mod .hp-icon { width: 52px; height: 52px; color: var(--hp-cream); fill: currentColor; transition: color 0.25s; }
+.hp-mod .hp-icon { width: 52px; height: 52px; color: var(--hp-cream); fill: none; stroke: currentColor; stroke-width: 1.8; transition: color 0.25s; }
 .hp-mod:hover .hp-icon { color: var(--hp-green-soft); }
 .hp-mod .hp-name { font-size: 14px; font-weight: 600; letter-spacing: 1.5px; }
 .hp-mod .hp-desc {
@@ -1532,7 +1532,6 @@ html[data-theme='light'] .hp-push-dots button { border-color: rgba(19, 34, 27, 0
   position: absolute;
   inset: 0;
   width: 100%;
-  height: 100%;
   padding: 10px 8px;
   border-radius: 8px;
   background: var(--hp-bg);
@@ -1624,3 +1623,261 @@ html[data-theme='light'] .hp-panel-btn:hover {
   color: #1d5b45;
 }
 html[data-theme='light'] .hp-panel-foot { color: rgba(18, 34, 26, 0.35); }
+
+/* 顶部「更多」菜单（关于/联系/赞助） */
+.hp-more { position: absolute; left: 360px; top: 92px; z-index: 7; }
+.hp-more-btn {
+  height: 38px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--hp-cream);
+  color: var(--hp-ink);
+  font-size: 12px;
+  cursor: pointer;
+}
+.hp-more-menu {
+  position: absolute;
+  left: 0;
+  top: 46px;
+  min-width: 196px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  background: #fffdf7;
+  border: 1px solid rgba(19, 34, 27, 0.14);
+  border-radius: 12px;
+  box-shadow: 0 18px 30px -18px rgba(0, 0, 0, 0.5);
+}
+.hp-more-menu a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  color: #13221b;
+}
+.hp-more-menu a:hover { background: rgba(19, 34, 27, 0.06); }
+.hp-more-menu em { font-style: normal; font-size: 10px; opacity: 0.35; }
+.hp-more-fade-enter-active, .hp-more-fade-leave-active { transition: opacity 0.16s ease, transform 0.16s ease; }
+.hp-more-fade-enter-from, .hp-more-fade-leave-to { opacity: 0; transform: translateY(-4px); }
+
+/* 手帐皮肤里的桌面插画容器 */
+.hp-desk { display: none; }
+.hp-head.is-compact .hp-more { left: auto; right: 380px; top: 42px; }
+.hp-head.is-compact .hp-more-btn { height: 34px; }
+
+/* 首页底部居中搜索 */
+.hp-bottom-search {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  width: min(560px, calc(100% - 96px));
+  margin: 8px auto 30px;
+  padding: 8px 8px 8px 16px;
+  border-radius: 999px;
+  background: var(--hp-cream);
+  color: var(--hp-ink);
+}
+html[data-skin='ink'] .hp-bottom-search { display: flex; }
+.hp-bottom-search-icon { flex: none; opacity: 0.55; }
+.hp-bottom-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 13px;
+  outline: none;
+}
+.hp-bottom-search input::placeholder { color: inherit; opacity: 0.5; }
+.hp-bottom-search button {
+  flex: none;
+  height: 34px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--hp-ink, #161616);
+  color: var(--hp-bg, #f5f5f2);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* 新品牌标志（锦鲤 + 字标） */
+.hp-brand-koi {
+  display: block;
+  height: 56px;
+  width: auto;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
+}
+.hp-head.is-compact .hp-brand-koi { height: 38px; }
+
+/* 品牌：图标与文字横向排列 */
+.hp-brand { gap: 10px; }
+.hp-brand-mark { display: block; height: 46px; width: auto; }
+.hp-brand-word {
+  position: relative;
+  display: block;
+  height: 15px;
+  aspect-ratio: 946 / 145;
+}
+.hp-brand-word-base {
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  -webkit-mask: url("./logo-word.png") center / contain no-repeat;
+  mask: url("./logo-word.png") center / contain no-repeat;
+}
+.hp-brand-word-color {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  clip-path: inset(0 50% 0 50%);
+  transition: clip-path 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.hp-brand:hover .hp-brand-word-color,
+.hp-brand:focus-visible .hp-brand-word-color {
+  clip-path: inset(0 0 0 0);
+}
+.hp-head.is-compact .hp-brand-mark { height: 34px; }
+.hp-head.is-compact .hp-brand-word { height: 11px; }
+
+/* 主题开关占位：工具组自适应宽度 */
+.hp-tools { width: auto; min-width: 112px; gap: 6px; padding: 0 8px; }
+
+/* 打开互动面板时左栏内容被替换，给一个最小高度避免塌陷 */
+.hp-gutter { min-height: 480px; }
+.hp-panel { min-height: 480px; }
+@media (max-width: 820px) {
+  .hp-gutter { min-height: 0; }
+}
+
+/* 模块卡：右下角的大号 emoji 水印（参考西邮 wiki 的模块卡） */
+.hp-mod-emoji {
+  position: absolute;
+  right: 10px;
+  top: 26px;
+  z-index: 0;
+  font-size: 58px;
+  line-height: 1;
+  opacity: 0.1;
+  pointer-events: none;
+  transform: rotate(-6deg);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.hp-mod-front > *:not(.hp-mod-emoji) { position: relative; z-index: 1; }
+.hp-mod:hover .hp-mod-emoji { transform: rotate(-2deg) scale(1.04); opacity: 0.18; }
+html[data-skin='ink'] .hp-mod-emoji { filter: grayscale(1); opacity: 0.1; }
+html[data-skin='ink'] .hp-mod:hover .hp-mod-emoji { opacity: 0.16; }
+html[data-skin='journal'] .hp-mod-emoji { left: 8px; right: auto; top: auto; bottom: 10px; opacity: 0.13; }
+
+/* 模块主图标：直接用 emoji（参考西邮 wiki 的模块卡） */
+.hp-mod-emoji-main {
+  display: block;
+  font-size: 44px;
+  line-height: 1;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
+  transition: transform 0.3s cubic-bezier(0.34, 1.4, 0.5, 1);
+}
+.hp-mod:hover .hp-mod-emoji-main { transform: scale(1.08) rotate(-3deg); }
+html[data-skin='ink'] .hp-mod-emoji-main { filter: none; }
+
+/* 模块卡背景：放大的灰度 emoji，浅色铺在文字后面 */
+.hp-mod-face { overflow: hidden; }
+.hp-mod-emoji {
+  position: absolute;
+  right: -14px;
+  bottom: -26px;
+  z-index: 0;
+  font-size: 140px;
+  line-height: 1;
+  opacity: 0.16;
+  filter: grayscale(1) contrast(0.9);
+  pointer-events: none;
+  transform: rotate(-8deg);
+  transition: opacity 0.3s ease, transform 0.4s ease;
+}
+.hp-mod:hover .hp-mod-emoji { opacity: 0.22; transform: rotate(-5deg) scale(1.03); }
+.hp-mod-front > *:not(.hp-mod-emoji) { position: relative; z-index: 1; }
+html[data-skin='ink'][data-theme='light'] .hp-mod-emoji { opacity: 0.12; }
+
+/* 背景 emoji：调小、调浅，避免压住文字 */
+.hp-mod-emoji { font-size: 116px; right: -10px; bottom: -28px; opacity: 0.12; }
+html[data-skin='ink'][data-theme='dark'] .hp-mod-emoji {
+  filter: grayscale(1) brightness(2.3);
+  opacity: 0.1;
+}
+html[data-skin='ink'][data-theme='light'] .hp-mod-emoji {
+  filter: grayscale(1) brightness(1.15);
+  opacity: 0.09;
+}
+html[data-skin='ink'][data-theme='dark'] .hp-mod-emoji {
+  filter: grayscale(1) brightness(4);
+  opacity: 0.08;
+}
+
+/* 模块卡：彩色 emoji 放大居中，作为浅色背景 */
+.hp-mod-emoji {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  right: auto;
+  bottom: auto;
+  z-index: 0;
+  font-size: 124px;
+  line-height: 1;
+  opacity: 0.16;
+  filter: none;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.4s ease;
+}
+.hp-mod:hover .hp-mod-emoji { opacity: 0.22; transform: translate(-50%, -50%) scale(1.04); }
+html[data-skin='ink'][data-theme='dark'] .hp-mod-emoji { filter: none; opacity: 0.18; }
+html[data-skin='ink'][data-theme='light'] .hp-mod-emoji { filter: none; opacity: 0.14; }
+
+/* 模块卡：彩色 emoji 放大居中，浅色铺底 */
+.hp-mod-emoji {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  right: auto;
+  bottom: auto;
+  z-index: 0;
+  font-size: 132px;
+  line-height: 1;
+  opacity: 0.12;
+  filter: none;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.4s ease;
+}
+.hp-mod:hover .hp-mod-emoji { opacity: 0.18; transform: translate(-50%, -50%) scale(1.04); }
+html[data-skin='ink'][data-theme='dark'] .hp-mod-emoji { filter: none; opacity: 0.14; }
+html[data-skin='ink'][data-theme='light'] .hp-mod-emoji { filter: none; opacity: 0.1; }
+.hp-mod-front > *:not(.hp-mod-emoji) { position: relative; z-index: 1; }
+
+/* 背景 emoji：再压淡一点，只留一层颜色 */
+.hp-mod-emoji { font-size: 120px; opacity: 0.08; filter: saturate(0.95) blur(0.6px); }
+html[data-skin='ink'][data-theme='dark'] .hp-mod-emoji { opacity: 0.09; }
+html[data-skin='ink'][data-theme='light'] .hp-mod-emoji { opacity: 0.07; }
+.hp-mod:hover .hp-mod-emoji { opacity: 0.12; }
+
+/* 背景 emoji：提高可见度 */
+.hp-mod-emoji { opacity: 0.18; filter: saturate(1) blur(0.3px); }
+html[data-skin='ink'][data-theme='dark'] .hp-mod-emoji { opacity: 0.2; }
+html[data-skin='ink'][data-theme='light'] .hp-mod-emoji { opacity: 0.16; }
+.hp-mod:hover .hp-mod-emoji { opacity: 0.26; }
+
+/* 主题切换性能：去掉大 emoji 的模糊滤镜，避免切换时部分卡片重绘滞后 */
+.hp-mod-emoji { filter: none; }
+html[data-skin='ink'][data-theme='dark'] .hp-mod-emoji { filter: none; }
+html[data-skin='ink'][data-theme='light'] .hp-mod-emoji { filter: none; }

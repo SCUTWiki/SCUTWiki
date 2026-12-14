@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory } from 'vue-router'
+﻿import { createRouter, createWebHistory } from 'vue-router'
 import Home from '../views/Home.vue'
 // 首页直接加载，其余页面按需加载，减小首屏 JS
 const College = () => import('../views/College/WikiHome.vue')
@@ -16,10 +16,10 @@ const More = () => import('../views/More/More.vue')
 const About = () => import('../views/aboutUs/About.vue')
 const TeamContact = () => import('../views/ContactUs/TeamContact.vue')
 const Support = () => import('../views/SupportUs/Support.vue')
-const WikiList = () => import('../views/wiki/WikiList.vue')
+const SummaryPage = () => import('../views/wiki/SummaryPage.vue')
+const Skills = () => import('../views/wiki/Skills.vue')
+const SkillDetail = () => import('../views/wiki/SkillDetail.vue')
 const WikiEntry = () => import('../views/wiki/WikiEntry.vue')
-const FileList = () => import('../views/wiki/FileList.vue')
-const LinkList = () => import('../views/wiki/LinkList.vue')
 const SearchView = () => import('../views/Search/SearchView.vue')
 // 限时词斗蛐蛐入口暂时下线，代码保留，恢复时取消下面两行注释即可
 // const CricketGame = () => import('../views/Cricket/CricketGame.vue')
@@ -45,10 +45,12 @@ const routes = [
   { path: '/about', name: 'about', component: About },
   { path: '/contact-us', name: 'team-contact', component: TeamContact },
   { path: '/support', name: 'support', component: Support },
-  { path: '/wiki', name: 'wiki', component: WikiList },
+  { path: '/skills', name: 'skills', component: Skills },
+  { path: '/skills/:slug', name: 'skill-detail', component: SkillDetail },
+  { path: '/wiki', name: 'wiki', component: SummaryPage },
+  { path: '/files', name: 'files', component: SummaryPage },
+  { path: '/links', name: 'links', component: SummaryPage },
   { path: '/wiki/:slug', name: 'wiki-entry', component: WikiEntry },
-  { path: '/files', name: 'files', component: FileList },
-  { path: '/links', name: 'links', component: LinkList },
   { path: '/search', name: 'search', component: SearchView },
   // { path: '/cricket', name: 'cricket', component: CricketGame },
 ]

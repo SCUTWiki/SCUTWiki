@@ -1,16 +1,9 @@
 <script setup>
-import { useRouter } from 'vue-router'
-import { useContentStats } from '../../composables/useContentStats'
+import { ref } from 'vue'
+import RandomWheel from './RandomWheel.vue'
 
 const emit = defineEmits(['close'])
-const router = useRouter()
-const { entries } = useContentStats()
-
-function randomEntry() {
-  if (!entries.length) return
-  router.push(entries[Math.floor(Math.random() * entries.length)].href)
-  emit('close')
-}
+const showWheel = ref(false)
 </script>
 
 <template>
@@ -22,8 +15,10 @@ function randomEntry() {
       </button>
     </header>
 
-    <button class="hp-panel-btn" type="button" @click="randomEntry">随机摇一篇</button>
+    <button class="hp-panel-btn" type="button" @click="showWheel = true">随机抽一篇</button>
 
-    <footer class="hp-panel-foot">{{ entries.length }} 篇</footer>
+    <RandomWheel v-if="showWheel" @close="showWheel = false" />
+
+    <footer class="hp-panel-foot">点转盘，抽到哪篇读哪篇</footer>
   </aside>
 </template>

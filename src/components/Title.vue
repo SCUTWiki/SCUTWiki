@@ -1,9 +1,10 @@
-<script setup>
-import { computed, ref } from 'vue'
+﻿<script setup>
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
-import { useTheme } from '../composables/useTheme'
+import ThemeSwitch from '../components/ThemeSwitch.vue'
 import { useContentStats, formatDate } from '../composables/useContentStats'
 import { useInteractive } from '../composables/useInteractive'
+import { useCommand } from '../composables/useCommand'
 
 defineProps({
   variant: { type: String, default: 'home' },
@@ -12,10 +13,30 @@ defineProps({
 })
 
 const router = useRouter()
-const { theme, toggle: toggleTheme } = useTheme()
+
 
 const { open: panelOpen, toggle: togglePanel } = useInteractive()
+const { show: showCommand } = useCommand()
 const pulling = ref(false)
+
+// 顶部「更多」菜单：把关于/联系/赞助收进一个按钮
+const moreOpen = ref(false)
+const moreRef = ref(null)
+const moreLinks = [
+  { label: '关于我们', href: '/about' },
+  { label: '联系我们 / 投稿', href: '/contact-us' },
+  { label: '支持 / 赞助我们', href: '/support' },
+  { label: '技能库', href: '/skills' },
+  { label: '全部词条', href: '/wiki' },
+]
+
+function onDocumentClick(event) {
+  if (!moreRef.value?.contains(event.target)) moreOpen.value = false
+}
+
+onMounted(() => document.addEventListener('click', onDocumentClick))
+onBeforeUnmount(() => document.removeEventListener('click', onDocumentClick))
+watch(() => router.currentRoute.value.fullPath, () => { moreOpen.value = false })
 
 function onFlagClick() {
   pulling.value = false
@@ -38,6 +59,13 @@ const updateText = computed(() =>
 )
 
 
+const headerQuery = ref('')
+
+function submitHeaderSearch() {
+  const q = headerQuery.value.trim()
+  if (q) router.push({ path: '/search', query: { q } })
+}
+
 function goHome() {
   router.push('/')
 }
@@ -46,7 +74,7 @@ function goHome() {
 
 <template>
   <!-- 首页：整条绿色带 + 工具条 + 旗子 -->
-  <header v-if="variant === 'home'" class="hp-head" :class="{ 'is-compact': compact }">
+  <header v-if="variant === 'home'" class="hp-head" :class="{ 'is-compact': compact, 'is-home': variant === 'home' }">
     <div class="hp-band" aria-hidden="true">
       <svg viewBox="0 0 1512 240" preserveAspectRatio="none">
         <defs>
@@ -86,14 +114,12 @@ function goHome() {
       </svg>
     </div>
 
-    <!-- Logo（沿用 assets/logo.svg） -->
+    <!-- Logo：图标 + 文字（横向） -->
     <a class="hp-brand" href="/" @click.prevent="goHome">
-      <span class="hp-logo-mark">
-        <img src="../assets/logo.svg" alt="SCUTWiki" />
-      </span>
-      <span class="hp-brand-text">
-        <h1>SCUT<em>Wiki</em></h1>
-        <p>welcome, students of SCUT!</p>
+      <img class="hp-brand-mark" src="../assets/logo-mark.png" alt="" />
+      <span class="hp-brand-word">
+        <span class="hp-brand-word-base" aria-hidden="true" />
+        <img class="hp-brand-word-color" src="../assets/logo-word.png" alt="SCUTWiki" />
       </span>
     </a>
 
@@ -105,10 +131,21 @@ function goHome() {
     </RouterLink>
 
     <!-- 搜索：跳转到独立搜索页 -->
-    <RouterLink class="hp-tool hp-search hp-search-link" to="/search" aria-label="搜索">
-      <span class="hp-ph">搜索课程、老师、词条…</span>
-      <span class="hp-key">⌘K</span>
-    </RouterLink>
+    <form class="hp-tool hp-search hp-search-form" role="search" @submit.prevent="submitHeaderSearch">
+      <svg class="hp-search-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="6.5" />
+        <path d="M16 16l4 4" stroke-linecap="round" />
+      </svg>
+      <input
+        v-model="headerQuery"
+        class="hp-search-input"
+        type="search"
+        placeholder="搜索课程、老师、词条…"
+        aria-label="搜索"
+      />
+      <button class="hp-search-cmd" type="button" aria-label="命令面板" title="命令面板（⌘K）" @click="showCommand">⌘K</button>
+      <button class="hp-search-submit" type="submit">搜索</button>
+    </form>
 
     <!-- 仓库 + 主题 -->
     <div class="hp-tool hp-tools">
@@ -124,15 +161,37 @@ function goHome() {
         </svg>
       </a>
       <span class="hp-div" />
-      <button class="hp-ic" type="button" :title="theme === 'dark' ? '切换到浅色' : '切换到深色'" @click="toggleTheme">
-        <svg v-if="theme === 'dark'" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" />
-        </svg>
-        <svg v-else width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-          <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" />
+      <ThemeSwitch />
+    </div>
+
+    <!-- 更多：关于 / 联系 / 赞助 收进一个按钮 -->
+    <div ref="moreRef" class="hp-more" :class="{ 'is-open': moreOpen }">
+      <button
+        class="hp-more-btn"
+        type="button"
+        :aria-expanded="moreOpen"
+        aria-haspopup="menu"
+        @click.stop="moreOpen = !moreOpen"
+      >
+        更多
+        <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+          <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </button>
+
+      <Transition name="hp-more-fade">
+        <nav v-if="moreOpen" class="hp-more-menu" role="menu">
+          <RouterLink
+            v-for="link in moreLinks"
+            :key="link.href"
+            :to="link.href"
+            role="menuitem"
+            @click="moreOpen = false"
+          >
+            <span>{{ link.label }}</span>
+          </RouterLink>
+        </nav>
+      </Transition>
     </div>
 
     <!-- 倒挂三角旗：点开拉出一条目录 -->

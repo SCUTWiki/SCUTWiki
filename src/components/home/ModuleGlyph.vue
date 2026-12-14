@@ -3,20 +3,56 @@ defineProps({
   name: { type: String, required: true },
 })
 
-// 六个模块的填充图标（实心图形，不是描边）
+// 六个模块的极简线稿：牌坊、红楼、社团旗、分支、信笺、书
 const paths = {
-  hall: '<path d="M6 42V19l7-8h22l7 8v23h-9V27H15v15H6z"/><rect x="19" y="33" width="10" height="9"/>',
-  academy:
-    '<path d="M10 14h28v24H10z"/><path d="M16 8h16v5H16z"/><path d="M17 21h14v3H17zM17 27h14v3H17zM17 33h9v3h-9z"/>',
-  org: '<circle cx="18" cy="19" r="8"/><circle cx="31" cy="19" r="8"/><circle cx="24.5" cy="31" r="8"/>',
-  branch:
-    '<circle cx="17" cy="13" r="6"/><circle cx="34" cy="35" r="6"/><path d="M17 19v6a10 10 0 0 0 10 10h1v-6h-1a4 4 0 0 1-4-4v-6z"/>',
-  phone:
-    '<path d="M16.5 10.5c-4 .5-6.3 3.9-5.6 7.8 1.9 11.4 11.4 20.9 22.8 22.8 3.9.7 7.3-1.6 7.8-5.6v-4.6l-8.6-3.3-3.9 3.9c-4-2.1-7.1-5.2-9.2-9.2l3.9-3.9-3.3-8.6z"/>',
-  person: '<circle cx="27" cy="11" r="5.5"/><path d="M24.5 18 22 30l9 11h-6l-8-10 2-8-7 10-3-4 8-11z"/>',
+  // 大学主模块：牌坊校门
+  hall: `
+    <path d="M8 16h32" />
+    <path d="M13 16v21M35 16v21" />
+    <path d="M8 37h32M6 41h36" />
+  `,
+  // 学院模块：红砖楼
+  academy: `
+    <path d="M9 20l15-7 15 7" />
+    <path d="M12 20v18h24V20" />
+    <path d="M20 38v-8h8v8" />
+  `,
+  // 组织模块：社团旗 + 一个人
+  org: `
+    <path d="M13 9v31" />
+    <path d="M13 10l13 5-13 5z" />
+    <circle cx="36" cy="28" r="3.4" />
+    <path d="M29 41c0-3.9 3.1-7 7-7s7 3.1 7 7" />
+  `,
+  // 开源模块：代码尖括号
+  branch: `
+    <path d="M18 15l-9 9 9 9" />
+    <path d="M30 15l9 9-9 9" />
+    <path d="M27 11l-6 26" />
+  `,
+  // 联系模块：信笺
+  phone: `
+    <path d="M6 16h36v20H6z" />
+    <path d="M6 17l18 12 18-12" />
+  `,
+  // 其他模块：摊开的书
+  person: `
+    <path d="M24 15c-5-2-11-2-17-1v22c6-1 12-1 17 1 5-2 11-2 17-1V14c-6-1-12-1-17 1z" />
+    <path d="M24 15v22" />
+  `,
 }
 </script>
 
 <template>
-  <svg class="hp-icon" viewBox="0 0 48 48" aria-hidden="true" v-html="paths[name]" />
+  <svg
+    class="hp-icon"
+    viewBox="0 0 48 48"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.9"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+    v-html="paths[name]"
+  />
 </template>
