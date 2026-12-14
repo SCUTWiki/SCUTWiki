@@ -17,6 +17,8 @@ const About = () => import('../views/aboutUs/About.vue')
 const TeamContact = () => import('../views/ContactUs/TeamContact.vue')
 const Support = () => import('../views/SupportUs/Support.vue')
 const SummaryPage = () => import('../views/wiki/SummaryPage.vue')
+const Skills = () => import('../views/wiki/Skills.vue')
+const SkillDetail = () => import('../views/wiki/SkillDetail.vue')
 const WikiEntry = () => import('../views/wiki/WikiEntry.vue')
 const SearchView = () => import('../views/Search/SearchView.vue')
 // 限时词斗蛐蛐入口暂时下线，代码保留，恢复时取消下面两行注释即可
@@ -43,6 +45,8 @@ const routes = [
   { path: '/about', name: 'about', component: About },
   { path: '/contact-us', name: 'team-contact', component: TeamContact },
   { path: '/support', name: 'support', component: Support },
+  { path: '/skills', name: 'skills', component: Skills },
+  { path: '/skills/:slug', name: 'skill-detail', component: SkillDetail },
   { path: '/wiki', name: 'wiki', component: SummaryPage },
   { path: '/files', name: 'files', component: SummaryPage },
   { path: '/links', name: 'links', component: SummaryPage },

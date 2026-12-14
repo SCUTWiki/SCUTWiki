@@ -26,6 +26,7 @@ const moreLinks = [
   { label: '关于我们', href: '/about' },
   { label: '联系我们 / 投稿', href: '/contact-us' },
   { label: '支持 / 赞助我们', href: '/support' },
+  { label: '技能库', href: '/skills' },
   { label: '全部词条', href: '/wiki' },
 ]
 

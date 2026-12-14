@@ -706,3 +706,6 @@ html[data-skin='ink'] .hp-more { right: 228px; }
   html[data-skin='ink'] .hp-flag { right: 132px; }
   html[data-skin='ink'] .hp-tools { right: 20px; }
 }
+
+/* 顶栏不再裁剪绝对定位的下拉菜单 */
+html[data-skin='ink'] .hp-head { overflow: visible; }

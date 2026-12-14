@@ -8,6 +8,7 @@ import QuickFolder from '../components/home/QuickFolder.vue'
 import StatsLedger from '../components/home/StatsLedger.vue'
 import BottomBand from '../components/home/BottomBand.vue'
 import InteractivePanel from '../components/home/InteractivePanel.vue'
+import SkillShelf from '../components/home/SkillShelf.vue'
 import { useContentStats, fileTypeSummary, formatDate, typeLabel } from '../composables/useContentStats'
 import { useInteractive } from '../composables/useInteractive'
 
@@ -251,6 +252,8 @@ onBeforeUnmount(() => {
                   </div>
                 </div>
               </section>
+
+              <SkillShelf />
             </template>
           </div>
 
