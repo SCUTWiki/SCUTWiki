@@ -7,7 +7,6 @@ import ModuleCard from '../components/home/ModuleCard.vue'
 import QuickFolder from '../components/home/QuickFolder.vue'
 import StatsLedger from '../components/home/StatsLedger.vue'
 import BottomBand from '../components/home/BottomBand.vue'
-import HomeRail from '../components/home/HomeRail.vue'
 import InteractivePanel from '../components/home/InteractivePanel.vue'
 import { useContentStats, fileTypeSummary, formatDate, typeLabel } from '../composables/useContentStats'
 import { useInteractive } from '../composables/useInteractive'
@@ -28,6 +27,7 @@ const moduleDefs = [
     index: '01',
     name: '大学主模块',
     glyph: 'hall',
+    emoji: '🏫',
     href: '/college',
     desc: '报到、选课、考试与绩点，<br>新生最常走的那条路',
     fallbackToc: ['校园', '学习', '生活'],
@@ -38,6 +38,7 @@ const moduleDefs = [
     index: '02',
     name: '学院模块',
     glyph: 'academy',
+    emoji: '🔬',
     href: '/faculty',
     desc: '按学院划分的课程、<br>导师与实验室信息',
     fallbackToc: ['学院图鉴'],
@@ -48,6 +49,7 @@ const moduleDefs = [
     index: '03',
     name: '组织模块',
     glyph: 'org',
+    emoji: '👥',
     href: '/club',
     desc: '校级与院级组织、<br>社团的招新与活动',
     fallbackToc: ['校级组织', '院级组织', '社团'],
@@ -58,6 +60,7 @@ const moduleDefs = [
     index: '04',
     name: '开源模块',
     glyph: 'branch',
+    emoji: '💻',
     href: '/opensource',
     desc: '同学做的小工具、<br>脚本与开源项目',
     fallbackToc: ['项目动态', '新贡献者入门', '公告与动态', '快速入口'],
@@ -68,6 +71,7 @@ const moduleDefs = [
     index: '05',
     name: '联系模块',
     glyph: 'phone',
+    emoji: '✉️',
     href: '/contact',
     desc: '老师、学长与合作者<br>的联系方式',
     fallbackToc: ['学院导师联系方式', '校园交流群', '学院与辅导员联系方式', '校园生活服务'],
@@ -78,6 +82,7 @@ const moduleDefs = [
     index: '06',
     name: '其他模块',
     glyph: 'person',
+    emoji: '📚',
     href: '/more',
     desc: '杂文、群分享、<br>兴趣与随手记',
     fallbackToc: ['常见风险', '箴言', '杂文'],
@@ -180,12 +185,6 @@ onBeforeUnmount(() => {
   closePanel()
 })
 
-const railItems = [
-  { id: 'home-mods', label: '模块' },
-  { id: 'home-quick', label: '学生常用' },
-  { id: 'home-total', label: '汇总' },
-  { id: 'home-push', label: '推送' },
-]
 </script>
 
 <template>
@@ -195,17 +194,13 @@ const railItems = [
     <main class="hp-main">
       <div class="hp-wrap">
         <div class="hp-grid">
-          <!-- 左侧：默认是页面索引，点顶部旗子切换成互动面板 -->
+          <!-- 左侧：推送，点顶部旗子切换成互动面板 -->
           <div class="hp-gutter">
             <Transition name="hp-panel-pop">
               <InteractivePanel v-if="panelOpen" @close="closePanel" />
             </Transition>
 
             <template v-if="!panelOpen">
-              <span class="hp-gutter-label">页面索引</span>
-              <div class="hp-gutter-line" />
-              <HomeRail :items="railItems" />
-
               <!-- 最新推送：移到左侧栏 -->
               <section id="home-push" class="hp-push" aria-label="最新推送">
                 <div class="hp-push-head">
@@ -268,6 +263,7 @@ const railItems = [
                 :name="item.name"
                 :desc="item.desc"
                 :glyph="item.glyph"
+                :emoji="item.emoji"
                 :href="item.href"
                 :toc="item.toc"
                 :featured="item.featured"

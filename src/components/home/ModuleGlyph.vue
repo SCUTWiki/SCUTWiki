@@ -17,21 +17,18 @@ const paths = {
     <path d="M12 20v18h24V20" />
     <path d="M20 38v-8h8v8" />
   `,
-  // 组织模块：社团旗与人群
+  // 组织模块：社团旗 + 一个人
   org: `
-    <path d="M14 10v30" />
-    <path d="M14 11l13 5-13 5z" />
-    <circle cx="14" cy="34" r="3" />
-    <circle cx="24" cy="36" r="3" />
-    <circle cx="34" cy="34" r="3" />
+    <path d="M13 9v31" />
+    <path d="M13 10l13 5-13 5z" />
+    <circle cx="36" cy="28" r="3.4" />
+    <path d="M29 41c0-3.9 3.1-7 7-7s7 3.1 7 7" />
   `,
-  // 开源模块：代码分支
+  // 开源模块：代码尖括号
   branch: `
-    <circle cx="14" cy="13" r="4" />
-    <circle cx="14" cy="35" r="4" />
-    <circle cx="34" cy="24" r="4" />
-    <path d="M14 17v14" />
-    <path d="M14 21c0 5 9 9 16 9" />
+    <path d="M18 15l-9 9 9 9" />
+    <path d="M30 15l9 9-9 9" />
+    <path d="M27 11l-6 26" />
   `,
   // 联系模块：信笺
   phone: `

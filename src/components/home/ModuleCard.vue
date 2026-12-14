@@ -1,7 +1,6 @@
-﻿<script setup>
+<script setup>
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import ModuleGlyph from './ModuleGlyph.vue'
 
 const props = defineProps({
   href: { type: String, default: '#' },
@@ -9,6 +8,7 @@ const props = defineProps({
   name: { type: String, required: true },
   desc: { type: String, default: '' },
   glyph: { type: String, required: true },
+  emoji: { type: String, default: '' },
   toc: { type: Array, default: () => [] },
   featured: { type: String, default: '代表内容待补充' },
 })
@@ -81,15 +81,13 @@ onBeforeUnmount(() => clearTimeout(timer))
     <div class="hp-mod-inner">
       <!-- 正面 -->
       <div class="hp-mod-face hp-mod-front">
-        <span class="hp-idx">{{ index }}</span>
-        <ModuleGlyph :name="glyph" />
+        <span v-if="emoji" class="hp-mod-emoji" aria-hidden="true">{{ emoji }}</span>
         <h3 class="hp-name">{{ name }}</h3>
         <p v-if="desc" class="hp-desc" v-html="desc" />
       </div>
 
       <!-- 背面：该模块的主要目录 -->
       <div class="hp-mod-face hp-mod-back">
-        <span class="hp-idx">{{ index }}</span>
         <h3 class="hp-name">{{ name }}</h3>
         <ul class="hp-toc">
           <li v-for="item in toc" :key="item">{{ item }}</li>

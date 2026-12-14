@@ -543,3 +543,88 @@ html[data-skin='journal'] .fb-btn {
   html[data-skin='journal'] .hp-more { position: static; margin: 0 0 10px; }
   html[data-skin='journal'] .hp-more-btn { transform: none; }
 }
+
+/* 推送卡片：登机牌 */
+html[data-skin='journal'] .hp-push-card {
+  position: relative;
+  display: block;
+  padding: 24px 14px 12px;
+  border: 1px solid var(--jr-line);
+  border-radius: 10px;
+  background: var(--jr-paper);
+  overflow: hidden;
+}
+html[data-skin='journal'] .hp-push-card::before {
+  content: "BOARDING PASS";
+  position: absolute;
+  left: 14px;
+  top: 7px;
+  font-size: 8px;
+  letter-spacing: 2.4px;
+  color: var(--jr-blue);
+}
+html[data-skin='journal'] .hp-push-card::after {
+  content: "";
+  position: absolute;
+  left: 106px;
+  top: 0;
+  bottom: 0;
+  border-left: 1px dashed var(--jr-line-2);
+}
+html[data-skin='journal'] .hp-push-link {
+  display: grid;
+  grid-template-columns: 86px 1fr;
+  gap: 12px;
+  align-items: stretch;
+}
+html[data-skin='journal'] .hp-thumb {
+  height: auto;
+  min-height: 84px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 2px;
+  background: var(--jr-kraft);
+  border: 0;
+  border-radius: 6px;
+  color: var(--jr-ink);
+}
+html[data-skin='journal'] .hp-thumb-num {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--jr-red);
+  line-height: 1;
+}
+html[data-skin='journal'] .hp-thumb-total {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--jr-muted);
+}
+html[data-skin='journal'] .hp-push-text h3 {
+  font-size: 13.5px;
+  font-weight: 750;
+  color: var(--jr-ink);
+  margin: 0;
+}
+html[data-skin='journal'] .hp-push-text p {
+  font-size: 11px;
+  color: var(--jr-muted);
+  margin-top: 4px;
+}
+html[data-skin='journal'] .hp-push-meta {
+  letter-spacing: 1px;
+  color: var(--jr-blue) !important;
+}
+html[data-skin='journal'] .hp-push-dots { margin-left: 98px; }
+
+/* 左栏放登机牌，需要比默认 104px 宽一些 */
+html[data-skin='journal'] .hp-grid {
+  grid-template-columns: 232px minmax(0, 1fr) 320px;
+  gap: 24px;
+}
+html[data-skin='journal'] .hp-gutter { align-self: start; }
+html[data-skin='journal'] .hp-push-card { max-width: none; }
+html[data-skin='journal'] .hp-push-card::after { left: 86px; }
+html[data-skin='journal'] .hp-push-link { grid-template-columns: 72px 1fr; gap: 10px; }
+html[data-skin='journal'] .hp-thumb { min-height: 78px; }
+html[data-skin='journal'] .hp-thumb-num { font-size: 22px; }
