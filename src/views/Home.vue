@@ -257,7 +257,7 @@ onBeforeUnmount(() => {
             </template>
           </div>
 
-          <div>
+          <div class="hp-mods-wrap">
             <section id="home-mods" class="hp-mods" aria-label="模块入口">
               <ModuleCard
                 v-for="item in modules"
