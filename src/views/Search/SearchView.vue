@@ -159,10 +159,12 @@ onBeforeUnmount(() => {
 
     <main class="se-main">
       <form class="se-box" role="search" @submit.prevent="submitNow">
-        <svg class="se-box-icon" viewBox="0 0 20 20" aria-hidden="true">
-          <circle cx="8.6" cy="8.6" r="5.6" fill="none" stroke="currentColor" stroke-width="1.8" />
-          <path d="M12.9 12.9L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-        </svg>
+        <button class="se-box-icon" type="submit" aria-label="搜索" title="搜索">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+  <circle cx="8.6" cy="8.6" r="5.6" fill="none" stroke="currentColor" stroke-width="1.8" />
+  <path d="M12.9 12.9L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
         <input
           ref="inputRef"
           v-model="keyword"
@@ -180,7 +182,6 @@ onBeforeUnmount(() => {
         >
           ×
         </button>
-        <button class="se-box-go" type="submit">搜索</button>
       </form>
 
       <!-- 分组预览 -->
@@ -408,7 +409,8 @@ html[data-theme='light'] body:has(.se-page) {
   max-width: 720px;
   height: 52px;
   margin: 0 auto 24px;
-  padding: 0 8px 0 18px;
+  padding: 0 8px 0 4px;
+  gap: 8px;
   border-radius: 999px;
   border: 1px solid var(--ik-line, rgba(242, 239, 228, 0.22));
   background: var(--ik-surface, rgba(15, 26, 21, 0.55));
@@ -421,10 +423,23 @@ html[data-theme='light'] body:has(.se-page) {
 }
 
 .se-box-icon {
-  width: 18px;
-  height: 18px;
   flex: none;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
   color: var(--ik-muted, rgba(242, 239, 228, 0.7));
+  cursor: pointer;
+  transition: color 0.16s ease, background 0.16s ease;
+}
+.se-box-icon svg { width: 19px; height: 19px; }
+.se-box-icon:hover {
+  color: var(--ik-blue, var(--hp-green));
+  background: var(--ik-surface-2, rgba(242, 239, 228, 0.09));
 }
 
 .se-box-input {
@@ -462,25 +477,6 @@ html[data-theme='light'] body:has(.se-page) {
 
 .se-box-clear:hover { color: var(--ik-ink, var(--hp-cream)); }
 
-.se-box-go {
-  flex: none;
-  height: 36px;
-  padding: 0 18px;
-  border: none;
-  border-radius: 999px;
-  background: var(--ik-ink, var(--hp-green));
-  color: var(--ik-bg, #0f1a15);
-  font-size: 13px;
-  font-weight: 650;
-  font-family: inherit;
-  cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
-}
-
-.se-box-go:hover {
-  background: var(--ik-blue, #52cca0);
-  color: #fff;
-}
 
 .se-theme {
   position: absolute;
@@ -1226,8 +1222,6 @@ html[data-skin='ink'] .se-page .se-box-icon { color: var(--ik-muted); }
 html[data-skin='ink'] .se-page .se-box-input { color: var(--ik-ink); }
 html[data-skin='ink'] .se-page .se-box-input::placeholder { color: var(--ik-muted); }
 html[data-skin='ink'] .se-page .se-box-clear { background: var(--ik-surface-2); color: var(--ik-muted); }
-html[data-skin='ink'] .se-page .se-box-go { background: var(--ik-ink); color: var(--ik-bg); }
-html[data-skin='ink'] .se-page .se-box-go:hover { background: var(--ik-blue); color: #fff; }
 html[data-skin='ink'] .se-page .se-summary,
 html[data-skin='ink'] .se-page .se-group-hint,
 html[data-skin='ink'] .se-page .se-empty,
