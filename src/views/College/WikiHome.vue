@@ -1,4 +1,4 @@
-<script setup>
+﻿<script setup>
 /**
  * 大学主模块入口（vue-router 的 /college 指向本文件）：
  *   /college              首页：三张卡片 + 完整目录 + 我的收藏
@@ -40,7 +40,7 @@ const favorites = computed(() => flatSections.filter(s => has(s.id)))
 
 <template>
   <div class="college-app">
-    <Title variant="home" :compact="true" />
+    <Title />
 
     
       <!-- ============ 首页 ============ -->

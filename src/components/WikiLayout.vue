@@ -1,4 +1,4 @@
-<script setup>
+﻿<script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
 const props = defineProps({
@@ -366,9 +366,9 @@ async function go(item) {
 }
 
 .toc-link.active {
-  color: hsla(160, 100%, 37%, 1);
+  color: var(--ik-blue, hsla(160, 100%, 37%, 1));
   background: var(--color-background-mute);
-  border-left-color: hsla(160, 100%, 37%, 1);
+  border-left-color: var(--ik-blue, hsla(160, 100%, 37%, 1));
   opacity: 1;
   font-weight: 600;
 }

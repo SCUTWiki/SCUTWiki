@@ -8,8 +8,8 @@ import { useCommand } from '../composables/useCommand'
 
 defineProps({
   variant: { type: String, default: 'home' },
-  // 内页用窄带，首页传 :compact="false"
-  compact: { type: Boolean, default: true },
+  // 默认与首页同一套标题排版；只保留 prop 兼容旧调用
+  compact: { type: Boolean, default: false },
 })
 
 const router = useRouter()
@@ -18,6 +18,8 @@ const router = useRouter()
 const { open: panelOpen, toggle: togglePanel } = useInteractive()
 const { show: showCommand } = useCommand()
 const pulling = ref(false)
+// ink 下全站统一用首页那套标题排版；手帐试验皮肤的内页暂时保留窄版
+const legacyCompact = document.documentElement.dataset.skin === 'journal'
 
 // 顶部「更多」菜单：把关于/联系/赞助收进一个按钮
 const moreOpen = ref(false)
@@ -74,7 +76,7 @@ function goHome() {
 
 <template>
   <!-- 首页：整条绿色带 + 工具条 + 旗子 -->
-  <header v-if="variant === 'home'" class="hp-head" :class="{ 'is-compact': compact, 'is-home': variant === 'home' }">
+  <header v-if="variant === 'home'" class="hp-head" :class="{ 'is-compact': compact || legacyCompact, 'is-home': variant === 'home' }">
     <div class="hp-band" aria-hidden="true">
       <svg viewBox="0 0 1512 240" preserveAspectRatio="none">
         <defs>
@@ -253,7 +255,7 @@ function goHome() {
 }
 
 .accent {
-  color: hsla(160, 100%, 37%, 1);
+  color: var(--ik-blue, hsla(160, 100%, 37%, 1));
 }
 
 .tagline {

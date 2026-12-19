@@ -1,4 +1,4 @@
-<script setup>
+﻿<script setup>
 import { computed } from 'vue'
 
 const props = defineProps({
@@ -189,7 +189,7 @@ dd {
 
 dd a,
 .text-action {
-  color: hsla(160, 100%, 37%, 1);
+  color: var(--ik-blue, hsla(160, 100%, 37%, 1));
 }
 
 dd button {

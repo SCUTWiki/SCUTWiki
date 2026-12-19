@@ -1,4 +1,4 @@
-<script setup>
+﻿<script setup>
 import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import ContactCard from '../../components/ContactCard.vue'
@@ -874,7 +874,7 @@ const counselorSourceNote = counselorSource.replace('用户提供的图片：', 
 
 <style scoped>
 .contact-page {
-  --accent: hsla(160, 100%, 37%, 1);
+  --accent: var(--ik-blue, hsla(160, 100%, 37%, 1));
   max-width: 1100px;
   margin: 0 auto 3rem;
   color: var(--color-text);

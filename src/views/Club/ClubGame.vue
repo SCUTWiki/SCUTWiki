@@ -1,4 +1,4 @@
-<script setup>
+﻿<script setup>
 /**
  * 组织模块小游戏：社团消消乐（翻牌配对）
  * 数据来源：src/content/organization/clubs/club.md 里的社团名录
@@ -198,7 +198,7 @@ newGame()
 
 <template>
   <div class="club-app">
-    <Title variant="home" :compact="true" />
+    <Title />
 
     <div class="cl-wrap">
       <header class="cl-bar">

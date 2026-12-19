@@ -1,4 +1,4 @@
-<script setup>
+﻿<script setup>
 import { formatDate } from '../../composables/useContentStats'
 
 defineProps({
@@ -44,7 +44,7 @@ defineProps({
   letter-spacing: 0.3px;
 }
 .entry-row:hover b {
-  color: hsla(160, 100%, 37%, 1);
+  color: var(--ik-blue, hsla(160, 100%, 37%, 1));
 }
 .entry-date {
   flex: none;

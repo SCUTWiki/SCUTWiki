@@ -1,4 +1,4 @@
-<script setup>
+﻿<script setup>
 /**
  * 社团宣传页占位：宣传内容还没交过来时落到这里
  * 用法：/club/coming?name=社团名&cat=分类
@@ -21,7 +21,7 @@ const back = () => {
 
 <template>
   <div class="club-app">
-    <Title variant="home" :compact="true" />
+    <Title />
 
     <div class="cm-wrap">
       <header class="cm-bar">

@@ -2,7 +2,8 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import '../../assets/home.css'
-import { useTheme } from '../../composables/useTheme'
+import '../../assets/pages.css'
+import Title from '../../components/Title.vue'
 import { formatDate } from '../../composables/useContentStats'
 import {
   MORE_THRESHOLD,
@@ -14,7 +15,6 @@ import {
 
 const route = useRoute()
 const router = useRouter()
-const { theme, toggle: toggleTheme } = useTheme()
 
 const keyword = ref(String(route.query.q || ''))
 const inputRef = ref(null)
@@ -155,50 +155,9 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="se-page">
-    <header class="hp-head se-head">
-      <div class="hp-band" aria-hidden="true">
-        <svg viewBox="0 0 1512 196" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="se-band-grad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#36936d" />
-              <stop offset="1" stop-color="#1d5b45" />
-            </linearGradient>
-            <clipPath id="se-band-clip">
-              <path d="
-                M0,0
-                H1512
-                V170
-                C 1380,184 1250,164 1112,176
-                C 976,188 848,166 712,178
-                C 578,190 442,166 312,178
-                C 196,188 92,172 0,180
-                Z" />
-            </clipPath>
-          </defs>
-          <g clip-path="url(#se-band-clip)">
-            <rect width="1512" height="196" fill="url(#se-band-grad)" />
-            <path fill="#46a87e" opacity="0.92" d="
-              M300,0 C 336,74 348,140 380,196 L900,196 C 950,140 1000,74 1040,0 Z" />
-            <path fill="#174a38" opacity="0.95" d="
-              M1040,0 C 1000,74 950,140 900,196 L1512,196 L1512,0 Z" />
-            <path fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1.2" d="
-              M1040,0 C 1000,74 950,140 900,196" />
-            <path fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1" d="
-              M300,0 C 336,74 348,140 380,196" />
-          </g>
-        </svg>
-      </div>
+    <Title />
 
-      <RouterLink class="hp-brand" to="/">
-        <span class="hp-logo-mark">
-          <img src="../../assets/logo.svg" alt="SCUTWiki logo" />
-        </span>
-        <span class="hp-brand-text">
-          <h1>SCUT<em>Wiki</em></h1>
-          <p>welcome to the wiki of SCUT</p>
-        </span>
-      </RouterLink>
-
+    <main class="se-main">
       <form class="se-box" role="search" @submit.prevent="submitNow">
         <svg class="se-box-icon" viewBox="0 0 20 20" aria-hidden="true">
           <circle cx="8.6" cy="8.6" r="5.6" fill="none" stroke="currentColor" stroke-width="1.8" />
@@ -224,31 +183,6 @@ onBeforeUnmount(() => {
         <button class="se-box-go" type="submit">搜索</button>
       </form>
 
-      <button
-        class="se-theme"
-        type="button"
-        :aria-label="theme === 'light' ? '切换到深色' : '切换到浅色'"
-        @click="toggleTheme"
-      >
-        <svg v-if="theme === 'light'" viewBox="0 0 24 24" aria-hidden="true">
-          <path
-            d="M21 13.2A8.4 8.4 0 1 1 10.8 3a6.9 6.9 0 0 0 10.2 10.2Z"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.7"
-            stroke-linejoin="round"
-          />
-        </svg>
-        <svg v-else viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7" />
-          <g stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
-            <path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7" />
-          </g>
-        </svg>
-      </button>
-    </header>
-
-    <main class="se-main">
       <!-- 分组预览 -->
       <template v-if="!activeGroup">
         <div class="se-summary">
@@ -419,18 +353,13 @@ onBeforeUnmount(() => {
 </template>
 
 <style>
-/* 搜索页的底色要铺满视口（#app 只有 1100 宽，靠这条把两侧补齐） */
+/* 搜索页底色跟随皮肤；#app 不再单独居中，和其余内页保持同一版心 */
 body:has(.se-page) {
-  background: #181818;
+  background: var(--ik-bg, #181818);
 }
 
 html[data-theme='light'] body:has(.se-page) {
-  background: #f6f3ea;
-}
-
-/* #app 固定 1100 宽且靠左，搜索页把它居中，内容才和居中的搜索框对齐 */
-body:has(.se-page) #app {
-  margin-inline: auto;
+  background: var(--ik-bg, #f6f3ea);
 }
 </style>
 
@@ -470,51 +399,48 @@ body:has(.se-page) #app {
   -webkit-text-fill-color: currentColor;
 }
 
-/* 搜索框：占据原推送卡的位置，加宽 */
+/* 搜索框：进入内容区顶部，和结果同一版心，使用站点令牌 */
 .se-box {
-  position: absolute;
-  left: 50%;
-  top: 78px;
-  transform: translateX(-50%);
-  z-index: 2;
   display: flex;
   align-items: center;
   gap: 10px;
-  width: min(720px, calc(100% - 420px));
-  height: 56px;
-  padding: 0 8px 0 20px;
+  width: 100%;
+  max-width: 720px;
+  height: 52px;
+  margin: 0 auto 24px;
+  padding: 0 8px 0 18px;
   border-radius: 999px;
-  border: 1px solid rgba(242, 239, 228, 0.22);
-  background: rgba(15, 26, 21, 0.55);
-  backdrop-filter: blur(6px);
+  border: 1px solid var(--ik-line, rgba(242, 239, 228, 0.22));
+  background: var(--ik-surface, rgba(15, 26, 21, 0.55));
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .se-box:focus-within {
-  border-color: rgba(67, 181, 129, 0.75);
-  box-shadow: 0 0 0 3px rgba(67, 181, 129, 0.18);
+  border-color: var(--ik-blue, rgba(67, 181, 129, 0.75));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ik-blue, #3c6f9c) 16%, transparent);
 }
 
 .se-box-icon {
-  width: 19px;
-  height: 19px;
+  width: 18px;
+  height: 18px;
   flex: none;
-  color: rgba(242, 239, 228, 0.7);
+  color: var(--ik-muted, rgba(242, 239, 228, 0.7));
 }
 
 .se-box-input {
   flex: 1;
   min-width: 0;
+  height: 100%;
   border: none;
   background: transparent;
   outline: none;
-  color: var(--hp-cream);
-  font-size: 15px;
+  color: var(--ik-ink, var(--hp-cream));
+  font-size: 14px;
   font-family: inherit;
 }
 
 .se-box-input::placeholder {
-  color: rgba(242, 239, 228, 0.42);
+  color: var(--ik-muted, rgba(242, 239, 228, 0.42));
 }
 
 .se-box-input::-webkit-search-cancel-button {
@@ -523,34 +449,37 @@ body:has(.se-page) #app {
 
 .se-box-clear {
   flex: none;
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   border: none;
   border-radius: 50%;
-  background: rgba(242, 239, 228, 0.14);
-  color: var(--hp-cream);
+  background: var(--ik-surface-2, rgba(242, 239, 228, 0.14));
+  color: var(--ik-muted, var(--hp-cream));
   font-size: 15px;
   line-height: 1;
   cursor: pointer;
 }
 
+.se-box-clear:hover { color: var(--ik-ink, var(--hp-cream)); }
+
 .se-box-go {
   flex: none;
-  height: 40px;
-  padding: 0 20px;
+  height: 36px;
+  padding: 0 18px;
   border: none;
   border-radius: 999px;
-  background: var(--hp-green);
-  color: #0f1a15;
-  font-size: 14px;
-  font-weight: 700;
+  background: var(--ik-ink, var(--hp-green));
+  color: var(--ik-bg, #0f1a15);
+  font-size: 13px;
+  font-weight: 650;
   font-family: inherit;
   cursor: pointer;
-  transition: background 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 .se-box-go:hover {
-  background: #52cca0;
+  background: var(--ik-blue, #52cca0);
+  color: #fff;
 }
 
 .se-theme {
@@ -1226,12 +1155,6 @@ html[data-theme='light'] .se-cap {
   opacity: 0.55;
 }
 
-@media (max-width: 1080px) {
-  .se-box {
-    width: min(560px, calc(100% - 380px));
-  }
-}
-
 @media (max-width: 820px) {
   .se-head {
     min-height: 172px;
@@ -1264,12 +1187,8 @@ html[data-theme='light'] .se-cap {
   }
 
   .se-box {
-    left: 20px;
-    right: 20px;
-    width: auto;
-    transform: none;
-    top: 96px;
-    height: 50px;
+    height: 48px;
+    padding-left: 16px;
   }
 
   .se-theme {
@@ -1295,4 +1214,56 @@ html[data-theme='light'] .se-cap {
     display: none;
   }
 }
+
+/* ink 皮肤：搜索页统一用站点蓝灰令牌（覆盖上面的旧绿版规则） */
+html[data-skin='ink'] .se-page { background: var(--ik-bg); color: var(--ik-ink); }
+html[data-skin='ink'] .se-page .se-box { background: var(--ik-surface); border-color: var(--ik-line); }
+html[data-skin='ink'] .se-page .se-box:focus-within {
+  border-color: var(--ik-blue);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ik-blue) 16%, transparent);
+}
+html[data-skin='ink'] .se-page .se-box-icon { color: var(--ik-muted); }
+html[data-skin='ink'] .se-page .se-box-input { color: var(--ik-ink); }
+html[data-skin='ink'] .se-page .se-box-input::placeholder { color: var(--ik-muted); }
+html[data-skin='ink'] .se-page .se-box-clear { background: var(--ik-surface-2); color: var(--ik-muted); }
+html[data-skin='ink'] .se-page .se-box-go { background: var(--ik-ink); color: var(--ik-bg); }
+html[data-skin='ink'] .se-page .se-box-go:hover { background: var(--ik-blue); color: #fff; }
+html[data-skin='ink'] .se-page .se-summary,
+html[data-skin='ink'] .se-page .se-group-hint,
+html[data-skin='ink'] .se-page .se-empty,
+html[data-skin='ink'] .se-page .se-back,
+html[data-skin='ink'] .se-page .se-pager { color: var(--ik-muted); opacity: 1; }
+html[data-skin='ink'] .se-page .se-summary b { color: var(--ik-blue); opacity: 1; }
+html[data-skin='ink'] .se-page .se-empty-title { color: var(--ik-ink); opacity: 1; }
+html[data-skin='ink'] .se-page .se-empty-sub { color: var(--ik-muted); opacity: 1; }
+html[data-skin='ink'] .se-page .se-group { border-top-color: var(--ik-line); }
+html[data-skin='ink'] .se-page .se-group-head h2,
+html[data-skin='ink'] .se-page .se-title,
+html[data-skin='ink'] .se-page .se-table-head h2,
+html[data-skin='ink'] .se-page .se-table a { color: var(--ik-ink); }
+html[data-skin='ink'] .se-page .se-badge { background: color-mix(in srgb, var(--ik-blue) 14%, transparent); color: var(--ik-blue); }
+html[data-skin='ink'] .se-page .se-item:hover { background: var(--ik-surface-2); }
+html[data-skin='ink'] .se-page .se-ico { background: var(--ik-surface-2); color: var(--ik-blue); }
+html[data-skin='ink'] .se-page .se-ico[data-kind] { color: var(--ik-blue); }
+html[data-skin='ink'] .se-page .se-meta { color: var(--ik-blue); opacity: 1; }
+html[data-skin='ink'] .se-page .se-snip { color: var(--ik-muted); opacity: 1; }
+html[data-skin='ink'] .se-page .se-date { color: var(--ik-muted); opacity: 1; }
+html[data-skin='ink'] .se-page .se-more { color: var(--ik-blue); }
+html[data-skin='ink'] .se-page .se-table-wrap { border-color: var(--ik-line); background: var(--ik-surface); }
+html[data-skin='ink'] .se-page .se-table thead th {
+  color: var(--ik-muted); opacity: 1; background: var(--ik-surface-2); border-bottom-color: var(--ik-line);
+}
+html[data-skin='ink'] .se-page .se-table tbody td { color: var(--ik-ink); border-bottom-color: var(--ik-line); }
+html[data-skin='ink'] .se-page .se-table tbody tr:hover td { background: var(--ik-surface-2); }
+html[data-skin='ink'] .se-page .se-kind,
+html[data-skin='ink'] .se-page .se-kind-inline { background: color-mix(in srgb, var(--ik-blue) 14%, transparent); color: var(--ik-blue); }
+html[data-skin='ink'] .se-page .se-pager button { border-color: var(--ik-line-2); color: var(--ik-ink); }
+html[data-skin='ink'] .se-page .se-detail { border-color: var(--ik-line); background: var(--ik-surface-2); }
+html[data-skin='ink'] .se-page .se-detail-tr > td { background: var(--ik-surface-2); }
+html[data-skin='ink'] .se-page .se-detail-row dt { color: var(--ik-muted); opacity: 1; }
+html[data-skin='ink'] .se-page .se-detail-row dd { color: var(--ik-ink); opacity: 1; }
+html[data-skin='ink'] .se-page .se-chevron { color: var(--ik-muted); opacity: 0.7; }
+html[data-skin='ink'] .se-page .se-mini { border-color: var(--ik-line-2); color: var(--ik-ink); }
+html[data-skin='ink'] .se-page .se-mini:hover { border-color: var(--ik-blue); color: var(--ik-blue); }
+html[data-skin='ink'] .se-page .se-cap { color: var(--ik-muted); opacity: 1; }
 </style>

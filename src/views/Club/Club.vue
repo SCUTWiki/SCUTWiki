@@ -1,4 +1,4 @@
-<script setup>
+﻿<script setup>
 /**
  * 组织模块（参照 College/WikiHome.vue 的视觉模式）：
  *   /club          板块选择页：快速进入卡片 + 全部目录
@@ -110,7 +110,7 @@ watch(
 
 <template>
   <div class="club-app">
-    <Title variant="home" :compact="true" />
+    <Title />
 
     <!-- ============ 首页：左内容 + 右游戏 ============ -->
     <div v-if="!currentKey" class="cl-wrap">

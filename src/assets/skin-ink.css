@@ -1,4 +1,4 @@
-/*
+﻿/*
   皮肤：黑白 + 克制的蓝（ink）
   结构：左侧推送 / 中间模块 / 右侧汇总；搜索固定在页面底部中央
   仅作用于 html[data-skin='ink']
@@ -709,3 +709,64 @@ html[data-skin='ink'] .hp-more { right: 228px; }
 
 /* 顶栏不再裁剪绝对定位的下拉菜单 */
 html[data-skin='ink'] .hp-head { overflow: visible; }
+
+/* 顶栏 100vw 在长页面出现滚动条时不再撑出横向滚动 */
+html[data-skin='ink'] { overflow-x: clip; }
+/* ===== 原有绿色调统一改成 ink 的蓝灰 ===== */
+/* 内页描边文字链、卡片链接 */
+html[data-skin='ink'] .pg-card a {
+  color: var(--ik-blue);
+  border-bottom-color: color-mix(in srgb, var(--ik-blue) 35%, transparent);
+}
+html[data-skin='ink'] .pg-link:hover { border-color: var(--ik-blue); color: var(--ik-blue); }
+html[data-skin='ink'] .pg-input:focus,
+html[data-skin='ink'] .pg-textarea:focus { border-color: var(--ik-blue); }
+/* 关于 / 联系 / 支持 的页签 */
+html[data-skin='ink'] .pg-tabs:not(.pg-tabs-slide) .pg-tab:hover {
+  border-color: var(--ik-blue);
+  color: var(--ik-blue);
+}
+html[data-skin='ink'] .pg-tabs:not(.pg-tabs-slide) .pg-tab.router-link-active {
+  background: var(--ik-blue-soft);
+  border-color: transparent;
+  color: var(--ik-blue);
+  font-weight: 600;
+}
+/* 更多页「进入 →」 */
+html[data-skin='ink'] .more-card-go {
+  color: var(--ik-blue);
+  border-bottom-color: color-mix(in srgb, var(--ik-blue) 35%, transparent);
+}
+/* 组织模块 / 学院模块 / 学院图鉴：局部 --hp-green 变量改为蓝 */
+html[data-skin='ink'] body .club-app,
+html[data-skin='ink'] body .college-app,
+html[data-skin='ink'] body .college-section {
+  --hp-green: var(--ik-blue);
+  --hp-green-soft: var(--ik-blue);
+}
+html[data-skin='ink'] body .cc-grid,
+html[data-skin='ink'] body .gm { --g: var(--ik-blue); }
+/* 收藏按钮 */
+html[data-skin='ink'] .fav.on { color: var(--ik-blue); border-color: var(--ik-blue); }
+html[data-skin='ink'] .fav:hover { border-color: var(--ik-blue); }
+html[data-skin='ink'] .fav:focus-visible { outline-color: var(--ik-blue); }
+/* 开源模块残留的绿 */
+html[data-skin='ink'] .logo-wiki,
+html[data-skin='ink'][data-theme='dark'] .logo-wiki { color: var(--ik-blue); }
+html[data-skin='ink'] .rail-submit,
+html[data-skin='ink'] .opensource-page .rail-submit { background: var(--ik-ink); color: var(--ik-bg); }
+html[data-skin='ink'] .rail-submit:hover,
+html[data-skin='ink'] .opensource-page .rail-submit:hover { background: var(--ik-blue); color: #fff; }
+html[data-skin='ink'] .status-listed,
+html[data-skin='ink'] .tl-item.done .tl-dot { background: var(--ik-surface-2); color: var(--ik-blue); }
+html[data-skin='ink'] .tag.is-active { border-color: var(--ik-blue); color: var(--ik-blue); }
+
+
+/* 全局：旧的 --hp-green 系列令牌在 ink 下统一映射到蓝色 */
+html[data-skin='ink'] {
+  --hp-green: var(--ik-blue);
+  --hp-green-soft: var(--ik-blue);
+  --hp-band-a: var(--ik-blue);
+  --hp-band-mid: var(--ik-blue);
+  --hp-band-b: var(--ik-blue);
+}
